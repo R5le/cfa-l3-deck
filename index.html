@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -187,35 +187,42 @@
       -webkit-box-flex: 1;
       -webkit-flex: 1;
       flex: 1;
-      display: -webkit-box;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-box-align: center;
-      -webkit-align-items: center;
-      align-items: center;
-      -webkit-box-pack: center;
-      -webkit-justify-content: center;
-      justify-content: center;
-      padding: 18px 24px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 920px;
-      min-height: 360px;
-      background-color: #FFFFFF;
-      border: 1px solid #DCE2EA;
-      border-radius: 18px;
-      overflow: hidden;
-      display: -webkit-box;
+      min-height: 0;
       display: -webkit-flex;
       display: flex;
       -webkit-box-orient: vertical;
       -webkit-box-direction: normal;
       -webkit-flex-direction: column;
       flex-direction: column;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 16px 24px 0 24px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Ensures bottom scroll padding is respected on older WebKit browsers */
+    .stage:after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 16px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 920px;
+      min-height: 0;
+      margin: auto;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      background-color: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      border-radius: 18px;
+      display: block;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
@@ -225,8 +232,8 @@
       width: 100%;
       height: 5px;
       background-color: #E5E7EB;
-      -webkit-flex-shrink: 0;
-      flex-shrink: 0;
+      border-radius: 17px 17px 0 0;
+      overflow: hidden;
     }
 
     .card-progress-fill {
@@ -238,20 +245,8 @@
     }
 
     .card-inner {
-      padding: 24px 30px 22px 30px;
-      -webkit-box-flex: 1;
-      -webkit-flex: 1;
-      flex: 1;
-      display: -webkit-box;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-box-orient: vertical;
-      -webkit-box-direction: normal;
-      -webkit-flex-direction: column;
-      flex-direction: column;
-      -webkit-box-pack: justify;
-      -webkit-justify-content: space-between;
-      justify-content: space-between;
+      display: block;
+      padding: 22px 28px 20px 28px;
     }
 
     .card-header {
@@ -317,6 +312,8 @@
       font-weight: 800;
       color: #111827;
       margin: 0 0 8px 0;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     .card-prompt {
@@ -411,6 +408,8 @@
       font-weight: 500;
       color: #1E293B;
       padding: 14px 18px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .concept-box strong {
@@ -456,6 +455,8 @@
       font-size: 17px;
       line-height: 1.45;
       color: #14532D;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     .tip-label {
@@ -472,7 +473,7 @@
       font-size: 14px;
       font-weight: 600;
       color: #6B7280;
-      margin-top: 12px;
+      margin-top: 16px;
     }
 
     .hidden {
@@ -768,6 +769,67 @@
     /* =========================================================================
        RESPONSIVE ADJUSTMENTS (Portrait iPad & Smaller Screens)
        ========================================================================= */
+    /* Compact vertical spacing for 1024x768 iPad landscape & shorter screens */
+    @media (max-height: 820px) {
+      .top-bar {
+        padding: 8px 14px;
+      }
+      .filter-bar {
+        padding: 6px 12px;
+      }
+      .stage {
+        padding: 12px 18px 0 18px;
+      }
+      .stage:after {
+        height: 12px;
+      }
+      .card-inner {
+        padding: 16px 22px 14px 22px;
+      }
+      .card-header {
+        margin-bottom: 10px;
+      }
+      .card-front {
+        margin-bottom: 10px;
+      }
+      .card-title {
+        font-size: 26px;
+        margin-bottom: 4px;
+      }
+      .card-prompt {
+        font-size: 16px;
+      }
+      .card-divider {
+        margin: 10px 0 12px 0;
+      }
+      .card-back {
+        margin-bottom: 8px;
+      }
+      .formula-box {
+        font-size: 18px;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+      }
+      .formula-box.concept-box {
+        font-size: 15px;
+        padding: 11px 14px;
+      }
+      .mini-table {
+        font-size: 14px;
+      }
+      .tip-box {
+        font-size: 15px;
+        padding: 10px 14px;
+      }
+      .card-footer-hint {
+        margin-top: 10px;
+        font-size: 13px;
+      }
+      .bottom-bar {
+        padding: 8px 12px 10px 12px;
+      }
+    }
+
     @media (max-width: 768px) {
       .top-bar {
         padding: 8px 12px;
@@ -781,13 +843,16 @@
         font-size: 13px;
       }
       .stage {
-        padding: 12px 14px;
+        padding: 12px 14px 0 14px;
+      }
+      .stage:after {
+        height: 12px;
       }
       .card {
-        min-height: 300px;
+        min-height: 0;
       }
       .card-inner {
-        padding: 18px 20px;
+        padding: 16px 18px;
       }
       .card-title {
         font-size: 26px;
