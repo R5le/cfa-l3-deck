@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -355,6 +355,52 @@
     .formula-box sub {
       font-size: 70%;
       line-height: 0;
+    }
+
+    /* Equation alignment table: wraps continuation lines flush right of "=" / "≈" */
+    .eq-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin: 0 0 0.4em 0;
+    }
+
+    .eq-table:last-child,
+    .eq-full:last-child {
+      margin-bottom: 0;
+    }
+
+    .eq-table td {
+      padding: 0 0 0.35em 0;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .eq-table tr:last-child td {
+      padding-bottom: 0;
+    }
+
+    .eq-table td.eq-lhs {
+      width: 1%;
+      white-space: nowrap;
+    }
+
+    .eq-table td.eq-op {
+      width: 1%;
+      white-space: nowrap;
+      text-align: center;
+      padding-left: 0.4em;
+      padding-right: 0.4em;
+    }
+
+    .eq-table td.eq-rhs {
+      width: auto;
+      word-wrap: break-word;
+    }
+
+    .eq-full {
+      margin: 0 0 0.4em 0;
+      word-wrap: break-word;
     }
 
     /* Clean Sans-Serif Style for Conceptual Lists & Mini-Tables */
@@ -767,6 +813,16 @@
       .ctrl-btn {
         padding: 8px 13px;
         font-size: 14px;
+      }
+    }
+
+    /* Allow long LHS labels to wrap on narrow phones */
+    @media (max-width: 600px) {
+      .eq-table td.eq-lhs {
+        width: auto;
+        max-width: 44%;
+        white-space: normal;
+        word-wrap: break-word;
       }
     }
   </style>
@@ -1543,6 +1599,147 @@
       // =========================================================================
       // 6. RENDER FUNCTIONS
       // =========================================================================
+      function stripTags(str) {
+        return str.replace(/<[^>]*>/g, "");
+      }
+
+      function trimStr(str) {
+        return str.replace(/^(\s|&nbsp;)+|(\s|&nbsp;)+$/g, "");
+      }
+
+      // Finds the first top-level "=" or "≈" outside HTML tags, <sub>/<sup>, and (...)
+      function findTopLevelEq(line) {
+        var i = 0;
+        var len = line.length;
+        var subSupDepth = 0;
+        var parenDepth = 0;
+        var closeIdx, tag, ch;
+
+        while (i < len) {
+          ch = line.charAt(i);
+          if (ch === "<") {
+            closeIdx = line.indexOf(">", i);
+            if (closeIdx === -1) {
+              break;
+            }
+            tag = line.substring(i, closeIdx + 1);
+            if (/^<su[bp](\s|>)/i.test(tag)) {
+              subSupDepth++;
+            } else if (/^<\/su[bp](\s|>)/i.test(tag)) {
+              if (subSupDepth > 0) { subSupDepth--; }
+            }
+            i = closeIdx + 1;
+            continue;
+          }
+
+          if (subSupDepth === 0) {
+            if (ch === "(") {
+              parenDepth++;
+            } else if (ch === ")") {
+              if (parenDepth > 0) { parenDepth--; }
+            } else if (parenDepth === 0) {
+              if (ch === "=") {
+                return { index: i, length: 1, op: "=" };
+              }
+              if (line.substr(i, 8) === "&approx;") {
+                return { index: i, length: 8, op: "&approx;" };
+              }
+              if (ch === "\u2248") {
+                return { index: i, length: 1, op: "&approx;" };
+              }
+            }
+          }
+          i++;
+        }
+        return null;
+      }
+
+      function isProseLine(line) {
+        var plain = trimStr(stripTags(line));
+        return /^(RULE|Example)\s*:/i.test(plain);
+      }
+
+      // Splits "eq1 | eq2" lines onto stacked rows when neither part carries a label prefix
+      function splitPipeEquations(line) {
+        var parts = line.split("|");
+        var i, trimmed, eq;
+        var cleaned = [];
+
+        if (parts.length <= 1) {
+          return [line];
+        }
+
+        for (i = 0; i < parts.length; i++) {
+          trimmed = trimStr(parts[i]);
+          eq = findTopLevelEq(trimmed);
+          if (!eq) {
+            return [line];
+          }
+          if (i === 0 && trimmed.substring(0, eq.index).indexOf(":") !== -1) {
+            return [line];
+          }
+          cleaned.push(trimmed);
+        }
+        return cleaned;
+      }
+
+      // Formats formula lines so wrapped continuations align flush right of "=" / "≈"
+      function formatFormulaHtml(rawHtml) {
+        var rawLines = rawHtml.split(/<br\s*\/?>/i);
+        var expanded = [];
+        var i, j, line, subParts;
+
+        for (i = 0; i < rawLines.length; i++) {
+          line = trimStr(rawLines[i]);
+          if (!line) { continue; }
+          if (isProseLine(line)) {
+            expanded.push(line);
+          } else {
+            subParts = splitPipeEquations(line);
+            for (j = 0; j < subParts.length; j++) {
+              expanded.push(subParts[j]);
+            }
+          }
+        }
+
+        var html = "";
+        var eqRows = [];
+        var eqInfo, lhs, rhs;
+
+        function flushEqRows() {
+          var k;
+          if (eqRows.length === 0) { return; }
+          html += '<table class="eq-table">';
+          for (k = 0; k < eqRows.length; k++) {
+            html += '<tr>' +
+                      '<td class="eq-lhs">' + eqRows[k].lhs + '</td>' +
+                      '<td class="eq-op">' + eqRows[k].op + '</td>' +
+                      '<td class="eq-rhs">' + eqRows[k].rhs + '</td>' +
+                    '</tr>';
+          }
+          html += '</table>';
+          eqRows = [];
+        }
+
+        for (i = 0; i < expanded.length; i++) {
+          line = expanded[i];
+          eqInfo = isProseLine(line) ? null : findTopLevelEq(line);
+          if (eqInfo) {
+            lhs = trimStr(line.substring(0, eqInfo.index));
+            rhs = trimStr(line.substring(eqInfo.index + eqInfo.length));
+            if (lhs && rhs) {
+              eqRows.push({ lhs: lhs, op: eqInfo.op, rhs: rhs });
+              continue;
+            }
+          }
+          flushEqRows();
+          html += '<div class="eq-full">' + line + '</div>';
+        }
+
+        flushEqRows();
+        return html;
+      }
+
       function applyTheme() {
         var theme = THEMES[state.themeIdx];
         document.body.className = (theme === "bright") ? "" : ("theme-" + theme);
@@ -1645,8 +1842,13 @@
 
         cardTitle.innerHTML = card.title;
         cardPrompt.innerHTML = card.prompt;
-        cardAnswer.className = (card.style === "concept") ? "formula-box concept-box" : "formula-box";
-        cardAnswer.innerHTML = card.answer;
+        if (card.style === "concept") {
+          cardAnswer.className = "formula-box concept-box";
+          cardAnswer.innerHTML = card.answer;
+        } else {
+          cardAnswer.className = "formula-box";
+          cardAnswer.innerHTML = formatFormulaHtml(card.answer);
+        }
         cardTip.innerHTML = card.tip;
 
         if (state.isRevealed) {
