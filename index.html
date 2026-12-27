@@ -23,25 +23,22 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
+      min-height: 100%;
+      height: auto;
       background-color: #F3F5F8;
       color: #111827;
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Main App Flex Shell */
+    /* Main App Shell — normal block flow avoids iOS 9-12 flex-scroll clipping */
     .app-shell {
-      display: -webkit-box;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-box-orient: vertical;
-      -webkit-box-direction: normal;
-      -webkit-flex-direction: column;
-      flex-direction: column;
+      display: block;
       width: 100%;
-      height: 100%;
+      min-height: 100%;
     }
 
     /* =========================================================================
@@ -51,6 +48,8 @@
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
@@ -60,17 +59,18 @@
       padding: 10px 16px;
       background-color: #FFFFFF;
       border-bottom: 1px solid #DCE2EA;
-      -webkit-flex-shrink: 0;
-      flex-shrink: 0;
     }
 
     .brand-group {
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
+      margin: 2px 8px 2px 0;
     }
 
     .app-title {
@@ -97,6 +97,8 @@
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
@@ -105,7 +107,7 @@
     .top-btn {
       min-height: 44px;
       padding: 8px 14px;
-      margin-left: 8px;
+      margin: 2px 0 2px 8px;
       border-radius: 10px;
       border: 1px solid #D1D5DB;
       background-color: #F9FAFB;
@@ -135,43 +137,52 @@
       background-color: #F8FAFC;
       border-bottom: 1px solid #DCE2EA;
       padding: 8px 14px;
-      -webkit-flex-shrink: 0;
-      flex-shrink: 0;
     }
 
     .filter-scroll {
-      display: -webkit-box;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-box-align: center;
-      -webkit-align-items: center;
-      align-items: center;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
       white-space: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
       padding-bottom: 2px;
     }
 
     .filter-pill {
       display: inline-block;
-      min-height: 40px;
-      padding: 8px 14px;
-      margin-right: 8px;
-      border-radius: 20px;
+      vertical-align: middle;
+      min-height: 36px;
+      padding: 6px 14px;
+      margin: 2px 7px 2px 0;
+      border-radius: 18px;
       border: 1px solid #CBD5E1;
       background-color: #FFFFFF;
-      color: #374151;
-      font-size: 14px;
+      color: #334155;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       outline: none;
+      white-space: nowrap;
       -webkit-appearance: none;
+    }
+
+    .filter-pill:last-child {
+      margin-right: 0;
+    }
+
+    .filter-pill:active {
+      background-color: #E2E8F0;
     }
 
     .filter-pill.active {
       background-color: #1D4ED8;
       border-color: #1D4ED8;
       color: #FFFFFF;
+    }
+
+    .filter-pill.weak-pill {
+      border-color: #F59E0B;
+      color: #B45309;
+      background-color: #FFFBEB;
     }
 
     .filter-pill.weak-pill.active {
@@ -184,45 +195,20 @@
        MAIN STAGE & FLASHCARD SURFACE
        ========================================================================= */
     .stage {
-      -webkit-box-flex: 1;
-      -webkit-flex: 1;
-      flex: 1;
-      min-height: 0;
-      display: -webkit-flex;
-      display: flex;
-      -webkit-box-orient: vertical;
-      -webkit-box-direction: normal;
-      -webkit-flex-direction: column;
-      flex-direction: column;
-      -webkit-box-align: center;
-      -webkit-align-items: center;
-      align-items: center;
-      padding: 16px 24px 0 24px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* Ensures bottom scroll padding is respected on older WebKit browsers */
-    .stage:after {
-      content: "";
       display: block;
       width: 100%;
-      height: 16px;
-      -webkit-flex-shrink: 0;
-      flex-shrink: 0;
+      padding: 16px 20px 20px 20px;
     }
 
     .card {
       width: 100%;
-      max-width: 920px;
-      min-height: 0;
-      margin: auto;
-      -webkit-flex-shrink: 0;
-      flex-shrink: 0;
+      max-width: 960px;
+      margin: 0 auto;
       background-color: #FFFFFF;
       border: 1px solid #DCE2EA;
       border-radius: 18px;
       display: block;
+      overflow: visible;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
@@ -246,31 +232,37 @@
 
     .card-inner {
       display: block;
-      padding: 22px 28px 20px 28px;
+      padding: 20px 26px 18px 26px;
+      overflow: visible;
     }
 
     .card-header {
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
       -webkit-box-align: center;
       -webkit-align-items: center;
       align-items: center;
       -webkit-box-pack: justify;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     /* Distinct High-Contrast Category Badges */
     .cat-badge {
       display: inline-block;
       padding: 6px 13px;
+      margin: 0 8px 6px 0;
       border-radius: 14px;
       font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.5px;
       text-transform: uppercase;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     .badge-command { background-color: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
@@ -284,15 +276,21 @@
     .card-star-btn {
       min-height: 44px;
       padding: 6px 14px;
+      margin-bottom: 6px;
       border-radius: 12px;
-      border: 1px solid #D1D5DB;
-      background-color: #F9FAFB;
-      color: #4B5563;
-      font-size: 15px;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+      color: #475569;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       outline: none;
+      white-space: nowrap;
       -webkit-appearance: none;
+    }
+
+    .card-star-btn:active {
+      background-color: #E2E8F0;
     }
 
     .card-star-btn.starred {
@@ -303,63 +301,95 @@
 
     /* Card Content Typography */
     .card-front {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .card-title {
-      font-size: 34px;
-      line-height: 1.2;
+      font-size: 30px;
+      line-height: 1.22;
       font-weight: 800;
       color: #111827;
-      margin: 0 0 8px 0;
+      margin: 0 0 6px 0;
       word-wrap: break-word;
       overflow-wrap: break-word;
     }
 
     .card-prompt {
-      font-size: 19px;
+      font-size: 18px;
       line-height: 1.4;
       color: #4B5563;
       margin: 0;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     .card-divider {
       height: 1px;
       background-color: #E5E7EB;
-      margin: 14px 0 18px 0;
+      margin: 12px 0 14px 0;
     }
 
     .card-back {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      overflow: visible;
     }
 
     /* Formula / Rule Highlight Box */
     .formula-box {
+      width: 100%;
       background-color: #F0F4FF;
       border: 1px solid #DBEAFE;
       border-left: 5px solid #2563EB;
       border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 14px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
       font-family: "Menlo", "Consolas", "Courier New", -apple-system, monospace;
-      font-size: 21px;
-      line-height: 1.45;
+      font-size: 19px;
+      line-height: 1.55;
       font-weight: 700;
       color: #1E3A8A;
+      overflow: visible;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     .formula-box sup,
     .formula-box sub {
       font-size: 70%;
       line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+
+    .formula-box sup {
+      top: -0.4em;
+    }
+
+    .formula-box sub {
+      bottom: -0.22em;
+    }
+
+    /* Sub-label line extracted before colon-prefixed equations */
+    .eq-label {
+      font-size: 0.85em;
+      line-height: 1.3;
+      opacity: 0.88;
+      margin: 0.25em 0 0.14em 0;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .eq-label:first-child {
+      margin-top: 0;
     }
 
     /* Equation alignment table: wraps continuation lines flush right of "=" / "≈" */
     .eq-table {
       width: 100%;
+      table-layout: auto;
       border-collapse: collapse;
       border-spacing: 0;
-      margin: 0 0 0.4em 0;
+      margin: 0 0 0.45em 0;
     }
 
     .eq-table:last-child,
@@ -368,7 +398,7 @@
     }
 
     .eq-table td {
-      padding: 0 0 0.35em 0;
+      padding: 0 0 0.3em 0;
       vertical-align: top;
       text-align: left;
     }
@@ -386,30 +416,32 @@
       width: 1%;
       white-space: nowrap;
       text-align: center;
-      padding-left: 0.4em;
-      padding-right: 0.4em;
+      padding-left: 0.35em;
+      padding-right: 0.35em;
     }
 
     .eq-table td.eq-rhs {
       width: auto;
       word-wrap: break-word;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     .eq-full {
       margin: 0 0 0.4em 0;
       word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     /* Clean Sans-Serif Style for Conceptual Lists & Mini-Tables */
     .formula-box.concept-box {
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 17px;
-      line-height: 1.45;
+      font-size: 16px;
+      line-height: 1.48;
       font-weight: 500;
       color: #1E293B;
-      padding: 14px 18px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+      padding: 13px 16px;
+      overflow: visible;
     }
 
     .concept-box strong {
@@ -417,19 +449,30 @@
       font-weight: 700;
     }
 
+    /* Scroll wrapper applied only around tables for ultra-narrow phones */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
     .mini-table {
       width: 100%;
+      table-layout: auto;
       border-collapse: collapse;
-      font-size: 15px;
-      line-height: 1.35;
+      font-size: 14.5px;
+      line-height: 1.38;
     }
 
     .mini-table th,
     .mini-table td {
       text-align: left;
       vertical-align: top;
-      padding: 6px 8px;
+      padding: 5px 6px;
       border-bottom: 1px solid #DBEAFE;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     .mini-table th {
@@ -447,14 +490,16 @@
 
     /* Exam Tip / Grader Trap Box */
     .tip-box {
+      width: 100%;
       background-color: #F0FDF4;
       border: 1px solid #BBF7D0;
       border-left: 5px solid #16A34A;
       border-radius: 10px;
-      padding: 13px 18px;
-      font-size: 17px;
-      line-height: 1.45;
+      padding: 12px 16px;
+      font-size: 16px;
+      line-height: 1.48;
       color: #14532D;
+      overflow: visible;
       word-wrap: break-word;
       overflow-wrap: break-word;
     }
@@ -470,30 +515,34 @@
 
     .card-footer-hint {
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: #6B7280;
-      margin-top: 16px;
+      margin-top: 12px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Empty State (No Weak Spots Yet) */
+    /* Empty State (Weak Spots Filter) */
     .empty-state {
+      padding: 40px 24px;
       text-align: center;
-      padding: 44px 24px;
+      cursor: default;
     }
 
     .empty-state h2 {
       font-size: 24px;
-      color: #111827;
       margin: 0 0 10px 0;
+      color: #111827;
     }
 
     .empty-state p {
-      font-size: 17px;
+      font-size: 16px;
+      line-height: 1.5;
       color: #4B5563;
       margin: 0 0 20px 0;
     }
@@ -516,8 +565,6 @@
       padding: 10px 14px 12px 14px;
       background-color: #FFFFFF;
       border-top: 1px solid #DCE2EA;
-      -webkit-flex-shrink: 0;
-      flex-shrink: 0;
     }
 
     .ctrl-btn {
@@ -527,11 +574,12 @@
       border-radius: 12px;
       border: 1px solid #CBD5E1;
       background-color: #F8FAFC;
-      color: #111827;
+      color: #0F172A;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
       outline: none;
+      white-space: nowrap;
       -webkit-appearance: none;
     }
 
@@ -541,18 +589,22 @@
 
     .ctrl-btn.primary {
       background-color: #2563EB;
-      border-color: #2563EB;
+      border-color: #1D4ED8;
       color: #FFFFFF;
     }
 
+    .ctrl-btn.primary:active {
+      background-color: #1D4ED8;
+    }
+
     .ctrl-btn.active-toggle {
-      background-color: #EFF6FF;
-      border-color: #2563EB;
-      color: #1D4ED8;
+      background-color: #DBEAFE;
+      border-color: #3B82F6;
+      color: #1E40AF;
     }
 
     /* =========================================================================
-       DARK THEME OVERRIDES (Slate / Charcoal)
+       DARK THEME
        ========================================================================= */
     body.theme-dark {
       background-color: #0F172A;
@@ -565,14 +617,7 @@
       border-color: #334155;
     }
 
-    body.theme-dark .filter-bar {
-      background-color: #162032;
-      border-color: #334155;
-    }
-
-    body.theme-dark .app-title,
-    body.theme-dark .card-title,
-    body.theme-dark .empty-state h2 {
+    body.theme-dark .app-title {
       color: #F8FAFC;
     }
 
@@ -582,31 +627,61 @@
     }
 
     body.theme-dark .top-btn,
-    body.theme-dark .ctrl-btn,
-    body.theme-dark .filter-pill,
-    body.theme-dark .card-star-btn {
-      background-color: #0F172A;
-      border-color: #334155;
-      color: #E2E8F0;
+    body.theme-dark .ctrl-btn {
+      background-color: #334155;
+      border-color: #475569;
+      color: #F1F5F9;
     }
 
-    body.theme-dark .top-btn.mode-ambient,
-    body.theme-dark .ctrl-btn.active-toggle {
+    body.theme-dark .top-btn:active,
+    body.theme-dark .ctrl-btn:active {
+      background-color: #475569;
+    }
+
+    body.theme-dark .top-btn.mode-ambient {
       background-color: #1E3A8A;
       border-color: #3B82F6;
       color: #DBEAFE;
     }
 
-    body.theme-dark .filter-pill.active,
     body.theme-dark .ctrl-btn.primary {
-      background-color: #3B82F6;
+      background-color: #2563EB;
       border-color: #3B82F6;
       color: #FFFFFF;
     }
 
+    body.theme-dark .ctrl-btn.active-toggle {
+      background-color: #1E3A8A;
+      border-color: #60A5FA;
+      color: #DBEAFE;
+    }
+
+    body.theme-dark .filter-bar {
+      background-color: #111827;
+      border-color: #334155;
+    }
+
+    body.theme-dark .filter-pill {
+      background-color: #1E293B;
+      border-color: #475569;
+      color: #CBD5E1;
+    }
+
+    body.theme-dark .filter-pill.active {
+      background-color: #2563EB;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+
+    body.theme-dark .filter-pill.weak-pill {
+      background-color: #292524;
+      border-color: #D97706;
+      color: #FCD34D;
+    }
+
     body.theme-dark .filter-pill.weak-pill.active {
       background-color: #D97706;
-      border-color: #D97706;
+      border-color: #F59E0B;
       color: #FFFFFF;
     }
 
@@ -624,10 +699,33 @@
       background-color: #60A5FA;
     }
 
+    body.theme-dark .badge-command { background-color: #1E3A8A; color: #BFDBFE; border-color: #3B82F6; }
+    body.theme-dark .badge-fi      { background-color: #115E59; color: #99F6E4; border-color: #2DD4BF; }
+    body.theme-dark .badge-deriv   { background-color: #581C87; color: #E9D5FF; border-color: #C084FC; }
+    body.theme-dark .badge-aa      { background-color: #78350F; color: #FDE68A; border-color: #F59E0B; }
+    body.theme-dark .badge-perf    { background-color: #065F46; color: #A7F3D0; border-color: #34D399; }
+    body.theme-dark .badge-ethics  { background-color: #881337; color: #FECDD3; border-color: #FB7185; }
+
+    body.theme-dark .card-star-btn {
+      background-color: #334155;
+      border-color: #475569;
+      color: #E2E8F0;
+    }
+
+    body.theme-dark .card-star-btn.starred {
+      background-color: #78350F;
+      border-color: #F59E0B;
+      color: #FDE68A;
+    }
+
+    body.theme-dark .card-title,
+    body.theme-dark .empty-state h2 {
+      color: #F8FAFC;
+    }
+
     body.theme-dark .card-prompt,
-    body.theme-dark .card-footer-hint,
     body.theme-dark .empty-state p {
-      color: #94A3B8;
+      color: #CBD5E1;
     }
 
     body.theme-dark .card-divider {
@@ -638,132 +736,202 @@
       background-color: #0F172A;
       border-color: #334155;
       border-left-color: #60A5FA;
-      color: #93C5FD;
+      color: #BFDBFE;
     }
 
     body.theme-dark .formula-box.concept-box {
       color: #E2E8F0;
     }
 
-    body.theme-dark .concept-box strong,
-    body.theme-dark .mini-table th {
+    body.theme-dark .concept-box strong {
       color: #93C5FD;
     }
 
-    body.theme-dark .mini-table th,
+    body.theme-dark .mini-table th {
+      color: #93C5FD;
+      border-bottom-color: #3B82F6;
+    }
+
     body.theme-dark .mini-table td {
-      border-color: #334155;
+      border-bottom-color: #334155;
     }
 
     body.theme-dark .tip-box {
-      background-color: #0B2218;
-      border-color: #14532D;
-      border-left-color: #22C55E;
-      color: #BBF7D0;
+      background-color: #052E16;
+      border-color: #166534;
+      border-left-color: #4ADE80;
+      color: #DCFCE7;
     }
 
     body.theme-dark .tip-label {
-      color: #4ADE80;
-    }
-
-    body.theme-dark .card-star-btn.starred {
-      background-color: #451A03;
-      border-color: #F59E0B;
-      color: #FCD34D;
-    }
-
-    /* =========================================================================
-       DIM THEME OVERRIDES (Ultra-Low Glare Night Mode)
-       ========================================================================= */
-    body.theme-dim {
-      background-color: #000000;
-      color: #9CA3AF;
-    }
-
-    body.theme-dim .top-bar,
-    body.theme-dim .bottom-bar,
-    body.theme-dim .filter-bar,
-    body.theme-dim .card {
-      background-color: #0A0D12;
-      border-color: #1F2937;
-      box-shadow: none;
-    }
-
-    body.theme-dim .app-title,
-    body.theme-dim .card-title,
-    body.theme-dim .empty-state h2 {
-      color: #CBD5E1;
-    }
-
-    body.theme-dim .card-counter,
-    body.theme-dim .top-btn,
-    body.theme-dim .ctrl-btn,
-    body.theme-dim .filter-pill,
-    body.theme-dim .card-star-btn {
-      background-color: #111827;
-      border-color: #1F2937;
-      color: #9CA3AF;
-    }
-
-    body.theme-dim .filter-pill.active,
-    body.theme-dim .ctrl-btn.primary {
-      background-color: #1E3A8A;
-      border-color: #1E40AF;
-      color: #BFDBFE;
-    }
-
-    body.theme-dim .card-progress-track {
-      background-color: #111827;
-    }
-
-    body.theme-dim .card-progress-fill {
-      background-color: #3B82F6;
-    }
-
-    body.theme-dim .card-prompt,
-    body.theme-dim .card-footer-hint,
-    body.theme-dim .empty-state p {
-      color: #6B7280;
-    }
-
-    body.theme-dim .card-divider {
-      background-color: #1F2937;
-    }
-
-    body.theme-dim .formula-box {
-      background-color: #05070A;
-      border-color: #1F2937;
-      border-left-color: #3B82F6;
-      color: #93C5FD;
-    }
-
-    body.theme-dim .formula-box.concept-box {
-      color: #CBD5E1;
-    }
-
-    body.theme-dim .concept-box strong,
-    body.theme-dim .mini-table th {
-      color: #93C5FD;
-    }
-
-    body.theme-dim .mini-table th,
-    body.theme-dim .mini-table td {
-      border-color: #1F2937;
-    }
-
-    body.theme-dim .tip-box {
-      background-color: #06120B;
-      border-color: #14532D;
-      border-left-color: #16A34A;
       color: #86EFAC;
     }
 
-    body.theme-dim .tip-label {
-      color: #22C55E;
+    body.theme-dark .card-footer-hint {
+      color: #94A3B8;
     }
 
-    body.theme-dim .cat-badge {
-      opacity: 0.78;
+    /* =========================================================================
+       DIM THEME (Low-Glare Desk / Night Display)
+       ========================================================================= */
+    body.theme-dim {
+      background-color: #090A0D;
+      color: #A8B0BC;
+    }
+
+    body.theme-dim .top-bar,
+    body.theme-dim .bottom-bar {
+      background-color: #101218;
+      border-color: #1F242E;
+    }
+
+    body.theme-dim .app-title {
+      color: #CBD2DC;
+    }
+
+    body.theme-dim .card-counter {
+      background-color: #1A1E27;
+      color: #9BA3AF;
+    }
+
+    body.theme-dim .top-btn,
+    body.theme-dim .ctrl-btn {
+      background-color: #181B22;
+      border-color: #2A303C;
+      color: #A8B0BC;
+    }
+
+    body.theme-dim .top-btn.mode-ambient {
+      background-color: #132033;
+      border-color: #27446B;
+      color: #89B2E8;
+    }
+
+    body.theme-dim .ctrl-btn.primary {
+      background-color: #1E3A5F;
+      border-color: #2D5588;
+      color: #CBD5E1;
+    }
+
+    body.theme-dim .ctrl-btn.active-toggle {
+      background-color: #16263D;
+      border-color: #2D4E7A;
+      color: #93B8E8;
+    }
+
+    body.theme-dim .filter-bar {
+      background-color: #0C0E12;
+      border-color: #1F242E;
+    }
+
+    body.theme-dim .filter-pill {
+      background-color: #14171D;
+      border-color: #272D38;
+      color: #8E97A6;
+    }
+
+    body.theme-dim .filter-pill.active {
+      background-color: #1E3A5F;
+      border-color: #365C8C;
+      color: #CBD5E1;
+    }
+
+    body.theme-dim .filter-pill.weak-pill {
+      background-color: #1F1910;
+      border-color: #6B4D18;
+      color: #C79C4A;
+    }
+
+    body.theme-dim .filter-pill.weak-pill.active {
+      background-color: #6B4D18;
+      border-color: #8F6822;
+      color: #F3E4C2;
+    }
+
+    body.theme-dim .card {
+      background-color: #111318;
+      border-color: #222730;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    body.theme-dim .card-progress-track {
+      background-color: #1D2129;
+    }
+
+    body.theme-dim .card-progress-fill {
+      background-color: #4A74A8;
+    }
+
+    body.theme-dim .badge-command { background-color: #162338; color: #8AAEDF; border-color: #274066; }
+    body.theme-dim .badge-fi      { background-color: #102B2A; color: #6EBAB3; border-color: #1F4E4B; }
+    body.theme-dim .badge-deriv   { background-color: #261636; color: #B494CF; border-color: #432761; }
+    body.theme-dim .badge-aa      { background-color: #2B2010; color: #C9A258; border-color: #543D1B; }
+    body.theme-dim .badge-perf    { background-color: #102920; color: #6BB896; border-color: #1E4B39; }
+    body.theme-dim .badge-ethics  { background-color: #2E151E; color: #CC8498; border-color: #592638; }
+
+    body.theme-dim .card-star-btn {
+      background-color: #171A21;
+      border-color: #2B313D;
+      color: #8E97A6;
+    }
+
+    body.theme-dim .card-star-btn.starred {
+      background-color: #2B2010;
+      border-color: #7D5B1F;
+      color: #C9A258;
+    }
+
+    body.theme-dim .card-title,
+    body.theme-dim .empty-state h2 {
+      color: #C9D1DC;
+    }
+
+    body.theme-dim .card-prompt,
+    body.theme-dim .empty-state p {
+      color: #828B99;
+    }
+
+    body.theme-dim .card-divider {
+      background-color: #222730;
+    }
+
+    body.theme-dim .formula-box {
+      background-color: #0D1017;
+      border-color: #212734;
+      border-left-color: #3E6799;
+      color: #9BB4D4;
+    }
+
+    body.theme-dim .formula-box.concept-box {
+      color: #A0A9B6;
+    }
+
+    body.theme-dim .concept-box strong {
+      color: #8EAED4;
+    }
+
+    body.theme-dim .mini-table th {
+      color: #7EA3CC;
+      border-bottom-color: #2A4363;
+    }
+
+    body.theme-dim .mini-table td {
+      border-bottom-color: #20252E;
+    }
+
+    body.theme-dim .tip-box {
+      background-color: #0C1A12;
+      border-color: #1D3A27;
+      border-left-color: #357A50;
+      color: #8FB89C;
+    }
+
+    body.theme-dim .tip-label {
+      color: #6CA880;
+    }
+
+    body.theme-dim .card-footer-hint {
+      color: #636B78;
     }
 
     /* =========================================================================
@@ -772,61 +940,74 @@
     /* Compact vertical spacing for 1024x768 iPad landscape & shorter screens */
     @media (max-height: 820px) {
       .top-bar {
-        padding: 8px 14px;
+        padding: 7px 14px;
+      }
+      .top-btn {
+        min-height: 40px;
+        padding: 6px 12px;
       }
       .filter-bar {
         padding: 6px 12px;
       }
       .stage {
-        padding: 12px 18px 0 18px;
-      }
-      .stage:after {
-        height: 12px;
+        padding: 12px 18px 14px 18px;
       }
       .card-inner {
-        padding: 16px 22px 14px 22px;
+        padding: 14px 20px 12px 20px;
       }
       .card-header {
-        margin-bottom: 10px;
+        margin-bottom: 8px;
+      }
+      .card-star-btn {
+        min-height: 40px;
+        padding: 5px 12px;
       }
       .card-front {
-        margin-bottom: 10px;
+        margin-bottom: 8px;
       }
       .card-title {
-        font-size: 26px;
+        font-size: 24px;
         margin-bottom: 4px;
       }
       .card-prompt {
-        font-size: 16px;
+        font-size: 15px;
       }
       .card-divider {
-        margin: 10px 0 12px 0;
+        margin: 8px 0 10px 0;
       }
       .card-back {
         margin-bottom: 8px;
       }
       .formula-box {
-        font-size: 18px;
-        padding: 12px 16px;
-        margin-bottom: 10px;
+        font-size: 16px;
+        padding: 11px 15px;
+        margin-bottom: 8px;
       }
       .formula-box.concept-box {
-        font-size: 15px;
-        padding: 11px 14px;
+        font-size: 14.5px;
+        padding: 10px 13px;
       }
       .mini-table {
-        font-size: 14px;
+        font-size: 13.5px;
+      }
+      .mini-table th,
+      .mini-table td {
+        padding: 4px 6px;
       }
       .tip-box {
-        font-size: 15px;
-        padding: 10px 14px;
+        font-size: 14.5px;
+        padding: 9px 13px;
       }
       .card-footer-hint {
-        margin-top: 10px;
-        font-size: 13px;
+        margin-top: 8px;
+        font-size: 12px;
       }
       .bottom-bar {
         padding: 8px 12px 10px 12px;
+      }
+      .ctrl-btn {
+        min-height: 42px;
+        padding: 8px 15px;
       }
     }
 
@@ -840,54 +1021,80 @@
       }
       .top-btn {
         padding: 6px 10px;
+        margin: 2px 6px 2px 0;
         font-size: 13px;
       }
       .stage {
-        padding: 12px 14px 0 14px;
-      }
-      .stage:after {
-        height: 12px;
-      }
-      .card {
-        min-height: 0;
+        padding: 12px 12px 14px 12px;
       }
       .card-inner {
-        padding: 16px 18px;
+        padding: 14px 16px;
       }
       .card-title {
-        font-size: 26px;
+        font-size: 22px;
       }
       .card-prompt {
-        font-size: 16px;
+        font-size: 15px;
       }
       .formula-box {
-        font-size: 17px;
-        padding: 12px 14px;
+        font-size: 15px;
+        padding: 11px 12px;
       }
       .formula-box.concept-box {
-        font-size: 15px;
-        padding: 11px 13px;
+        font-size: 14px;
+        padding: 10px 12px;
       }
       .mini-table {
-        font-size: 13px;
+        font-size: 12.5px;
+      }
+      .mini-table th,
+      .mini-table td {
+        padding: 4px 5px;
       }
       .tip-box {
-        font-size: 15px;
-        padding: 10px 14px;
+        font-size: 14.5px;
+        padding: 10px 12px;
       }
       .ctrl-btn {
-        padding: 8px 13px;
+        padding: 8px 12px;
         font-size: 14px;
       }
     }
 
-    /* Allow long LHS labels to wrap on narrow phones */
-    @media (max-width: 600px) {
+    /* Allow long LHS labels to wrap on narrow tablets, split panes & phones */
+    @media (max-width: 680px) {
       .eq-table td.eq-lhs {
         width: auto;
-        max-width: 44%;
+        max-width: 42%;
         white-space: normal;
         word-wrap: break-word;
+        overflow-wrap: break-word;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stage {
+        padding: 10px 8px 12px 8px;
+      }
+      .card-inner {
+        padding: 12px 12px;
+      }
+      .card-title {
+        font-size: 20px;
+      }
+      .formula-box {
+        font-size: 13.5px;
+        padding: 10px 10px;
+      }
+      .tip-box {
+        font-size: 13.5px;
+        padding: 9px 10px;
+      }
+      .ctrl-btn {
+        min-height: 40px;
+        padding: 7px 10px;
+        margin: 3px 4px;
+        font-size: 13px;
       }
     }
   </style>
@@ -895,7 +1102,7 @@
 <body>
   <div class="app-shell">
     <!-- Top Header Bar -->
-    <div class="top-bar">
+    <div id="topBar" class="top-bar">
       <div class="brand-group">
         <span class="app-title">CFA L3 Study Display</span>
         <span id="cardCounter" class="card-counter">1 / 61</span>
@@ -907,12 +1114,12 @@
     </div>
 
     <!-- Category Filter Bar -->
-    <div class="filter-bar">
+    <div id="filterBar" class="filter-bar">
       <div id="filterScroll" class="filter-scroll"></div>
     </div>
 
     <!-- Main Flashcard Stage -->
-    <div class="stage">
+    <div id="stageEl" class="stage">
       <div id="cardEl" class="card">
         <div class="card-progress-track">
           <div id="progressFill" class="card-progress-fill"></div>
@@ -955,7 +1162,7 @@
     </div>
 
     <!-- Bottom Control Bar -->
-    <div class="bottom-bar">
+    <div id="bottomBar" class="bottom-bar">
       <button id="prevBtn" class="ctrl-btn" type="button">&#9664; Prev</button>
       <button id="flipBtn" class="ctrl-btn" type="button">Flip / Reveal</button>
       <button id="nextBtn" class="ctrl-btn" type="button">Next &#9654;</button>
@@ -1522,14 +1729,20 @@
       var tickTimer = null;
       var touchStartX = 0;
       var touchStartY = 0;
+      var lastSwipeTime = 0;
 
       // =========================================================================
       // 3. DOM ELEMENT REFERENCES
       // =========================================================================
+      var topBar       = document.getElementById("topBar");
+      var filterBar    = document.getElementById("filterBar");
+      var filterScroll = document.getElementById("filterScroll");
+      var stageEl      = document.getElementById("stageEl");
+      var bottomBar    = document.getElementById("bottomBar");
+
       var cardCounter  = document.getElementById("cardCounter");
       var studyModeBtn = document.getElementById("studyModeBtn");
       var themeBtn     = document.getElementById("themeBtn");
-      var filterScroll = document.getElementById("filterScroll");
 
       var cardEl       = document.getElementById("cardEl");
       var progressFill = document.getElementById("progressFill");
@@ -1548,69 +1761,81 @@
 
       var prevBtn      = document.getElementById("prevBtn");
       var flipBtn      = document.getElementById("flipBtn");
+      var nextBtn      = document.getElementById("nextBtn");
       var playBtn      = document.getElementById("playBtn");
       var intervalBtn  = document.getElementById("intervalBtn");
       var shuffleBtn   = document.getElementById("shuffleBtn");
-      var nextBtn      = document.getElementById("nextBtn");
 
       // =========================================================================
-      // 4. LOCAL STORAGE PERSISTENCE (SAFE FOR PRIVATE / OLD SAFARI)
+      // 4. PERSISTENCE (LOCALSTORAGE WITH TRY/CATCH FOR PRIVATE SAFARI)
       // =========================================================================
       function loadPrefs() {
         try {
           var raw = window.localStorage.getItem(STORAGE_KEY);
           if (!raw) { return; }
-          var parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") {
-            if (typeof parsed.themeIdx === "number" && parsed.themeIdx >= 0 && parsed.themeIdx < THEMES.length) {
-              state.themeIdx = parsed.themeIdx;
-            }
-            if (typeof parsed.intervalIdx === "number" && parsed.intervalIdx >= 0 && parsed.intervalIdx < INTERVALS.length) {
-              state.intervalIdx = parsed.intervalIdx;
-            }
-            if (parsed.studyMode === "ambient" || parsed.studyMode === "full") {
-              state.studyMode = parsed.studyMode;
-            }
-            if (parsed.weakSpots && typeof parsed.weakSpots === "object") {
-              state.weakSpots = parsed.weakSpots;
+          var data = JSON.parse(raw);
+          if (!data || typeof data !== "object") { return; }
+
+          if (typeof data.themeIdx === "number" && data.themeIdx >= 0 && data.themeIdx < THEMES.length) {
+            state.themeIdx = data.themeIdx;
+          }
+          if (typeof data.intervalIdx === "number" && data.intervalIdx >= 0 && data.intervalIdx < INTERVALS.length) {
+            state.intervalIdx = data.intervalIdx;
+          }
+          if (data.studyMode === "ambient" || data.studyMode === "full") {
+            state.studyMode = data.studyMode;
+          }
+          if (typeof data.category === "string") {
+            for (var i = 0; i < CATEGORIES.length; i++) {
+              if (CATEGORIES[i] === data.category) {
+                state.category = data.category;
+                break;
+              }
             }
           }
+          if (typeof data.isShuffled === "boolean") {
+            state.isShuffled = data.isShuffled;
+          }
+          if (data.weakSpots && typeof data.weakSpots === "object") {
+            state.weakSpots = data.weakSpots;
+          }
         } catch (e) {
-          // Ignore storage errors on restricted browsers
+          // Ignore storage errors (e.g., Safari Private Mode)
         }
       }
 
       function savePrefs() {
         try {
-          var data = {
+          var payload = {
             themeIdx: state.themeIdx,
             intervalIdx: state.intervalIdx,
             studyMode: state.studyMode,
+            category: state.category,
+            isShuffled: state.isShuffled,
             weakSpots: state.weakSpots
           };
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (e) {
-          // Ignore storage errors on restricted browsers
+          // Ignore storage quota or private browsing errors
         }
       }
 
       // =========================================================================
-      // 5. DECK, FILTER & BADGE HELPERS
+      // 5. DECK & STRING HELPERS (STRICT ES5)
       // =========================================================================
       function getBadgeClass(cat) {
-        if (cat === "Command Words")          { return "cat-badge badge-command"; }
-        if (cat === "Fixed Income")           { return "cat-badge badge-fi"; }
-        if (cat === "Derivatives & FX")       { return "cat-badge badge-deriv"; }
-        if (cat === "Asset Allocation & CME") { return "cat-badge badge-aa"; }
-        if (cat === "Portfolio & Perf")       { return "cat-badge badge-perf"; }
-        if (cat === "Ethics & GIPS")          { return "cat-badge badge-ethics"; }
-        return "cat-badge badge-command";
+        if (cat === "Command Words")          { return "badge-command"; }
+        if (cat === "Fixed Income")           { return "badge-fi"; }
+        if (cat === "Derivatives & FX")       { return "badge-deriv"; }
+        if (cat === "Asset Allocation & CME") { return "badge-aa"; }
+        if (cat === "Portfolio & Perf")       { return "badge-perf"; }
+        if (cat === "Ethics & GIPS")          { return "badge-ethics"; }
+        return "badge-command";
       }
 
       function countWeakSpots() {
         var count = 0;
-        var i;
-        for (i = 0; i < CARDS.length; i++) {
+        for (var i = 0; i < CARDS.length; i++) {
           if (state.weakSpots[CARDS[i].id]) {
             count++;
           }
@@ -1618,61 +1843,58 @@
         return count;
       }
 
-      function shuffleArray(arr) {
+      function shuffleCopy(arr) {
         var copy = arr.slice(0);
-        var i, j, temp;
+        var i, j, tmp;
         for (i = copy.length - 1; i > 0; i--) {
           j = Math.floor(Math.random() * (i + 1));
-          temp = copy[i];
+          tmp = copy[i];
           copy[i] = copy[j];
-          copy[j] = temp;
+          copy[j] = tmp;
         }
         return copy;
       }
 
       function rebuildDeck(resetIndex) {
         var list = [];
-        var i, c;
+        var i, card;
         for (i = 0; i < CARDS.length; i++) {
-          c = CARDS[i];
+          card = CARDS[i];
           if (state.category === "All") {
-            list.push(c);
+            list.push(card);
           } else if (state.category === "Weak Spots") {
-            if (state.weakSpots[c.id]) {
-              list.push(c);
+            if (state.weakSpots[card.id]) {
+              list.push(card);
             }
-          } else if (c.cat === state.category) {
-            list.push(c);
+          } else if (card.cat === state.category) {
+            list.push(card);
           }
         }
 
-        if (state.isShuffled) {
-          list = shuffleArray(list);
-        }
-
-        state.filteredCards = list;
-
-        if (resetIndex || state.currentIndex >= list.length) {
+        state.filteredCards = state.isShuffled ? shuffleCopy(list) : list;
+        if (resetIndex || state.currentIndex >= state.filteredCards.length) {
           state.currentIndex = 0;
         }
-
         state.elapsedMs = 0;
         state.isRevealed = (state.studyMode === "full");
+        if (progressFill) {
+          progressFill.style.width = "0%";
+        }
         renderAll();
       }
 
-      // =========================================================================
-      // 6. RENDER FUNCTIONS
-      // =========================================================================
-      function stripTags(str) {
-        return str.replace(/<[^>]*>/g, "");
+      function trimStr(s) {
+        return String(s || "")
+          .replace(/^(\s|&nbsp;)+/gi, "")
+          .replace(/(\s|&nbsp;)+$/gi, "");
       }
 
-      function trimStr(str) {
-        return str.replace(/^(\s|&nbsp;)+|(\s|&nbsp;)+$/g, "");
+      // Keeps prose rules, worked examples, and numbered list lines from splitting on "="
+      function isProseLine(line) {
+        return /^(RULE\s*:|Example\s*:|Cash Flow Matching\s*:|Immunization\s*:|\d+[\)\.]\s)/i.test(line);
       }
 
-      // Finds the first top-level "=" or "≈" outside HTML tags, <sub>/<sup>, and (...)
+      // Finds the first top-level "=" or "≈" outside HTML tags, sub/sup tags, and parens
       function findTopLevelEq(line) {
         var i = 0;
         var len = line.length;
@@ -1684,9 +1906,7 @@
           ch = line.charAt(i);
           if (ch === "<") {
             closeIdx = line.indexOf(">", i);
-            if (closeIdx === -1) {
-              break;
-            }
+            if (closeIdx === -1) { break; }
             tag = line.substring(i, closeIdx + 1);
             if (/^<su[bp](\s|>)/i.test(tag)) {
               subSupDepth++;
@@ -1703,25 +1923,20 @@
             } else if (ch === ")") {
               if (parenDepth > 0) { parenDepth--; }
             } else if (parenDepth === 0) {
-              if (ch === "=") {
-                return { index: i, length: 1, op: "=" };
-              }
               if (line.substr(i, 8) === "&approx;") {
                 return { index: i, length: 8, op: "&approx;" };
               }
               if (ch === "\u2248") {
                 return { index: i, length: 1, op: "&approx;" };
               }
+              if (ch === "=") {
+                return { index: i, length: 1, op: "=" };
+              }
             }
           }
           i++;
         }
         return null;
-      }
-
-      function isProseLine(line) {
-        var plain = trimStr(stripTags(line));
-        return /^(RULE|Example)\s*:/i.test(plain);
       }
 
       // Splits "eq1 | eq2" lines onto stacked rows when neither part carries a label prefix
@@ -1748,28 +1963,86 @@
         return cleaned;
       }
 
-      // Formats formula lines so wrapped continuations align flush right of "=" / "≈"
+      // Finds a top-level ":" label prefix (outside tags, sub/sup, and parens) before "=" / "≈"
+      function findColonBeforeEq(line) {
+        var i = 0;
+        var len = line.length;
+        var subSupDepth = 0;
+        var parenDepth = 0;
+        var closeIdx, tag, ch, rest;
+
+        while (i < len) {
+          ch = line.charAt(i);
+          if (ch === "<") {
+            closeIdx = line.indexOf(">", i);
+            if (closeIdx === -1) { break; }
+            tag = line.substring(i, closeIdx + 1);
+            if (/^<su[bp](\s|>)/i.test(tag)) {
+              subSupDepth++;
+            } else if (/^<\/su[bp](\s|>)/i.test(tag)) {
+              if (subSupDepth > 0) { subSupDepth--; }
+            }
+            i = closeIdx + 1;
+            continue;
+          }
+
+          if (subSupDepth === 0) {
+            if (ch === "(") {
+              parenDepth++;
+            } else if (ch === ")") {
+              if (parenDepth > 0) { parenDepth--; }
+            } else if (parenDepth === 0) {
+              if (ch === "=" || ch === "\u2248" || line.substr(i, 8) === "&approx;") {
+                return -1;
+              }
+              if (ch === ":") {
+                rest = trimStr(line.substring(i + 1));
+                if (rest && findTopLevelEq(rest)) {
+                  return i;
+                }
+                return -1;
+              }
+            }
+          }
+          i++;
+        }
+        return -1;
+      }
+
+      // Formats formula lines so labels sit on their own line and continuations align right of "="
       function formatFormulaHtml(rawHtml) {
         var rawLines = rawHtml.split(/<br\s*\/?>/i);
-        var expanded = [];
-        var i, j, line, subParts;
+        var items = [];
+        var i, j, line, colonIdx, label, rest, subParts;
 
         for (i = 0; i < rawLines.length; i++) {
           line = trimStr(rawLines[i]);
           if (!line) { continue; }
           if (isProseLine(line)) {
-            expanded.push(line);
+            items.push({ kind: "full", html: line });
+            continue;
+          }
+
+          colonIdx = findColonBeforeEq(line);
+          if (colonIdx !== -1) {
+            label = trimStr(line.substring(0, colonIdx));
+            rest = trimStr(line.substring(colonIdx + 1));
+            items.push({ kind: "label", html: label + ":" });
+            subParts = splitPipeEquations(rest);
+            for (j = 0; j < subParts.length; j++) {
+              items.push({ kind: "line", html: subParts[j] });
+            }
           } else {
             subParts = splitPipeEquations(line);
             for (j = 0; j < subParts.length; j++) {
-              expanded.push(subParts[j]);
+              items.push({ kind: "line", html: subParts[j] });
             }
           }
         }
 
         var html = "";
         var eqRows = [];
-        var eqInfo, lhs, rhs;
+        var item, eqInfo, lhs, rhs;
 
         function flushEqRows() {
           var k;
@@ -1786,84 +2059,132 @@
           eqRows = [];
         }
 
-        for (i = 0; i < expanded.length; i++) {
-          line = expanded[i];
-          eqInfo = isProseLine(line) ? null : findTopLevelEq(line);
+        for (i = 0; i < items.length; i++) {
+          item = items[i];
+          if (item.kind === "label") {
+            flushEqRows();
+            html += '<div class="eq-label">' + item.html + '</div>';
+            continue;
+          }
+          if (item.kind === "full") {
+            flushEqRows();
+            html += '<div class="eq-full">' + item.html + '</div>';
+            continue;
+          }
+          eqInfo = findTopLevelEq(item.html);
           if (eqInfo) {
-            lhs = trimStr(line.substring(0, eqInfo.index));
-            rhs = trimStr(line.substring(eqInfo.index + eqInfo.length));
+            lhs = trimStr(item.html.substring(0, eqInfo.index));
+            rhs = trimStr(item.html.substring(eqInfo.index + eqInfo.length));
             if (lhs && rhs) {
               eqRows.push({ lhs: lhs, op: eqInfo.op, rhs: rhs });
               continue;
             }
           }
           flushEqRows();
-          html += '<div class="eq-full">' + line + '</div>';
+          html += '<div class="eq-full">' + item.html + '</div>';
         }
 
         flushEqRows();
         return html;
       }
 
+      // Wraps embedded concept tables so only the table scrolls horizontally on tiny screens
+      function wrapConceptTables(rawHtml) {
+        if (rawHtml.indexOf("<table") === -1) {
+          return rawHtml;
+        }
+        return rawHtml
+          .replace(/<table/gi, '<div class="table-wrap"><table')
+          .replace(/<\/table>/gi, '</table></div>');
+      }
+
+      // Anchors bottom bar at viewport bottom for short cards without clipping tall cards
+      function updateLayoutHeights() {
+        try {
+          var vh = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 0;
+          if (!vh) { return; }
+          var topH = topBar ? topBar.offsetHeight : 0;
+          var filterH = filterBar ? filterBar.offsetHeight : 0;
+          var bottomH = bottomBar ? bottomBar.offsetHeight : 0;
+          var minH = vh - topH - filterH - bottomH;
+          if (stageEl) {
+            stageEl.style.minHeight = (minH > 0 ? minH : 0) + "px";
+          }
+        } catch (e) {
+          // Ignore layout errors on restricted browsers
+        }
+      }
+
+      // =========================================================================
+      // 6. RENDERING FUNCTIONS
+      // =========================================================================
       function applyTheme() {
-        var theme = THEMES[state.themeIdx];
-        document.body.className = (theme === "bright") ? "" : ("theme-" + theme);
+        var theme = THEMES[state.themeIdx] || "bright";
+        if (theme === "bright") {
+          document.body.className = "";
+        } else {
+          document.body.className = "theme-" + theme;
+        }
         themeBtn.innerHTML = "Theme: " + THEME_LABELS[theme];
       }
 
+      function bindFilterClick(btn, catName) {
+        btn.addEventListener("click", function() {
+          if (state.category === catName) { return; }
+          state.category = catName;
+          savePrefs();
+          rebuildDeck(true);
+        }, false);
+      }
+
       function renderFilters() {
-        var html = "";
-        var i, cat, isActive, cls, label;
+        if (!filterScroll) { return; }
+        filterScroll.innerHTML = "";
         var weakCount = countWeakSpots();
+        var i, cat, btn, cls;
 
         for (i = 0; i < CATEGORIES.length; i++) {
           cat = CATEGORIES[i];
-          isActive = (state.category === cat);
+          btn = document.createElement("button");
+          btn.type = "button";
+
           cls = "filter-pill";
-          if (cat === "Weak Spots") { cls += " weak-pill"; }
-          if (isActive) { cls += " active"; }
+          if (cat === "Weak Spots") {
+            cls += " weak-pill";
+          }
+          if (state.category === cat) {
+            cls += " active";
+          }
+          btn.className = cls;
 
           if (cat === "Weak Spots") {
-            label = "&#9733; Weak Spots (" + weakCount + ")";
-          } else if (cat === "All") {
-            label = "All (" + CARDS.length + ")";
+            btn.innerHTML = weakCount > 0
+              ? "&#9733; Weak Spots (" + weakCount + ")"
+              : "&#9733; Weak Spots";
           } else {
-            label = cat;
+            btn.innerHTML = cat;
           }
 
-          html += '<button class="' + cls + '" type="button" data-cat="' + cat + '">' + label + "</button>";
-        }
-
-        filterScroll.innerHTML = html;
-
-        // Bind click listeners to each pill
-        var buttons = filterScroll.getElementsByTagName("button");
-        for (i = 0; i < buttons.length; i++) {
-          buttons[i].onclick = function() {
-            var chosen = this.getAttribute("data-cat");
-            if (chosen && chosen !== state.category) {
-              state.category = chosen;
-              rebuildDeck(true);
-            }
-          };
+          bindFilterClick(btn, cat);
+          filterScroll.appendChild(btn);
         }
       }
 
       function renderControls() {
         if (state.studyMode === "ambient") {
-          studyModeBtn.innerHTML = "Ambient Auto-Reveal";
           studyModeBtn.className = "top-btn mode-ambient";
+          studyModeBtn.innerHTML = "Ambient Auto-Reveal";
         } else {
-          studyModeBtn.innerHTML = "Always Show Answer";
           studyModeBtn.className = "top-btn";
+          studyModeBtn.innerHTML = "Always Show Answer";
         }
 
         if (state.isPlaying) {
-          playBtn.innerHTML = "&#10074;&#10074; Pause";
           playBtn.className = "ctrl-btn primary";
+          playBtn.innerHTML = "&#10074;&#10074; Pause";
         } else {
-          playBtn.innerHTML = "&#9654; Play";
           playBtn.className = "ctrl-btn";
+          playBtn.innerHTML = "&#9654; Play";
         }
 
         intervalBtn.innerHTML = "Speed: " + INTERVALS[state.intervalIdx] + "s";
@@ -1875,26 +2196,31 @@
           shuffleBtn.className = "ctrl-btn";
           shuffleBtn.innerHTML = "&#8644; Shuffle";
         }
+
+        updateLayoutHeights();
       }
 
       function renderCard() {
         var total = state.filteredCards.length;
 
         if (total === 0) {
+          cardCounter.innerHTML = "0 / 0";
           cardEl.className = "card hidden";
           emptyState.className = "card empty-state";
-          cardCounter.innerHTML = "0 / 0";
-          progressFill.style.width = "0%";
+          updateLayoutHeights();
           return;
         }
 
+        if (state.currentIndex < 0 || state.currentIndex >= total) {
+          state.currentIndex = 0;
+        }
+
+        var card = state.filteredCards[state.currentIndex];
         cardEl.className = "card";
         emptyState.className = "card empty-state hidden";
 
-        var card = state.filteredCards[state.currentIndex];
         cardCounter.innerHTML = (state.currentIndex + 1) + " / " + total;
-
-        catBadge.className = getBadgeClass(card.cat);
+        catBadge.className = "cat-badge " + getBadgeClass(card.cat);
         catBadge.innerHTML = card.cat;
 
         if (state.weakSpots[card.id]) {
@@ -1907,9 +2233,10 @@
 
         cardTitle.innerHTML = card.title;
         cardPrompt.innerHTML = card.prompt;
+
         if (card.style === "concept") {
           cardAnswer.className = "formula-box concept-box";
-          cardAnswer.innerHTML = card.answer;
+          cardAnswer.innerHTML = wrapConceptTables(card.answer);
         } else {
           cardAnswer.className = "formula-box";
           cardAnswer.innerHTML = formatFormulaHtml(card.answer);
@@ -1923,12 +2250,12 @@
         } else {
           cardDivider.className = "card-divider hidden";
           cardBack.className = "card-back hidden";
-          if (state.studyMode === "ambient" && state.isPlaying) {
-            cardHint.innerHTML = "Auto-reveals halfway &bull; Tap card to reveal now";
-          } else {
-            cardHint.innerHTML = "Tap anywhere on card to reveal answer";
-          }
+          cardHint.innerHTML = state.studyMode === "ambient"
+            ? "Auto-reveals halfway &bull; Tap card to flip now"
+            : "Tap anywhere on card to reveal answer";
         }
+
+        updateLayoutHeights();
       }
 
       function renderAll() {
@@ -1936,6 +2263,7 @@
         renderFilters();
         renderControls();
         renderCard();
+        updateLayoutHeights();
       }
 
       // =========================================================================
@@ -1949,6 +2277,7 @@
         state.isRevealed = (state.studyMode === "full");
         progressFill.style.width = "0%";
         renderCard();
+        try { window.scrollTo(0, 0); } catch (e) {}
       }
 
       function goPrev() {
@@ -1959,51 +2288,51 @@
         state.isRevealed = (state.studyMode === "full");
         progressFill.style.width = "0%";
         renderCard();
+        try { window.scrollTo(0, 0); } catch (e) {}
       }
 
-      function startTicker() {
-        if (tickTimer !== null) {
-          clearInterval(tickTimer);
-        }
-        tickTimer = setInterval(function() {
-          if (!state.isPlaying || state.filteredCards.length === 0) {
-            return;
-          }
-          var totalMs = INTERVALS[state.intervalIdx] * 1000;
-          state.elapsedMs += 200;
-
-          var pct = (state.elapsedMs / totalMs) * 100;
-          if (pct > 100) { pct = 100; }
-          progressFill.style.width = pct + "%";
-
-          if (state.studyMode === "ambient" && !state.isRevealed && state.elapsedMs >= totalMs / 2) {
-            state.isRevealed = true;
-            renderCard();
-          }
-
-          if (state.elapsedMs >= totalMs) {
-            goNext();
-          }
-        }, 200);
-      }
-
-      // =========================================================================
-      // 8. EVENT HANDLERS (CLICK, TOUCH SWIPE & KEYBOARD)
-      // =========================================================================
-      cardEl.onclick = function() {
+      function toggleReveal() {
         if (state.filteredCards.length === 0) { return; }
         state.isRevealed = !state.isRevealed;
         renderCard();
-      };
+      }
 
-      starBtn.onclick = function(e) {
-        if (e && e.stopPropagation) {
-          e.stopPropagation();
-        } else if (window.event) {
-          window.event.cancelBubble = true;
-        }
+      function togglePlay() {
+        state.isPlaying = !state.isPlaying;
+        renderControls();
+      }
+
+      function cycleInterval() {
+        state.intervalIdx = (state.intervalIdx + 1) % INTERVALS.length;
+        state.elapsedMs = 0;
+        progressFill.style.width = "0%";
+        savePrefs();
+        renderControls();
+      }
+
+      function toggleShuffle() {
+        state.isShuffled = !state.isShuffled;
+        savePrefs();
+        rebuildDeck(true);
+      }
+
+      function toggleStudyMode() {
+        state.studyMode = (state.studyMode === "ambient") ? "full" : "ambient";
+        state.elapsedMs = 0;
+        state.isRevealed = (state.studyMode === "full");
+        progressFill.style.width = "0%";
+        savePrefs();
+        renderAll();
+      }
+
+      function cycleTheme() {
+        state.themeIdx = (state.themeIdx + 1) % THEMES.length;
+        savePrefs();
+        applyTheme();
+      }
+
+      function toggleStarCurrent() {
         if (state.filteredCards.length === 0) { return; }
-
         var card = state.filteredCards[state.currentIndex];
         if (state.weakSpots[card.id]) {
           delete state.weakSpots[card.id];
@@ -2018,63 +2347,72 @@
           renderFilters();
           renderCard();
         }
-      };
+      }
 
-      showAllBtn.onclick = function() {
+      function startTicker() {
+        if (tickTimer) {
+          clearInterval(tickTimer);
+        }
+        tickTimer = setInterval(function() {
+          if (!state.isPlaying || state.filteredCards.length === 0) { return; }
+          var totalMs = INTERVALS[state.intervalIdx] * 1000;
+          state.elapsedMs += 100;
+
+          if (state.studyMode === "ambient" && !state.isRevealed && state.elapsedMs >= totalMs / 2) {
+            state.isRevealed = true;
+            renderCard();
+          }
+
+          var pct = (state.elapsedMs / totalMs) * 100;
+          if (pct > 100) { pct = 100; }
+          progressFill.style.width = pct + "%";
+
+          if (state.elapsedMs >= totalMs) {
+            goNext();
+          }
+        }, 100);
+      }
+
+      // =========================================================================
+      // 8. EVENT LISTENERS (MOUSE, TOUCH & KEYBOARD)
+      // =========================================================================
+      function isInsideStarBtn(target) {
+        var node = target;
+        while (node && node !== cardEl) {
+          if (node === starBtn) {
+            return true;
+          }
+          node = node.parentNode;
+        }
+        return false;
+      }
+
+      studyModeBtn.addEventListener("click", toggleStudyMode, false);
+      themeBtn.addEventListener("click", cycleTheme, false);
+      prevBtn.addEventListener("click", goPrev, false);
+      flipBtn.addEventListener("click", toggleReveal, false);
+      nextBtn.addEventListener("click", goNext, false);
+      playBtn.addEventListener("click", togglePlay, false);
+      intervalBtn.addEventListener("click", cycleInterval, false);
+      shuffleBtn.addEventListener("click", toggleShuffle, false);
+
+      starBtn.addEventListener("click", function(e) {
+        if (e && e.stopPropagation) { e.stopPropagation(); }
+        toggleStarCurrent();
+      }, false);
+
+      showAllBtn.addEventListener("click", function() {
         state.category = "All";
+        savePrefs();
         rebuildDeck(true);
-      };
+      }, false);
 
-      studyModeBtn.onclick = function() {
-        state.studyMode = (state.studyMode === "ambient") ? "full" : "ambient";
-        state.isRevealed = (state.studyMode === "full");
-        state.elapsedMs = 0;
-        progressFill.style.width = "0%";
-        savePrefs();
-        renderControls();
-        renderCard();
-      };
+      cardEl.addEventListener("click", function(e) {
+        if (isInsideStarBtn(e.target)) { return; }
+        if ((new Date().getTime() - lastSwipeTime) < 400) { return; }
+        toggleReveal();
+      }, false);
 
-      themeBtn.onclick = function() {
-        state.themeIdx = (state.themeIdx + 1) % THEMES.length;
-        savePrefs();
-        applyTheme();
-      };
-
-      prevBtn.onclick = function() {
-        goPrev();
-      };
-
-      flipBtn.onclick = function() {
-        if (state.filteredCards.length === 0) { return; }
-        state.isRevealed = !state.isRevealed;
-        renderCard();
-      };
-
-      nextBtn.onclick = function() {
-        goNext();
-      };
-
-      playBtn.onclick = function() {
-        state.isPlaying = !state.isPlaying;
-        renderControls();
-        renderCard();
-      };
-
-      intervalBtn.onclick = function() {
-        state.intervalIdx = (state.intervalIdx + 1) % INTERVALS.length;
-        state.elapsedMs = 0;
-        progressFill.style.width = "0%";
-        savePrefs();
-        renderControls();
-      };
-
-      shuffleBtn.onclick = function() {
-        state.isShuffled = !state.isShuffled;
-        rebuildDeck(true);
-      };
-
-      // Touch swipe navigation on the card
       cardEl.addEventListener("touchstart", function(e) {
         if (!e.touches || e.touches.length === 0) { return; }
         touchStartX = e.touches[0].clientX;
@@ -2085,7 +2423,8 @@
         if (!e.changedTouches || e.changedTouches.length === 0) { return; }
         var dx = e.changedTouches[0].clientX - touchStartX;
         var dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          lastSwipeTime = new Date().getTime();
           if (dx < 0) {
             goNext();
           } else {
@@ -2094,30 +2433,34 @@
         }
       }, false);
 
-      // Optional keyboard shortcuts for desktop preview
-      document.onkeydown = function(e) {
+      document.addEventListener("keydown", function(e) {
         var evt = e || window.event;
+        if (evt.metaKey || evt.ctrlKey || evt.altKey) { return; }
         var code = evt.keyCode || evt.which;
-        if (code === 39) {
+        if (code === 39) { // Right arrow
           goNext();
-        } else if (code === 37) {
+        } else if (code === 37) { // Left arrow
           goPrev();
-        } else if (code === 32) {
+        } else if (code === 32) { // Space
           if (evt.preventDefault) { evt.preventDefault(); }
-          if (state.filteredCards.length > 0) {
-            state.isRevealed = !state.isRevealed;
-            renderCard();
-          }
-        } else if (code === 80) {
-          state.isPlaying = !state.isPlaying;
-          renderControls();
-          renderCard();
+          toggleReveal();
+        } else if (code === 80) { // P
+          togglePlay();
+        } else if (code === 83) { // S
+          toggleStarCurrent();
         }
-      };
+      }, false);
 
       // =========================================================================
       // 9. INITIALIZE APP
       // =========================================================================
+      if (window.addEventListener) {
+        window.addEventListener("resize", updateLayoutHeights, false);
+        window.addEventListener("orientationchange", function() {
+          setTimeout(updateLayoutHeights, 150);
+        }, false);
+      }
+
       loadPrefs();
       rebuildDeck(true);
       startTicker();
