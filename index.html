@@ -202,6 +202,18 @@
       color: #FFFFFF;
     }
 
+    .filter-pill.mastered-pill {
+      border-color: #86EFAC;
+      background-color: #F0FDF4;
+      color: #166534;
+    }
+
+    .filter-pill.mastered-pill.active {
+      background-color: #16A34A;
+      border-color: #15803D;
+      color: #FFFFFF;
+    }
+
     /* =========================================================================
        FLASHCARD STAGE (Normal Block Flow — Prevents iOS 9-12 Clipping)
        ========================================================================= */
@@ -279,6 +291,43 @@
     .badge-aa      { background-color: #FEF3C7; color: #92400E; border-color: #FDE68A; }
     .badge-perf    { background-color: #D1FAE5; color: #065F46; border-color: #A7F3D0; }
     .badge-ethics  { background-color: #E0F2FE; color: #075985; border-color: #BAE6FD; }
+
+    .card-header-actions {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .card-know-btn {
+      min-height: 38px;
+      padding: 6px 13px;
+      margin: 0 8px 4px 0;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+      color: #475569;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      white-space: nowrap;
+      -webkit-appearance: none;
+    }
+
+    .card-know-btn:active {
+      background-color: #DCFCE7;
+    }
+
+    .card-know-btn.mastered {
+      background-color: #DCFCE7;
+      border-color: #22C55E;
+      color: #15803D;
+    }
 
     .card-star-btn {
       min-height: 38px;
@@ -552,6 +601,95 @@
       margin: 0 0 20px 0;
     }
 
+    /* Mastered View Banner (Reset Controls) */
+    .mastered-banner {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto 12px auto;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      color: #166534;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .mastered-reset-btn {
+      min-height: 34px;
+      padding: 5px 12px;
+      margin: 2px 0 2px 8px;
+      border-radius: 8px;
+      border: 1px solid #86EFAC;
+      background-color: #FFFFFF;
+      color: #15803D;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      white-space: nowrap;
+      -webkit-appearance: none;
+    }
+
+    .mastered-reset-btn.confirming {
+      background-color: #DC2626;
+      border-color: #B91C1C;
+      color: #FFFFFF;
+    }
+
+    /* Floating Wall Mode Exit Pill */
+    .wall-bar {
+      position: fixed;
+      right: 16px;
+      bottom: 14px;
+      z-index: 50;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 5px 6px 5px 12px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    .wall-meta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      margin-right: 10px;
+      white-space: nowrap;
+    }
+
+    .wall-exit-btn {
+      min-height: 34px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid #1D4ED8;
+      background-color: #2563EB;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      white-space: nowrap;
+      -webkit-appearance: none;
+    }
+
     /* =========================================================================
        BOTTOM CONTROL BAR
        ========================================================================= */
@@ -676,6 +814,18 @@
       color: #FFFFFF;
     }
 
+    body.theme-dark .filter-pill.mastered-pill {
+      background-color: #052E16;
+      border-color: #166534;
+      color: #86EFAC;
+    }
+
+    body.theme-dark .filter-pill.mastered-pill.active {
+      background-color: #16A34A;
+      border-color: #4ADE80;
+      color: #FFFFFF;
+    }
+
     body.theme-dark .card {
       background-color: #1E293B;
       border-color: #334155;
@@ -696,6 +846,45 @@
     body.theme-dark .badge-aa      { background-color: #451A03; color: #FDE68A; border-color: #B45309; }
     body.theme-dark .badge-perf    { background-color: #064E3B; color: #A7F3D0; border-color: #059669; }
     body.theme-dark .badge-ethics  { background-color: #0C4A6E; color: #BAE6FD; border-color: #0284C7; }
+
+    body.theme-dark .card-know-btn {
+      background-color: #334155;
+      border-color: #475569;
+      color: #E2E8F0;
+    }
+
+    body.theme-dark .card-know-btn.mastered {
+      background-color: #052E16;
+      border-color: #22C55E;
+      color: #86EFAC;
+    }
+
+    body.theme-dark .mastered-banner {
+      background-color: #052E16;
+      border-color: #166534;
+      color: #BBF7D0;
+    }
+
+    body.theme-dark .mastered-reset-btn {
+      background-color: #1E293B;
+      border-color: #22C55E;
+      color: #86EFAC;
+    }
+
+    body.theme-dark .mastered-reset-btn.confirming {
+      background-color: #DC2626;
+      border-color: #F87171;
+      color: #FFFFFF;
+    }
+
+    body.theme-dark .wall-bar {
+      background-color: rgba(30, 41, 59, 0.94);
+      border-color: #475569;
+    }
+
+    body.theme-dark .wall-meta {
+      color: #CBD5E1;
+    }
 
     body.theme-dark .card-star-btn {
       background-color: #334155;
@@ -859,6 +1048,18 @@
       color: #F3E2C0;
     }
 
+    body.theme-dim .filter-pill.mastered-pill {
+      background-color: #0B1A11;
+      border-color: #1A3A26;
+      color: #7EB59F;
+    }
+
+    body.theme-dim .filter-pill.mastered-pill.active {
+      background-color: #1A4D2E;
+      border-color: #2E7D4A;
+      color: #C4E3D0;
+    }
+
     body.theme-dim .card {
       background-color: #12151C;
       border-color: #222834;
@@ -879,6 +1080,52 @@
     body.theme-dim .badge-aa      { background-color: #241C0E; color: #C2A46E; border-color: #4A391C; }
     body.theme-dim .badge-perf    { background-color: #0F241D; color: #7EB59F; border-color: #1E4739; }
     body.theme-dim .badge-ethics  { background-color: #0F2029; color: #7FAFC7; border-color: #1E3F52; }
+
+    body.theme-dim .card-know-btn {
+      background-color: #171A22;
+      border-color: #2A303C;
+      color: #9BA3AF;
+    }
+
+    body.theme-dim .card-know-btn.mastered {
+      background-color: #0B1A11;
+      border-color: #2E7D4A;
+      color: #7EB59F;
+    }
+
+    body.theme-dim .mastered-banner {
+      background-color: #0B1A11;
+      border-color: #1A3A26;
+      color: #98BFA5;
+    }
+
+    body.theme-dim .mastered-reset-btn {
+      background-color: #12151C;
+      border-color: #2E7D4A;
+      color: #7EB59F;
+    }
+
+    body.theme-dim .mastered-reset-btn.confirming {
+      background-color: #7F1D1D;
+      border-color: #B91C1C;
+      color: #FCA5A5;
+    }
+
+    body.theme-dim .wall-bar {
+      background-color: rgba(18, 21, 28, 0.94);
+      border-color: #2A303C;
+      box-shadow: none;
+    }
+
+    body.theme-dim .wall-meta {
+      color: #8B94A3;
+    }
+
+    body.theme-dim .wall-exit-btn {
+      background-color: #1D3A6E;
+      border-color: #345BA3;
+      color: #D2E0F5;
+    }
 
     body.theme-dim .card-star-btn {
       background-color: #171A22;
@@ -1011,6 +1258,12 @@
       .card-star-btn {
         min-height: 34px;
         padding: 4px 11px;
+        margin-bottom: 2px;
+        font-size: 13px;
+      }
+      .card-know-btn {
+        min-height: 34px;
+        padding: 4px 10px;
         margin-bottom: 2px;
         font-size: 13px;
       }
@@ -1157,6 +1410,139 @@
         font-size: 13px;
       }
     }
+
+    /* =========================================================================
+       WALL / GLANCE MODE (Hides Chrome & Enlarges Typography for Distance)
+       ========================================================================= */
+    body.wall-mode .top-bar,
+    body.wall-mode .filter-bar,
+    body.wall-mode .bottom-bar,
+    body.wall-mode .mastered-banner {
+      display: none !important;
+    }
+
+    body.wall-mode .stage {
+      padding: 18px 22px 68px 22px;
+    }
+
+    body.wall-mode .card {
+      max-width: 1120px;
+    }
+
+    body.wall-mode .card-inner {
+      padding: 24px 30px 22px 30px;
+    }
+
+    body.wall-mode .cat-badge {
+      font-size: 14px;
+      padding: 6px 14px;
+    }
+
+    body.wall-mode .card-title {
+      font-size: 35px;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+
+    body.wall-mode .card-prompt {
+      font-size: 21px;
+      line-height: 1.38;
+    }
+
+    body.wall-mode .card-divider {
+      margin: 14px 0 16px 0;
+    }
+
+    body.wall-mode .formula-box {
+      font-size: 23px;
+      line-height: 1.5;
+      padding: 16px 22px;
+      margin-bottom: 14px;
+    }
+
+    body.wall-mode .formula-box.concept-box {
+      font-size: 19.5px;
+      line-height: 1.46;
+      padding: 15px 20px;
+    }
+
+    body.wall-mode .mini-table {
+      font-size: 17px;
+      line-height: 1.38;
+    }
+
+    body.wall-mode .mini-table th {
+      font-size: 13.5px;
+    }
+
+    body.wall-mode .mini-table th,
+    body.wall-mode .mini-table td {
+      padding: 6px 8px;
+    }
+
+    body.wall-mode .tip-box {
+      font-size: 19px;
+      line-height: 1.45;
+      padding: 14px 18px;
+    }
+
+    body.wall-mode .tip-label {
+      font-size: 15px;
+    }
+
+    body.wall-mode .card-footer-hint {
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    /* Wall Mode scaled neatly for 1024x768 iPad landscape */
+    @media (max-height: 820px) {
+      body.wall-mode .stage {
+        padding: 12px 18px 62px 18px;
+      }
+      body.wall-mode .card-inner {
+        padding: 16px 24px 14px 24px;
+      }
+      body.wall-mode .card-title {
+        font-size: 29px;
+        margin-bottom: 5px;
+      }
+      body.wall-mode .card-prompt {
+        font-size: 18px;
+      }
+      body.wall-mode .formula-box {
+        font-size: 20px;
+        line-height: 1.45;
+        padding: 13px 18px;
+        margin-bottom: 10px;
+      }
+      body.wall-mode .formula-box.concept-box {
+        font-size: 17px;
+        line-height: 1.4;
+        padding: 12px 16px;
+      }
+      body.wall-mode .mini-table {
+        font-size: 15.5px;
+        line-height: 1.34;
+      }
+      body.wall-mode .tip-box {
+        font-size: 17px;
+        line-height: 1.4;
+        padding: 11px 16px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body.wall-mode .card-title {
+        font-size: 26px;
+      }
+      body.wall-mode .formula-box {
+        font-size: 17px;
+      }
+      body.wall-mode .tip-box {
+        font-size: 15.5px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1166,9 +1552,10 @@
       <div class="brand-group">
         <span class="app-title">CFA L3 Study Display</span>
         <span id="cardCounter" class="card-counter">1 / 61</span>
-        <span class="version-tag">v4</span>
+        <span class="version-tag">v5</span>
       </div>
       <div class="top-actions">
+        <button id="wallModeBtn" class="top-btn" type="button">Wall Mode</button>
         <button id="studyModeBtn" class="top-btn mode-ambient" type="button">Ambient Auto-Reveal</button>
         <button id="themeBtn" class="top-btn" type="button">Theme: Bright</button>
         <button id="reloadBtn" class="top-btn" type="button" title="Reload latest version">&#8635;</button>
@@ -1182,6 +1569,12 @@
 
     <!-- Main Flashcard Stage -->
     <div id="stageEl" class="stage">
+      <!-- Mastered Deck Banner (Visible Only in Mastered Filter) -->
+      <div id="masteredBanner" class="mastered-banner hidden">
+        <span id="masteredBannerText">Viewing mastered cards hidden from active rotation.</span>
+        <button id="resetMasteredBtn" class="mastered-reset-btn" type="button">Reset All Mastered</button>
+      </div>
+
       <div id="cardEl" class="card">
         <div class="card-progress-track">
           <div id="progressFill" class="card-progress-fill"></div>
@@ -1190,7 +1583,10 @@
           <div>
             <div class="card-header">
               <span id="catBadge" class="cat-badge badge-command">Command Words</span>
-              <button id="starBtn" class="card-star-btn" type="button">&#9734; Weak Spot</button>
+              <div class="card-header-actions">
+                <button id="knowBtn" class="card-know-btn" type="button">&#10003; Know It</button>
+                <button id="starBtn" class="card-star-btn" type="button">&#9734; Weak Spot</button>
+              </div>
             </div>
 
             <div class="card-front">
@@ -1213,12 +1609,13 @@
         </div>
       </div>
 
-      <!-- Empty State for Weak Spots Filter -->
+      <!-- Empty State (Weak Spots / Mastered / All Cards Mastered) -->
       <div id="emptyState" class="card empty-state hidden">
-        <h2>No Weak Spots Starred Yet</h2>
-        <p>Tap <strong>&#9734; Weak Spot</strong> on any flashcard to build your personal review deck.</p>
+        <h2 id="emptyTitle">No Weak Spots Starred Yet</h2>
+        <p id="emptyDesc">Tap <strong>&#9734; Weak Spot</strong> on any flashcard to build your personal review deck.</p>
         <div>
-          <button id="showAllBtn" class="ctrl-btn primary" type="button">Show All 61 Cards</button>
+          <button id="emptyActionBtn" class="ctrl-btn primary" type="button">Show All Cards</button>
+          <button id="emptySecondaryBtn" class="ctrl-btn hidden" type="button">View Mastered</button>
         </div>
       </div>
     </div>
@@ -1231,6 +1628,13 @@
       <button id="playBtn" class="ctrl-btn primary" type="button">&#10074;&#10074; Pause</button>
       <button id="intervalBtn" class="ctrl-btn" type="button">Speed: 30s</button>
       <button id="shuffleBtn" class="ctrl-btn" type="button">&#8644; Shuffle</button>
+      <button id="boostBtn" class="ctrl-btn" type="button">2&times; Weak: Off</button>
+    </div>
+
+    <!-- Floating Wall Mode Exit Bar -->
+    <div id="wallBar" class="wall-bar hidden">
+      <span id="wallMeta" class="wall-meta">1 / 61</span>
+      <button id="wallExitBtn" class="wall-exit-btn" type="button">Exit Wall Mode</button>
     </div>
   </div>
 
@@ -1766,7 +2170,8 @@
         "Fixed Income",
         "Derivatives & FX",
         "Portfolio & Perf",
-        "Ethics & GIPS"
+        "Ethics & GIPS",
+        "Mastered"
       ];
 
       var THEMES = ["bright", "dark", "dim"];
@@ -1781,14 +2186,19 @@
         studyMode: "ambient", // "ambient" (flip halfway) or "full" (always show answer)
         isPlaying: true,
         isShuffled: false,
+        boostWeak: false,
+        wallMode: false,
         isRevealed: false,
         currentIndex: 0,
         elapsedMs: 0,
         filteredCards: [],
-        weakSpots: {}
+        weakSpots: {},
+        mastered: {},
+        resetConfirmPending: false
       };
 
       var tickTimer = null;
+      var resetConfirmTimer = null;
       var touchStartX = 0;
       var touchStartY = 0;
       var lastSwipeTime = 0;
@@ -1796,37 +2206,52 @@
       // =========================================================================
       // 3. DOM ELEMENT REFERENCES
       // =========================================================================
-      var topBar       = document.getElementById("topBar");
-      var filterBar    = document.getElementById("filterBar");
-      var filterScroll = document.getElementById("filterScroll");
-      var stageEl      = document.getElementById("stageEl");
-      var bottomBar    = document.getElementById("bottomBar");
+      var topBar            = document.getElementById("topBar");
+      var filterBar         = document.getElementById("filterBar");
+      var filterScroll      = document.getElementById("filterScroll");
+      var stageEl           = document.getElementById("stageEl");
+      var bottomBar         = document.getElementById("bottomBar");
 
-      var cardCounter  = document.getElementById("cardCounter");
-      var studyModeBtn = document.getElementById("studyModeBtn");
-      var themeBtn     = document.getElementById("themeBtn");
-      var reloadBtn    = document.getElementById("reloadBtn");
-      var cardEl       = document.getElementById("cardEl");
-      var progressFill = document.getElementById("progressFill");
-      var catBadge     = document.getElementById("catBadge");
-      var starBtn      = document.getElementById("starBtn");
-      var cardTitle    = document.getElementById("cardTitle");
-      var cardPrompt   = document.getElementById("cardPrompt");
-      var cardDivider  = document.getElementById("cardDivider");
-      var cardBack     = document.getElementById("cardBack");
-      var cardAnswer   = document.getElementById("cardAnswer");
-      var cardTip      = document.getElementById("cardTip");
-      var cardHint     = document.getElementById("cardHint");
+      var cardCounter       = document.getElementById("cardCounter");
+      var wallModeBtn       = document.getElementById("wallModeBtn");
+      var studyModeBtn      = document.getElementById("studyModeBtn");
+      var themeBtn          = document.getElementById("themeBtn");
+      var reloadBtn         = document.getElementById("reloadBtn");
 
-      var emptyState   = document.getElementById("emptyState");
-      var showAllBtn   = document.getElementById("showAllBtn");
+      var masteredBanner    = document.getElementById("masteredBanner");
+      var masteredBannerTxt = document.getElementById("masteredBannerText");
+      var resetMasteredBtn  = document.getElementById("resetMasteredBtn");
 
-      var prevBtn      = document.getElementById("prevBtn");
-      var flipBtn      = document.getElementById("flipBtn");
-      var nextBtn      = document.getElementById("nextBtn");
-      var playBtn      = document.getElementById("playBtn");
-      var intervalBtn  = document.getElementById("intervalBtn");
-      var shuffleBtn   = document.getElementById("shuffleBtn");
+      var cardEl            = document.getElementById("cardEl");
+      var progressFill      = document.getElementById("progressFill");
+      var catBadge          = document.getElementById("catBadge");
+      var knowBtn           = document.getElementById("knowBtn");
+      var starBtn           = document.getElementById("starBtn");
+      var cardTitle         = document.getElementById("cardTitle");
+      var cardPrompt        = document.getElementById("cardPrompt");
+      var cardDivider       = document.getElementById("cardDivider");
+      var cardBack          = document.getElementById("cardBack");
+      var cardAnswer        = document.getElementById("cardAnswer");
+      var cardTip           = document.getElementById("cardTip");
+      var cardHint          = document.getElementById("cardHint");
+
+      var emptyState        = document.getElementById("emptyState");
+      var emptyTitle        = document.getElementById("emptyTitle");
+      var emptyDesc         = document.getElementById("emptyDesc");
+      var emptyActionBtn    = document.getElementById("emptyActionBtn");
+      var emptySecondaryBtn = document.getElementById("emptySecondaryBtn");
+
+      var prevBtn           = document.getElementById("prevBtn");
+      var flipBtn           = document.getElementById("flipBtn");
+      var nextBtn           = document.getElementById("nextBtn");
+      var playBtn           = document.getElementById("playBtn");
+      var intervalBtn       = document.getElementById("intervalBtn");
+      var shuffleBtn        = document.getElementById("shuffleBtn");
+      var boostBtn          = document.getElementById("boostBtn");
+
+      var wallBar           = document.getElementById("wallBar");
+      var wallMeta          = document.getElementById("wallMeta");
+      var wallExitBtn       = document.getElementById("wallExitBtn");
 
       // =========================================================================
       // 4. PERSISTENCE (LOCALSTORAGE WITH TRY/CATCH FOR PRIVATE SAFARI)
@@ -1858,8 +2283,14 @@
           if (typeof data.isShuffled === "boolean") {
             state.isShuffled = data.isShuffled;
           }
+          if (typeof data.boostWeak === "boolean") {
+            state.boostWeak = data.boostWeak;
+          }
           if (data.weakSpots && typeof data.weakSpots === "object") {
             state.weakSpots = data.weakSpots;
+          }
+          if (data.mastered && typeof data.mastered === "object") {
+            state.mastered = data.mastered;
           }
         } catch (e) {
           // Ignore storage errors (e.g., Safari Private Mode)
@@ -1874,7 +2305,9 @@
             studyMode: state.studyMode,
             category: state.category,
             isShuffled: state.isShuffled,
-            weakSpots: state.weakSpots
+            boostWeak: state.boostWeak,
+            weakSpots: state.weakSpots,
+            mastered: state.mastered
           };
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (e) {
@@ -1898,8 +2331,30 @@
       function countWeakSpots() {
         var count = 0;
         for (var i = 0; i < CARDS.length; i++) {
-          if (state.weakSpots[CARDS[i].id]) {
+          if (state.weakSpots[CARDS[i].id] && !state.mastered[CARDS[i].id]) {
             count++;
+          }
+        }
+        return count;
+      }
+
+      function countMastered() {
+        var count = 0;
+        for (var i = 0; i < CARDS.length; i++) {
+          if (state.mastered[CARDS[i].id]) {
+            count++;
+          }
+        }
+        return count;
+      }
+
+      function countMasteredInCategory(catName) {
+        var count = 0;
+        for (var i = 0; i < CARDS.length; i++) {
+          if (state.mastered[CARDS[i].id]) {
+            if (catName === "All" || CARDS[i].cat === catName) {
+              count++;
+            }
           }
         }
         return count;
@@ -1917,23 +2372,95 @@
         return copy;
       }
 
+      // Injects a second spaced-out copy of each starred Weak Spot into active rotation
+      function injectBoostedCards(baseList) {
+        if (baseList.length <= 1) {
+          return baseList;
+        }
+        var result = baseList.slice(0);
+        var extras = [];
+        var i, card, baseIdx, targetIdx, offset, cand, prevCard, nextCard, inserted;
+
+        for (i = 0; i < baseList.length; i++) {
+          if (state.weakSpots[baseList[i].id]) {
+            extras.push(baseList[i]);
+          }
+        }
+        if (extras.length === 0) {
+          return result;
+        }
+
+        for (i = 0; i < extras.length; i++) {
+          card = extras[i];
+          baseIdx = 0;
+          for (offset = 0; offset < result.length; offset++) {
+            if (result[offset].id === card.id) {
+              baseIdx = offset;
+              break;
+            }
+          }
+          targetIdx = (baseIdx + Math.max(2, Math.floor(result.length / 2))) % (result.length + 1);
+          inserted = false;
+
+          for (offset = 0; offset <= result.length; offset++) {
+            cand = (targetIdx + offset) % (result.length + 1);
+            prevCard = cand > 0 ? result[cand - 1] : null;
+            nextCard = cand < result.length ? result[cand] : null;
+            if ((!prevCard || prevCard.id !== card.id) && (!nextCard || nextCard.id !== card.id)) {
+              result.splice(cand, 0, card);
+              inserted = true;
+              break;
+            }
+          }
+          if (!inserted) {
+            result.push(card);
+          }
+        }
+        return result;
+      }
+
+      function clearResetConfirm() {
+        state.resetConfirmPending = false;
+        if (resetConfirmTimer) {
+          clearTimeout(resetConfirmTimer);
+          resetConfirmTimer = null;
+        }
+        if (resetMasteredBtn) {
+          resetMasteredBtn.className = "mastered-reset-btn";
+          resetMasteredBtn.innerHTML = "Reset All Mastered";
+        }
+      }
+
       function rebuildDeck(resetIndex) {
         var list = [];
         var i, card;
         for (i = 0; i < CARDS.length; i++) {
           card = CARDS[i];
-          if (state.category === "All") {
-            list.push(card);
+          if (state.category === "Mastered") {
+            if (state.mastered[card.id]) {
+              list.push(card);
+            }
           } else if (state.category === "Weak Spots") {
-            if (state.weakSpots[card.id]) {
+            if (state.weakSpots[card.id] && !state.mastered[card.id]) {
+              list.push(card);
+            }
+          } else if (state.category === "All") {
+            if (!state.mastered[card.id]) {
               list.push(card);
             }
           } else if (card.cat === state.category) {
-            list.push(card);
+            if (!state.mastered[card.id]) {
+              list.push(card);
+            }
           }
         }
 
-        state.filteredCards = state.isShuffled ? shuffleCopy(list) : list;
+        var ordered = state.isShuffled ? shuffleCopy(list) : list;
+        if (state.boostWeak && state.category !== "Weak Spots" && state.category !== "Mastered") {
+          ordered = injectBoostedCards(ordered);
+        }
+
+        state.filteredCards = ordered;
         if (resetIndex || state.currentIndex >= state.filteredCards.length) {
           state.currentIndex = 0;
         }
@@ -1942,6 +2469,7 @@
         if (progressFill) {
           progressFill.style.width = "0%";
         }
+        clearResetConfirm();
         renderAll();
       }
 
@@ -2182,11 +2710,14 @@
       // =========================================================================
       function applyTheme() {
         var theme = THEMES[state.themeIdx] || "bright";
-        if (theme === "bright") {
-          document.body.className = "";
-        } else {
-          document.body.className = "theme-" + theme;
+        var classes = [];
+        if (theme !== "bright") {
+          classes.push("theme-" + theme);
         }
+        if (state.wallMode) {
+          classes.push("wall-mode");
+        }
+        document.body.className = classes.join(" ");
         themeBtn.innerHTML = "Theme: " + THEME_LABELS[theme];
       }
 
@@ -2203,6 +2734,7 @@
         if (!filterScroll) { return; }
         filterScroll.innerHTML = "";
         var weakCount = countWeakSpots();
+        var masteredCount = countMastered();
         var i, cat, btn, cls;
 
         for (i = 0; i < CATEGORIES.length; i++) {
@@ -2213,6 +2745,8 @@
           cls = "filter-pill";
           if (cat === "Weak Spots") {
             cls += " weak-pill";
+          } else if (cat === "Mastered") {
+            cls += " mastered-pill";
           }
           if (state.category === cat) {
             cls += " active";
@@ -2223,6 +2757,10 @@
             btn.innerHTML = weakCount > 0
               ? "&#9733; Weak Spots (" + weakCount + ")"
               : "&#9733; Weak Spots";
+          } else if (cat === "Mastered") {
+            btn.innerHTML = masteredCount > 0
+              ? "&#10003; Mastered (" + masteredCount + ")"
+              : "&#10003; Mastered";
           } else {
             btn.innerHTML = cat;
           }
@@ -2233,6 +2771,14 @@
       }
 
       function renderControls() {
+        if (state.wallMode) {
+          wallModeBtn.className = "top-btn mode-ambient";
+          wallBar.className = "wall-bar";
+        } else {
+          wallModeBtn.className = "top-btn";
+          wallBar.className = "wall-bar hidden";
+        }
+
         if (state.studyMode === "ambient") {
           studyModeBtn.className = "top-btn mode-ambient";
           studyModeBtn.innerHTML = "Ambient Auto-Reveal";
@@ -2259,16 +2805,57 @@
           shuffleBtn.innerHTML = "&#8644; Shuffle";
         }
 
+        if (state.boostWeak) {
+          boostBtn.className = "ctrl-btn active-toggle";
+          boostBtn.innerHTML = "2&times; Weak: On";
+        } else {
+          boostBtn.className = "ctrl-btn";
+          boostBtn.innerHTML = "2&times; Weak: Off";
+        }
+
         updateLayoutHeights();
       }
 
       function renderCard() {
         var total = state.filteredCards.length;
+        var masteredTotal = countMastered();
+
+        if (state.category === "Mastered" && total > 0 && !state.wallMode) {
+          masteredBanner.className = "mastered-banner";
+          masteredBannerTxt.innerHTML = total + " mastered card" + (total === 1 ? "" : "s") + " hidden from active rotation.";
+        } else {
+          masteredBanner.className = "mastered-banner hidden";
+        }
 
         if (total === 0) {
           cardCounter.innerHTML = "0 / 0";
+          wallMeta.innerHTML = "0 / 0";
           cardEl.className = "card hidden";
           emptyState.className = "card empty-state";
+
+          if (state.category === "Weak Spots") {
+            emptyTitle.innerHTML = "No Weak Spots Starred Yet";
+            emptyDesc.innerHTML = "Tap <strong>&#9734; Weak Spot</strong> on any flashcard to build your personal review deck.";
+            emptyActionBtn.innerHTML = "Show Active Cards";
+            emptySecondaryBtn.className = "ctrl-btn hidden";
+          } else if (state.category === "Mastered") {
+            emptyTitle.innerHTML = "No Mastered Cards Yet";
+            emptyDesc.innerHTML = "Tap <strong>&#10003; Know It</strong> on any card you know cold to hide it from active rotation.";
+            emptyActionBtn.innerHTML = "Show Active Cards";
+            emptySecondaryBtn.className = "ctrl-btn hidden";
+          } else {
+            var catMastered = countMasteredInCategory(state.category);
+            emptyTitle.innerHTML = "All Cards Mastered!";
+            emptyDesc.innerHTML = "You have marked all " + catMastered + " card" + (catMastered === 1 ? "" : "s") + " in <strong>" + state.category + "</strong> as mastered.";
+            emptyActionBtn.innerHTML = state.category === "All" ? "Review Mastered (" + masteredTotal + ")" : "Show All Active Cards";
+            if (masteredTotal > 0 && state.category !== "All") {
+              emptySecondaryBtn.innerHTML = "Review Mastered (" + masteredTotal + ")";
+              emptySecondaryBtn.className = "ctrl-btn";
+            } else {
+              emptySecondaryBtn.className = "ctrl-btn hidden";
+            }
+          }
+
           updateLayoutHeights();
           return;
         }
@@ -2278,12 +2865,22 @@
         }
 
         var card = state.filteredCards[state.currentIndex];
+        var counterText = (state.currentIndex + 1) + " / " + total;
         cardEl.className = "card";
         emptyState.className = "card empty-state hidden";
 
-        cardCounter.innerHTML = (state.currentIndex + 1) + " / " + total;
+        cardCounter.innerHTML = counterText;
+        wallMeta.innerHTML = counterText + " &middot; " + INTERVALS[state.intervalIdx] + "s" + (state.isPlaying ? "" : " (Paused)");
         catBadge.className = "cat-badge " + getBadgeClass(card.cat);
         catBadge.innerHTML = card.cat;
+
+        if (state.mastered[card.id]) {
+          knowBtn.className = "card-know-btn mastered";
+          knowBtn.innerHTML = "&#10003; Mastered";
+        } else {
+          knowBtn.className = "card-know-btn";
+          knowBtn.innerHTML = "&#10003; Know It";
+        }
 
         if (state.weakSpots[card.id]) {
           starBtn.className = "card-star-btn starred";
@@ -2308,7 +2905,9 @@
         if (state.isRevealed) {
           cardDivider.className = "card-divider";
           cardBack.className = "card-back";
-          cardHint.innerHTML = "Tap card to hide answer &bull; Swipe left/right to navigate";
+          cardHint.innerHTML = state.wallMode
+            ? "Tap card to flip &bull; Swipe left/right &bull; Tap outside to exit Wall Mode"
+            : "Tap card to hide answer &bull; Swipe left/right to navigate";
         } else {
           cardDivider.className = "card-divider hidden";
           cardBack.className = "card-back hidden";
@@ -2362,6 +2961,7 @@
       function togglePlay() {
         state.isPlaying = !state.isPlaying;
         renderControls();
+        renderCard();
       }
 
       function cycleInterval() {
@@ -2370,12 +2970,27 @@
         progressFill.style.width = "0%";
         savePrefs();
         renderControls();
+        renderCard();
       }
 
       function toggleShuffle() {
         state.isShuffled = !state.isShuffled;
         savePrefs();
         rebuildDeck(true);
+      }
+
+      function toggleBoostWeak() {
+        state.boostWeak = !state.boostWeak;
+        savePrefs();
+        rebuildDeck(true);
+      }
+
+      function toggleWallMode(forceVal) {
+        state.wallMode = (typeof forceVal === "boolean") ? forceVal : !state.wallMode;
+        applyTheme();
+        renderControls();
+        renderCard();
+        try { window.scrollTo(0, 0); } catch (e) {}
       }
 
       function toggleStudyMode() {
@@ -2393,23 +3008,87 @@
         applyTheme();
       }
 
+      function toggleKnowCurrent() {
+        var total = state.filteredCards.length;
+        if (total === 0) { return; }
+        var card = state.filteredCards[state.currentIndex];
+        if (!card) { return; }
+        if (state.mastered[card.id]) {
+          delete state.mastered[card.id];
+        } else {
+          state.mastered[card.id] = true;
+          if (state.weakSpots[card.id]) {
+            delete state.weakSpots[card.id];
+          }
+        }
+        savePrefs();
+        rebuildDeck(false);
+      }
+
       function toggleStarCurrent() {
         var total = state.filteredCards.length;
         if (total === 0) { return; }
         var card = state.filteredCards[state.currentIndex];
         if (!card) { return; }
-        if (state.weakSpots[card.id]) {
+        var wasStarred = !!state.weakSpots[card.id];
+        if (wasStarred) {
           delete state.weakSpots[card.id];
         } else {
           state.weakSpots[card.id] = true;
+          if (state.mastered[card.id]) {
+            delete state.mastered[card.id];
+          }
         }
         savePrefs();
-        if (state.category === "Weak Spots") {
+
+        if (state.category === "Weak Spots" || state.category === "Mastered") {
           rebuildDeck(false);
-        } else {
-          renderFilters();
-          renderCard();
+          return;
         }
+
+        // Update 2x Weak Spots copies in place without jumping away from the current card
+        if (state.boostWeak && state.filteredCards.length > 1) {
+          var i, insertPos;
+          if (!wasStarred) {
+            insertPos = (state.currentIndex + Math.max(2, Math.floor(state.filteredCards.length / 2))) % (state.filteredCards.length + 1);
+            if (insertPos <= state.currentIndex) {
+              state.currentIndex++;
+            }
+            state.filteredCards.splice(insertPos, 0, card);
+          } else {
+            for (i = state.filteredCards.length - 1; i >= 0; i--) {
+              if (i !== state.currentIndex && state.filteredCards[i].id === card.id) {
+                state.filteredCards.splice(i, 1);
+                if (i < state.currentIndex) {
+                  state.currentIndex--;
+                }
+                break;
+              }
+            }
+          }
+        }
+
+        renderFilters();
+        renderCard();
+      }
+
+      function handleResetMastered() {
+        if (!state.resetConfirmPending) {
+          state.resetConfirmPending = true;
+          resetMasteredBtn.className = "mastered-reset-btn confirming";
+          resetMasteredBtn.innerHTML = "Tap Again to Reset All";
+          if (resetConfirmTimer) {
+            clearTimeout(resetConfirmTimer);
+          }
+          resetConfirmTimer = setTimeout(clearResetConfirm, 4000);
+          return;
+        }
+        state.mastered = {};
+        savePrefs();
+        clearResetConfirm();
+        state.category = "All";
+        savePrefs();
+        rebuildDeck(true);
       }
 
       function forceReloadApp() {
@@ -2453,10 +3132,10 @@
       // =========================================================================
       // 8. EVENT LISTENERS (MOUSE, TOUCH & KEYBOARD)
       // =========================================================================
-      function isInsideStarBtn(target) {
+      function isInsideCardActionBtn(target) {
         var node = target;
         while (node && node !== cardEl) {
-          if (node === starBtn) {
+          if (node === starBtn || node === knowBtn) {
             return true;
           }
           node = node.parentNode;
@@ -2475,10 +3154,21 @@
         return false;
       }
 
+      wallModeBtn.addEventListener("click", function() { toggleWallMode(true); }, false);
+      wallExitBtn.addEventListener("click", function(e) {
+        var evt = e || window.event;
+        if (evt.stopPropagation) { evt.stopPropagation(); } else { evt.cancelBubble = true; }
+        toggleWallMode(false);
+      }, false);
+
       studyModeBtn.addEventListener("click", toggleStudyMode, false);
       themeBtn.addEventListener("click", cycleTheme, false);
       if (reloadBtn) {
         reloadBtn.addEventListener("click", forceReloadApp, false);
+      }
+
+      if (resetMasteredBtn) {
+        resetMasteredBtn.addEventListener("click", handleResetMastered, false);
       }
 
       prevBtn.addEventListener("click", goPrev, false);
@@ -2487,11 +3177,32 @@
       playBtn.addEventListener("click", togglePlay, false);
       intervalBtn.addEventListener("click", cycleInterval, false);
       shuffleBtn.addEventListener("click", toggleShuffle, false);
+      boostBtn.addEventListener("click", toggleBoostWeak, false);
 
-      showAllBtn.addEventListener("click", function() {
-        state.category = "All";
+      emptyActionBtn.addEventListener("click", function() {
+        if (state.category === "All" && countMastered() > 0) {
+          state.category = "Mastered";
+        } else {
+          state.category = "All";
+        }
         savePrefs();
         rebuildDeck(true);
+      }, false);
+
+      emptySecondaryBtn.addEventListener("click", function() {
+        state.category = "Mastered";
+        savePrefs();
+        rebuildDeck(true);
+      }, false);
+
+      knowBtn.addEventListener("click", function(e) {
+        var evt = e || window.event;
+        if (evt.stopPropagation) {
+          evt.stopPropagation();
+        } else {
+          evt.cancelBubble = true;
+        }
+        toggleKnowCurrent();
       }, false);
 
       starBtn.addEventListener("click", function(e) {
@@ -2504,10 +3215,18 @@
         toggleStarCurrent();
       }, false);
 
+      stageEl.addEventListener("click", function(e) {
+        var evt = e || window.event;
+        var target = evt.target || evt.srcElement;
+        if (state.wallMode && target === stageEl) {
+          toggleWallMode(false);
+        }
+      }, false);
+
       cardEl.addEventListener("click", function(e) {
         var evt = e || window.event;
         var target = evt.target || evt.srcElement;
-        if (isInsideStarBtn(target)) { return; }
+        if (isInsideCardActionBtn(target)) { return; }
         if ((new Date().getTime()) - lastSwipeTime < 400) { return; }
         toggleReveal();
       }, false);
@@ -2517,7 +3236,7 @@
       cardEl.addEventListener("touchstart", function(e) {
         var evt = e || window.event;
         var target = evt.target || evt.srcElement;
-        if (isInsideStarBtn(target) || isInsideTableWrap(target)) {
+        if (isInsideCardActionBtn(target) || isInsideTableWrap(target)) {
           touchActive = false;
           return;
         }
@@ -2567,6 +3286,12 @@
           togglePlay();
         } else if (code === 83) { // S
           toggleStarCurrent();
+        } else if (code === 75) { // K
+          toggleKnowCurrent();
+        } else if (code === 87) { // W
+          toggleWallMode();
+        } else if (code === 27 && state.wallMode) { // Esc
+          toggleWallMode(false);
         }
       }, false);
 
