@@ -675,6 +675,27 @@
       white-space: nowrap;
     }
 
+    .wall-nav-btn {
+      min-width: 36px;
+      min-height: 34px;
+      padding: 5px 10px;
+      margin-right: 6px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      white-space: nowrap;
+      -webkit-appearance: none;
+    }
+
+    .wall-nav-btn:active {
+      background-color: #E2E8F0;
+    }
+
     .wall-exit-btn {
       min-height: 34px;
       padding: 5px 13px;
@@ -884,6 +905,16 @@
 
     body.theme-dark .wall-meta {
       color: #CBD5E1;
+    }
+
+    body.theme-dark .wall-nav-btn {
+      background-color: #334155;
+      border-color: #475569;
+      color: #F1F5F9;
+    }
+
+    body.theme-dark .wall-nav-btn:active {
+      background-color: #475569;
     }
 
     body.theme-dark .card-star-btn {
@@ -1119,6 +1150,16 @@
 
     body.theme-dim .wall-meta {
       color: #8B94A3;
+    }
+
+    body.theme-dim .wall-nav-btn {
+      background-color: #171A22;
+      border-color: #2A303C;
+      color: #A8B0BC;
+    }
+
+    body.theme-dim .wall-nav-btn:active {
+      background-color: #232834;
     }
 
     body.theme-dim .wall-exit-btn {
@@ -1552,7 +1593,7 @@
       <div class="brand-group">
         <span class="app-title">CFA L3 Study Display</span>
         <span id="cardCounter" class="card-counter">1 / 61</span>
-        <span class="version-tag">v5</span>
+        <span class="version-tag">v6</span>
       </div>
       <div class="top-actions">
         <button id="wallModeBtn" class="top-btn" type="button">Wall Mode</button>
@@ -1631,10 +1672,13 @@
       <button id="boostBtn" class="ctrl-btn" type="button">2&times; Weak: Off</button>
     </div>
 
-    <!-- Floating Wall Mode Exit Bar -->
+    <!-- Floating Wall Mode Control Bar -->
     <div id="wallBar" class="wall-bar hidden">
       <span id="wallMeta" class="wall-meta">1 / 61</span>
-      <button id="wallExitBtn" class="wall-exit-btn" type="button">Exit Wall Mode</button>
+      <button id="wallPrevBtn" class="wall-nav-btn" type="button" title="Previous card">&larr;</button>
+      <button id="wallPlayBtn" class="wall-nav-btn" type="button" title="Pause or Play">&#10074;&#10074;</button>
+      <button id="wallNextBtn" class="wall-nav-btn" type="button" title="Next card">&rarr;</button>
+      <button id="wallExitBtn" class="wall-exit-btn" type="button">Exit Wall</button>
     </div>
   </div>
 
@@ -2251,6 +2295,9 @@
 
       var wallBar           = document.getElementById("wallBar");
       var wallMeta          = document.getElementById("wallMeta");
+      var wallPrevBtn       = document.getElementById("wallPrevBtn");
+      var wallPlayBtn       = document.getElementById("wallPlayBtn");
+      var wallNextBtn       = document.getElementById("wallNextBtn");
       var wallExitBtn       = document.getElementById("wallExitBtn");
 
       // =========================================================================
@@ -2790,9 +2837,11 @@
         if (state.isPlaying) {
           playBtn.className = "ctrl-btn primary";
           playBtn.innerHTML = "&#10074;&#10074; Pause";
+          wallPlayBtn.innerHTML = "&#10074;&#10074;";
         } else {
           playBtn.className = "ctrl-btn";
           playBtn.innerHTML = "&#9658; Play";
+          wallPlayBtn.innerHTML = "&#9658;";
         }
 
         intervalBtn.innerHTML = "Speed: " + INTERVALS[state.intervalIdx] + "s";
@@ -3155,6 +3204,25 @@
       }
 
       wallModeBtn.addEventListener("click", function() { toggleWallMode(true); }, false);
+      wallBar.addEventListener("click", function(e) {
+        var evt = e || window.event;
+        if (evt.stopPropagation) { evt.stopPropagation(); } else { evt.cancelBubble = true; }
+      }, false);
+      wallPrevBtn.addEventListener("click", function(e) {
+        var evt = e || window.event;
+        if (evt.stopPropagation) { evt.stopPropagation(); } else { evt.cancelBubble = true; }
+        goPrev();
+      }, false);
+      wallPlayBtn.addEventListener("click", function(e) {
+        var evt = e || window.event;
+        if (evt.stopPropagation) { evt.stopPropagation(); } else { evt.cancelBubble = true; }
+        togglePlay();
+      }, false);
+      wallNextBtn.addEventListener("click", function(e) {
+        var evt = e || window.event;
+        if (evt.stopPropagation) { evt.stopPropagation(); } else { evt.cancelBubble = true; }
+        goNext();
+      }, false);
       wallExitBtn.addEventListener("click", function(e) {
         var evt = e || window.event;
         if (evt.stopPropagation) { evt.stopPropagation(); } else { evt.cancelBubble = true; }
