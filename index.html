@@ -696,6 +696,12 @@
       background-color: #E2E8F0;
     }
 
+    .wall-nav-btn.wall-mode-active {
+      background-color: #DBEAFE;
+      border-color: #3B82F6;
+      color: #1E40AF;
+    }
+
     .wall-exit-btn {
       min-height: 34px;
       padding: 5px 13px;
@@ -915,6 +921,12 @@
 
     body.theme-dark .wall-nav-btn:active {
       background-color: #475569;
+    }
+
+    body.theme-dark .wall-nav-btn.wall-mode-active {
+      background-color: #1E3A8A;
+      border-color: #60A5FA;
+      color: #DBEAFE;
     }
 
     body.theme-dark .card-star-btn {
@@ -1160,6 +1172,12 @@
 
     body.theme-dim .wall-nav-btn:active {
       background-color: #232834;
+    }
+
+    body.theme-dim .wall-nav-btn.wall-mode-active {
+      background-color: #142033;
+      border-color: #2B4B7A;
+      color: #8FB2E5;
     }
 
     body.theme-dim .wall-exit-btn {
@@ -1593,7 +1611,7 @@
       <div class="brand-group">
         <span class="app-title">CFA L3 Study Display</span>
         <span id="cardCounter" class="card-counter">1 / 61</span>
-        <span class="version-tag">v6</span>
+        <span class="version-tag">v7</span>
       </div>
       <div class="top-actions">
         <button id="wallModeBtn" class="top-btn" type="button">Wall Mode</button>
@@ -1678,6 +1696,7 @@
       <button id="wallPrevBtn" class="wall-nav-btn" type="button" title="Previous card">&larr;</button>
       <button id="wallPlayBtn" class="wall-nav-btn" type="button" title="Pause or Play">&#10074;&#10074;</button>
       <button id="wallNextBtn" class="wall-nav-btn" type="button" title="Next card">&rarr;</button>
+      <button id="wallAlwaysBtn" class="wall-nav-btn wall-mode-active" type="button" title="Toggle Always Show Answer in Wall Mode">Always Show: On</button>
       <button id="wallExitBtn" class="wall-exit-btn" type="button">Exit Wall</button>
     </div>
   </div>
@@ -2232,6 +2251,7 @@
         isShuffled: false,
         boostWeak: false,
         wallMode: false,
+        wallAlwaysShow: true, // Independent Wall Mode default: always reveal answer
         isRevealed: false,
         currentIndex: 0,
         elapsedMs: 0,
@@ -2298,6 +2318,7 @@
       var wallPrevBtn       = document.getElementById("wallPrevBtn");
       var wallPlayBtn       = document.getElementById("wallPlayBtn");
       var wallNextBtn       = document.getElementById("wallNextBtn");
+      var wallAlwaysBtn     = document.getElementById("wallAlwaysBtn");
       var wallExitBtn       = document.getElementById("wallExitBtn");
 
       // =========================================================================
@@ -2333,6 +2354,9 @@
           if (typeof data.boostWeak === "boolean") {
             state.boostWeak = data.boostWeak;
           }
+          if (typeof data.wallAlwaysShow === "boolean") {
+            state.wallAlwaysShow = data.wallAlwaysShow;
+          }
           if (data.weakSpots && typeof data.weakSpots === "object") {
             state.weakSpots = data.weakSpots;
           }
@@ -2353,6 +2377,7 @@
             category: state.category,
             isShuffled: state.isShuffled,
             boostWeak: state.boostWeak,
+            wallAlwaysShow: state.wallAlwaysShow,
             weakSpots: state.weakSpots,
             mastered: state.mastered
           };
@@ -2478,6 +2503,11 @@
         }
       }
 
+      // Returns true when answers should stay revealed without flipping in the current mode
+      function isAlwaysShowActive() {
+        return state.wallMode ? state.wallAlwaysShow : (state.studyMode === "full");
+      }
+
       function rebuildDeck(resetIndex) {
         var list = [];
         var i, card;
@@ -2512,7 +2542,7 @@
           state.currentIndex = 0;
         }
         state.elapsedMs = 0;
-        state.isRevealed = (state.studyMode === "full");
+        state.isRevealed = isAlwaysShowActive();
         if (progressFill) {
           progressFill.style.width = "0%";
         }
@@ -2826,6 +2856,14 @@
           wallBar.className = "wall-bar hidden";
         }
 
+        if (state.wallAlwaysShow) {
+          wallAlwaysBtn.className = "wall-nav-btn wall-mode-active";
+          wallAlwaysBtn.innerHTML = "Always Show: On";
+        } else {
+          wallAlwaysBtn.className = "wall-nav-btn";
+          wallAlwaysBtn.innerHTML = "Mode: Auto-Flip";
+        }
+
         if (state.studyMode === "ambient") {
           studyModeBtn.className = "top-btn mode-ambient";
           studyModeBtn.innerHTML = "Ambient Auto-Reveal";
@@ -2954,13 +2992,17 @@
         if (state.isRevealed) {
           cardDivider.className = "card-divider";
           cardBack.className = "card-back";
-          cardHint.innerHTML = state.wallMode
-            ? "Tap card to flip &bull; Swipe left/right &bull; Tap outside to exit Wall Mode"
-            : "Tap card to hide answer &bull; Swipe left/right to navigate";
+          if (state.wallMode && state.wallAlwaysShow) {
+            cardHint.innerHTML = "Wall Mode (Always Show) &bull; Swipe or tap arrows &bull; Tap outside to exit";
+          } else if (state.wallMode) {
+            cardHint.innerHTML = "Tap card to flip &bull; Swipe left/right &bull; Tap outside to exit Wall Mode";
+          } else {
+            cardHint.innerHTML = "Tap card to hide answer &bull; Swipe left/right to navigate";
+          }
         } else {
           cardDivider.className = "card-divider hidden";
           cardBack.className = "card-back hidden";
-          cardHint.innerHTML = state.studyMode === "ambient"
+          cardHint.innerHTML = !isAlwaysShowActive()
             ? "Auto-reveals halfway &bull; Tap card to flip now"
             : "Tap anywhere on card to reveal answer";
         }
@@ -2984,7 +3026,7 @@
         if (total === 0) { return; }
         state.currentIndex = (state.currentIndex + 1) % total;
         state.elapsedMs = 0;
-        state.isRevealed = (state.studyMode === "full");
+        state.isRevealed = isAlwaysShowActive();
         progressFill.style.width = "0%";
         renderCard();
         try { window.scrollTo(0, 0); } catch (e) {}
@@ -2995,7 +3037,7 @@
         if (total === 0) { return; }
         state.currentIndex = (state.currentIndex - 1 + total) % total;
         state.elapsedMs = 0;
-        state.isRevealed = (state.studyMode === "full");
+        state.isRevealed = isAlwaysShowActive();
         progressFill.style.width = "0%";
         renderCard();
         try { window.scrollTo(0, 0); } catch (e) {}
@@ -3003,6 +3045,7 @@
 
       function toggleReveal() {
         if (state.filteredCards.length === 0) { return; }
+        if (state.wallMode && state.wallAlwaysShow) { return; }
         state.isRevealed = !state.isRevealed;
         renderCard();
       }
@@ -3036,16 +3079,32 @@
 
       function toggleWallMode(forceVal) {
         state.wallMode = (typeof forceVal === "boolean") ? forceVal : !state.wallMode;
+        if (isAlwaysShowActive()) {
+          state.isRevealed = true;
+        } else {
+          var totalMs = INTERVALS[state.intervalIdx] * 1000;
+          state.isRevealed = (state.elapsedMs >= totalMs / 2);
+        }
         applyTheme();
         renderControls();
         renderCard();
         try { window.scrollTo(0, 0); } catch (e) {}
       }
 
+      function toggleWallAlwaysShow() {
+        state.wallAlwaysShow = !state.wallAlwaysShow;
+        state.elapsedMs = 0;
+        state.isRevealed = isAlwaysShowActive();
+        progressFill.style.width = "0%";
+        savePrefs();
+        renderControls();
+        renderCard();
+      }
+
       function toggleStudyMode() {
         state.studyMode = (state.studyMode === "ambient") ? "full" : "ambient";
         state.elapsedMs = 0;
-        state.isRevealed = (state.studyMode === "full");
+        state.isRevealed = isAlwaysShowActive();
         progressFill.style.width = "0%";
         savePrefs();
         renderAll();
@@ -3163,7 +3222,7 @@
           var totalMs = INTERVALS[state.intervalIdx] * 1000;
           state.elapsedMs += 100;
 
-          if (state.studyMode === "ambient" && !state.isRevealed && state.elapsedMs >= totalMs / 2) {
+          if (!isAlwaysShowActive() && !state.isRevealed && state.elapsedMs >= totalMs / 2) {
             state.isRevealed = true;
             renderCard();
           }
@@ -3222,6 +3281,11 @@
         var evt = e || window.event;
         if (evt.stopPropagation) { evt.stopPropagation(); } else { evt.cancelBubble = true; }
         goNext();
+      }, false);
+      wallAlwaysBtn.addEventListener("click", function(e) {
+        var evt = e || window.event;
+        if (evt.stopPropagation) { evt.stopPropagation(); } else { evt.cancelBubble = true; }
+        toggleWallAlwaysShow();
       }, false);
       wallExitBtn.addEventListener("click", function(e) {
         var evt = e || window.event;
@@ -3358,6 +3422,8 @@
           toggleKnowCurrent();
         } else if (code === 87) { // W
           toggleWallMode();
+        } else if (code === 65 && state.wallMode) { // A
+          toggleWallAlwaysShow();
         } else if (code === 27 && state.wallMode) { // Esc
           toggleWallMode(false);
         }
