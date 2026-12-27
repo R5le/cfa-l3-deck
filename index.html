@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- iOS Full-Screen Web App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CFA L3 Deck">
+  <title>CFA L3 Study Display</title>
+  <style>
+    /* =========================================================================
+       BASE & LEGACY WEBKIT RESET (iOS 9-12 Safari Compatible)
+       No CSS Custom Properties, No CSS Grid, No Flexbox Gap
+       ========================================================================= */
+    * {
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F3F5F8;
+      color: #111827;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Main App Flex Shell */
+    .app-shell {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* =========================================================================
+       TOP BAR (Title, Counter, Study Mode, Theme)
+       ========================================================================= */
+    .top-bar {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #DCE2EA;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .app-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.2px;
+      margin-right: 12px;
+      white-space: nowrap;
+    }
+
+    .card-counter {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background-color: #EEF2F6;
+      color: #374151;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .top-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      margin-left: 8px;
+      border-radius: 10px;
+      border: 1px solid #D1D5DB;
+      background-color: #F9FAFB;
+      color: #111827;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      white-space: nowrap;
+      -webkit-appearance: none;
+    }
+
+    .top-btn:active {
+      background-color: #E5E7EB;
+    }
+
+    .top-btn.mode-ambient {
+      background-color: #EFF6FF;
+      border-color: #93C5FD;
+      color: #1D4ED8;
+    }
+
+    /* =========================================================================
+       CATEGORY FILTER BAR
+       ========================================================================= */
+    .filter-bar {
+      background-color: #F8FAFC;
+      border-bottom: 1px solid #DCE2EA;
+      padding: 8px 14px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .filter-scroll {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+
+    .filter-pill {
+      display: inline-block;
+      min-height: 40px;
+      padding: 8px 14px;
+      margin-right: 8px;
+      border-radius: 20px;
+      border: 1px solid #CBD5E1;
+      background-color: #FFFFFF;
+      color: #374151;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .filter-pill.active {
+      background-color: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+    }
+
+    .filter-pill.weak-pill.active {
+      background-color: #D97706;
+      border-color: #D97706;
+      color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       MAIN STAGE & FLASHCARD SURFACE
+       ========================================================================= */
+    .stage {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      padding: 18px 24px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 920px;
+      min-height: 360px;
+      background-color: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      border-radius: 18px;
+      overflow: hidden;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Thin Auto-Rotate Progress Bar Along Top of Card */
+    .card-progress-track {
+      width: 100%;
+      height: 5px;
+      background-color: #E5E7EB;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .card-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: #2563EB;
+      -webkit-transition: width 0.2s linear;
+      transition: width 0.2s linear;
+    }
+
+    .card-inner {
+      padding: 24px 30px 22px 30px;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+
+    .card-header {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    /* Distinct High-Contrast Category Badges */
+    .cat-badge {
+      display: inline-block;
+      padding: 6px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .badge-command { background-color: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+    .badge-fi      { background-color: #CCFBF1; color: #0F766E; border: 1px solid #5EEAD4; }
+    .badge-deriv   { background-color: #F3E8FF; color: #6B21A8; border: 1px solid #D8B4FE; }
+    .badge-aa      { background-color: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; }
+    .badge-perf    { background-color: #D1FAE5; color: #047857; border: 1px solid #6EE7B7; }
+    .badge-ethics  { background-color: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; }
+
+    /* Star / Flag Button on Card */
+    .card-star-btn {
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 1px solid #D1D5DB;
+      background-color: #F9FAFB;
+      color: #4B5563;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .card-star-btn.starred {
+      background-color: #FEF3C7;
+      border-color: #F59E0B;
+      color: #B45309;
+    }
+
+    /* Card Content Typography */
+    .card-front {
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 34px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #111827;
+      margin: 0 0 8px 0;
+    }
+
+    .card-prompt {
+      font-size: 19px;
+      line-height: 1.4;
+      color: #4B5563;
+      margin: 0;
+    }
+
+    .card-divider {
+      height: 1px;
+      background-color: #E5E7EB;
+      margin: 14px 0 18px 0;
+    }
+
+    .card-back {
+      margin-bottom: 12px;
+    }
+
+    /* Formula / Rule Highlight Box */
+    .formula-box {
+      background-color: #F0F4FF;
+      border: 1px solid #DBEAFE;
+      border-left: 5px solid #2563EB;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      font-family: "Menlo", "Consolas", "Courier New", -apple-system, monospace;
+      font-size: 21px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: #1E3A8A;
+    }
+
+    .formula-box sup,
+    .formula-box sub {
+      font-size: 70%;
+      line-height: 0;
+    }
+
+    /* Clean Sans-Serif Style for Conceptual Lists & Mini-Tables */
+    .formula-box.concept-box {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 500;
+      color: #1E293B;
+      padding: 14px 18px;
+    }
+
+    .concept-box strong {
+      color: #1E3A8A;
+      font-weight: 700;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 6px 8px;
+      border-bottom: 1px solid #DBEAFE;
+    }
+
+    .mini-table th {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #1D4ED8;
+      border-bottom: 2px solid #93C5FD;
+    }
+
+    .mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Exam Tip / Grader Trap Box */
+    .tip-box {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-left: 5px solid #16A34A;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-size: 17px;
+      line-height: 1.45;
+      color: #14532D;
+    }
+
+    .tip-label {
+      font-weight: 800;
+      color: #15803D;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      margin-right: 6px;
+    }
+
+    .card-footer-hint {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #6B7280;
+      margin-top: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Empty State (No Weak Spots Yet) */
+    .empty-state {
+      text-align: center;
+      padding: 44px 24px;
+    }
+
+    .empty-state h2 {
+      font-size: 24px;
+      color: #111827;
+      margin: 0 0 10px 0;
+    }
+
+    .empty-state p {
+      font-size: 17px;
+      color: #4B5563;
+      margin: 0 0 20px 0;
+    }
+
+    /* =========================================================================
+       BOTTOM CONTROL BAR
+       ========================================================================= */
+    .bottom-bar {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      padding: 10px 14px 12px 14px;
+      background-color: #FFFFFF;
+      border-top: 1px solid #DCE2EA;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      margin: 4px 6px;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+      color: #111827;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .ctrl-btn:active {
+      background-color: #E2E8F0;
+    }
+
+    .ctrl-btn.primary {
+      background-color: #2563EB;
+      border-color: #2563EB;
+      color: #FFFFFF;
+    }
+
+    .ctrl-btn.active-toggle {
+      background-color: #EFF6FF;
+      border-color: #2563EB;
+      color: #1D4ED8;
+    }
+
+    /* =========================================================================
+       DARK THEME OVERRIDES (Slate / Charcoal)
+       ========================================================================= */
+    body.theme-dark {
+      background-color: #0F172A;
+      color: #F1F5F9;
+    }
+
+    body.theme-dark .top-bar,
+    body.theme-dark .bottom-bar {
+      background-color: #1E293B;
+      border-color: #334155;
+    }
+
+    body.theme-dark .filter-bar {
+      background-color: #162032;
+      border-color: #334155;
+    }
+
+    body.theme-dark .app-title,
+    body.theme-dark .card-title,
+    body.theme-dark .empty-state h2 {
+      color: #F8FAFC;
+    }
+
+    body.theme-dark .card-counter {
+      background-color: #334155;
+      color: #E2E8F0;
+    }
+
+    body.theme-dark .top-btn,
+    body.theme-dark .ctrl-btn,
+    body.theme-dark .filter-pill,
+    body.theme-dark .card-star-btn {
+      background-color: #0F172A;
+      border-color: #334155;
+      color: #E2E8F0;
+    }
+
+    body.theme-dark .top-btn.mode-ambient,
+    body.theme-dark .ctrl-btn.active-toggle {
+      background-color: #1E3A8A;
+      border-color: #3B82F6;
+      color: #DBEAFE;
+    }
+
+    body.theme-dark .filter-pill.active,
+    body.theme-dark .ctrl-btn.primary {
+      background-color: #3B82F6;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+
+    body.theme-dark .filter-pill.weak-pill.active {
+      background-color: #D97706;
+      border-color: #D97706;
+      color: #FFFFFF;
+    }
+
+    body.theme-dark .card {
+      background-color: #1E293B;
+      border-color: #334155;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    body.theme-dark .card-progress-track {
+      background-color: #334155;
+    }
+
+    body.theme-dark .card-progress-fill {
+      background-color: #60A5FA;
+    }
+
+    body.theme-dark .card-prompt,
+    body.theme-dark .card-footer-hint,
+    body.theme-dark .empty-state p {
+      color: #94A3B8;
+    }
+
+    body.theme-dark .card-divider {
+      background-color: #334155;
+    }
+
+    body.theme-dark .formula-box {
+      background-color: #0F172A;
+      border-color: #334155;
+      border-left-color: #60A5FA;
+      color: #93C5FD;
+    }
+
+    body.theme-dark .formula-box.concept-box {
+      color: #E2E8F0;
+    }
+
+    body.theme-dark .concept-box strong,
+    body.theme-dark .mini-table th {
+      color: #93C5FD;
+    }
+
+    body.theme-dark .mini-table th,
+    body.theme-dark .mini-table td {
+      border-color: #334155;
+    }
+
+    body.theme-dark .tip-box {
+      background-color: #0B2218;
+      border-color: #14532D;
+      border-left-color: #22C55E;
+      color: #BBF7D0;
+    }
+
+    body.theme-dark .tip-label {
+      color: #4ADE80;
+    }
+
+    body.theme-dark .card-star-btn.starred {
+      background-color: #451A03;
+      border-color: #F59E0B;
+      color: #FCD34D;
+    }
+
+    /* =========================================================================
+       DIM THEME OVERRIDES (Ultra-Low Glare Night Mode)
+       ========================================================================= */
+    body.theme-dim {
+      background-color: #000000;
+      color: #9CA3AF;
+    }
+
+    body.theme-dim .top-bar,
+    body.theme-dim .bottom-bar,
+    body.theme-dim .filter-bar,
+    body.theme-dim .card {
+      background-color: #0A0D12;
+      border-color: #1F2937;
+      box-shadow: none;
+    }
+
+    body.theme-dim .app-title,
+    body.theme-dim .card-title,
+    body.theme-dim .empty-state h2 {
+      color: #CBD5E1;
+    }
+
+    body.theme-dim .card-counter,
+    body.theme-dim .top-btn,
+    body.theme-dim .ctrl-btn,
+    body.theme-dim .filter-pill,
+    body.theme-dim .card-star-btn {
+      background-color: #111827;
+      border-color: #1F2937;
+      color: #9CA3AF;
+    }
+
+    body.theme-dim .filter-pill.active,
+    body.theme-dim .ctrl-btn.primary {
+      background-color: #1E3A8A;
+      border-color: #1E40AF;
+      color: #BFDBFE;
+    }
+
+    body.theme-dim .card-progress-track {
+      background-color: #111827;
+    }
+
+    body.theme-dim .card-progress-fill {
+      background-color: #3B82F6;
+    }
+
+    body.theme-dim .card-prompt,
+    body.theme-dim .card-footer-hint,
+    body.theme-dim .empty-state p {
+      color: #6B7280;
+    }
+
+    body.theme-dim .card-divider {
+      background-color: #1F2937;
+    }
+
+    body.theme-dim .formula-box {
+      background-color: #05070A;
+      border-color: #1F2937;
+      border-left-color: #3B82F6;
+      color: #93C5FD;
+    }
+
+    body.theme-dim .formula-box.concept-box {
+      color: #CBD5E1;
+    }
+
+    body.theme-dim .concept-box strong,
+    body.theme-dim .mini-table th {
+      color: #93C5FD;
+    }
+
+    body.theme-dim .mini-table th,
+    body.theme-dim .mini-table td {
+      border-color: #1F2937;
+    }
+
+    body.theme-dim .tip-box {
+      background-color: #06120B;
+      border-color: #14532D;
+      border-left-color: #16A34A;
+      color: #86EFAC;
+    }
+
+    body.theme-dim .tip-label {
+      color: #22C55E;
+    }
+
+    body.theme-dim .cat-badge {
+      opacity: 0.78;
+    }
+
+    /* =========================================================================
+       RESPONSIVE ADJUSTMENTS (Portrait iPad & Smaller Screens)
+       ========================================================================= */
+    @media (max-width: 768px) {
+      .top-bar {
+        padding: 8px 12px;
+      }
+      .app-title {
+        font-size: 16px;
+        margin-right: 8px;
+      }
+      .top-btn {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+      .stage {
+        padding: 12px 14px;
+      }
+      .card {
+        min-height: 300px;
+      }
+      .card-inner {
+        padding: 18px 20px;
+      }
+      .card-title {
+        font-size: 26px;
+      }
+      .card-prompt {
+        font-size: 16px;
+      }
+      .formula-box {
+        font-size: 17px;
+        padding: 12px 14px;
+      }
+      .formula-box.concept-box {
+        font-size: 15px;
+        padding: 11px 13px;
+      }
+      .mini-table {
+        font-size: 13px;
+      }
+      .tip-box {
+        font-size: 15px;
+        padding: 10px 14px;
+      }
+      .ctrl-btn {
+        padding: 8px 13px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <div class="top-bar">
+      <div class="brand-group">
+        <span class="app-title">CFA L3 Study Display</span>
+        <span id="cardCounter" class="card-counter">1 / 61</span>
+      </div>
+      <div class="top-actions">
+        <button id="studyModeBtn" class="top-btn mode-ambient" type="button">Ambient Auto-Reveal</button>
+        <button id="themeBtn" class="top-btn" type="button">Theme: Bright</button>
+      </div>
+    </div>
+
+    <!-- Category Filter Bar -->
+    <div class="filter-bar">
+      <div id="filterScroll" class="filter-scroll"></div>
+    </div>
+
+    <!-- Main Flashcard Stage -->
+    <div class="stage">
+      <div id="cardEl" class="card">
+        <div class="card-progress-track">
+          <div id="progressFill" class="card-progress-fill"></div>
+        </div>
+        <div class="card-inner">
+          <div>
+            <div class="card-header">
+              <span id="catBadge" class="cat-badge badge-command">Command Words</span>
+              <button id="starBtn" class="card-star-btn" type="button">&#9734; Weak Spot</button>
+            </div>
+
+            <div class="card-front">
+              <h1 id="cardTitle" class="card-title">Loading...</h1>
+              <p id="cardPrompt" class="card-prompt"></p>
+            </div>
+
+            <div id="cardDivider" class="card-divider"></div>
+
+            <div id="cardBack" class="card-back">
+              <div id="cardAnswer" class="formula-box"></div>
+              <div class="tip-box">
+                <span class="tip-label">Exam Tip:</span>
+                <span id="cardTip"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="cardHint" class="card-footer-hint">Tap anywhere on card to flip</div>
+        </div>
+      </div>
+
+      <!-- Empty State for Weak Spots Filter -->
+      <div id="emptyState" class="card empty-state hidden">
+        <h2>No Weak Spots Starred Yet</h2>
+        <p>Tap <strong>&#9734; Weak Spot</strong> on any flashcard to build your personal review deck.</p>
+        <div>
+          <button id="showAllBtn" class="ctrl-btn primary" type="button">Show All 61 Cards</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Control Bar -->
+    <div class="bottom-bar">
+      <button id="prevBtn" class="ctrl-btn" type="button">&#9664; Prev</button>
+      <button id="flipBtn" class="ctrl-btn" type="button">Flip / Reveal</button>
+      <button id="nextBtn" class="ctrl-btn" type="button">Next &#9654;</button>
+      <button id="playBtn" class="ctrl-btn primary" type="button">&#10074;&#10074; Pause</button>
+      <button id="intervalBtn" class="ctrl-btn" type="button">Speed: 30s</button>
+      <button id="shuffleBtn" class="ctrl-btn" type="button">&#8644; Shuffle</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // =========================================================================
+      // 1. PRELOADED CFA LEVEL III DECK (61 HIGH-YIELD CARDS)
+      // =========================================================================
+      var CARDS = [
+        // --- ASSET ALLOCATION & CME (30 — FORMULAS + KEY CONCEPTS FROM NOTES) ---
+        {
+          id: "aa-1",
+          cat: "Asset Allocation & CME",
+          title: "Target Interest Rate (Taylor Rule: Nominal & Real)",
+          prompt: "Short-term central bank policy target rate using neutral real rate",
+          answer: "Nominal: n<sub>target</sub> = r<sub>neutral</sub> + i<sub>expected</sub> + [0.5(GDP<sub>exp</sub> &minus; GDP<sub>trend</sub>) + 0.5(i<sub>exp</sub> &minus; i<sub>target</sub>)]<br>Real: n<sub>target</sub> &minus; i<sub>expected</sub> = r<sub>neutral</sub> + [0.5(GDP<sub>exp</sub> &minus; GDP<sub>trend</sub>) + 0.5(i<sub>exp</sub> &minus; i<sub>target</sub>)]",
+          tip: "Move i<sub>expected</sub> to the left-hand side to get the real inflation-adjusted target rate. Positive output or inflation gaps push the target rate higher."
+        },
+        {
+          id: "aa-2",
+          cat: "Asset Allocation & CME",
+          title: "Grinold-Kroner Model (Expected Equity Return)",
+          prompt: "Decomposing expected equity return into income, growth, and repricing",
+          answer: "E(R<sub>e</sub>) &approx; D/P + (%&Delta;E &minus; %&Delta;S) + %&Delta;P/E",
+          tip: "Decomposes equity return into dividend yield, expected earnings growth net of share issuance/repurchases, and repricing (change in P/E)."
+        },
+        {
+          id: "aa-3",
+          cat: "Asset Allocation & CME",
+          title: "Singer-Terhaar Model (Integrated, Segmented & Weighted ERP)",
+          prompt: "International CAPM risk premium across integration regimes",
+          answer: "Integrated: RP<sub>i</sub> = &rho;<sub>i,M</sub> &middot; &sigma;<sub>i</sub> &middot; (Market Sharpe Ratio)<br>Segmented: RP<sub>i</sub> = &sigma;<sub>i</sub> &middot; (Market Sharpe Ratio)<br>Weighted: RP<sub>i</sub> = (Deg. of Integration)(ERP<sub>int</sub>) + (Deg. of Segmentation)(ERP<sub>seg</sub>)",
+          tip: "Blends fully integrated and fully segmented risk premiums using the market's degree of integration."
+        },
+        {
+          id: "aa-4",
+          cat: "Asset Allocation & CME",
+          title: "Real Estate Capitalization Rate (Infinite Time Period)",
+          prompt: "Cap rate and expected real estate return over an infinite horizon",
+          answer: "cap rate = E(R<sub>re</sub>) &minus; NOI growth rate<br>E(R<sub>re</sub>) = cap rate + NOI growth rate",
+          tip: "Long-run expected real estate return assuming a constant cap rate over an infinite horizon."
+        },
+        {
+          id: "aa-5",
+          cat: "Asset Allocation & CME",
+          title: "Real Estate Expected Return (Finite Time Period)",
+          prompt: "Expected real estate return accounting for cap rate changes",
+          answer: "E(R<sub>re</sub>) = cap rate + NOI growth rate &minus; %&Delta;cap rate",
+          tip: "Over a finite horizon, a rising cap rate reduces expected return; a falling cap rate adds capital appreciation."
+        },
+        {
+          id: "aa-6",
+          cat: "Asset Allocation & CME",
+          title: "Expected Percentage Change in Exchange Rate",
+          prompt: "Currency appreciation/depreciation from domestic vs. foreign spreads",
+          answer: "E(%&Delta;S<sub>d/f</sub>) = (r<sup>d</sup> &minus; r<sup>f</sup>) + (Term<sup>d</sup> &minus; Term<sup>f</sup>) + (Credit<sup>d</sup> &minus; Credit<sup>f</sup>) + (Equity<sup>d</sup> &minus; Equity<sup>f</sup>) + (Liquid<sup>d</sup> &minus; Liquid<sup>f</sup>)",
+          tip: "Expresses expected currency appreciation/depreciation using domestic minus foreign risk-free, term, credit, equity, and liquidity spreads."
+        },
+        {
+          id: "aa-7",
+          cat: "Asset Allocation & CME",
+          title: "Return of the ith Asset in a Multifactor Model",
+          prompt: "Factor-based expected and realized asset return equation",
+          answer: "r<sub>i</sub> = &alpha;<sub>i</sub> + &Sigma;<sub>k=1..K</sub> &beta;<sub>ik</sub> &middot; F<sub>k</sub> + &epsilon;<sub>i</sub>",
+          tip: "Models an asset's return as intercept &alpha;<sub>i</sub> plus weighted exposures (&beta;<sub>ik</sub>) to K common factors (F<sub>k</sub>) and idiosyncratic error (&epsilon;<sub>i</sub>)."
+        },
+        {
+          id: "aa-8",
+          cat: "Asset Allocation & CME",
+          title: "Variance of the ith Asset (Multifactor Model)",
+          prompt: "Total asset variance from factor exposures and specific risk",
+          answer: "&sigma;<sub>i</sub><sup>2</sup> = &Sigma;<sub>m=1..K</sub> &Sigma;<sub>n=1..K</sub> &beta;<sub>im</sub> &middot; &beta;<sub>in</sub> &middot; &rho;<sub>mn</sub> + &nu;<sub>i</sub><sup>2</sup>",
+          tip: "Total asset variance equals systematic factor variance plus asset-specific (idiosyncratic) variance &nu;<sub>i</sub><sup>2</sup>."
+        },
+        {
+          id: "aa-9",
+          cat: "Asset Allocation & CME",
+          title: "Covariance Between the ith and jth Asset (Multifactor Model)",
+          prompt: "Cross-asset covariance driven by shared factor exposures",
+          answer: "&sigma;<sub>ij</sub> = &Sigma;<sub>m=1..K</sub> &Sigma;<sub>n=1..K</sub> &beta;<sub>im</sub> &middot; &beta;<sub>jn</sub> &middot; &rho;<sub>mn</sub>",
+          tip: "In a multifactor model, asset covariance comes solely from shared factor exposures, drastically reducing required estimates."
+        },
+        {
+          id: "aa-10",
+          cat: "Asset Allocation & CME",
+          title: "Smoothed Returns (Estimating Volatility)",
+          prompt: "Observed return as a weighted average of true and lagged returns",
+          answer: "R<sub>t</sub> = (1 &minus; &lambda;)r<sub>t</sub> + &lambda;R<sub>t&minus;1</sub> &nbsp;&nbsp;(0 &lt; &lambda; &lt; 1)",
+          tip: "Observed return R<sub>t</sub> is a weighted average of current 'true' return r<sub>t</sub> and previously observed return R<sub>t&minus;1</sub>. Common in illiquid/appraised assets."
+        },
+        {
+          id: "aa-11",
+          cat: "Asset Allocation & CME",
+          title: "Unsmoothed Portfolio Variance (True vs. Smoothed)",
+          prompt: "Adjusting smoothed return variance to estimate true volatility",
+          answer: "var(r) = [(1 + &lambda;) &divide; (1 &minus; &lambda;)] &middot; var(R) &gt; var(R)",
+          tip: "Because 0 &lt; &lambda; &lt; 1, true variance var(r) is strictly greater than smoothed observed variance var(R)."
+        },
+        {
+          id: "aa-12",
+          cat: "Asset Allocation & CME",
+          title: "ARCH Model (Volatility Clustering)",
+          prompt: "Time-varying conditional variance based on past variance and shocks",
+          answer: "&sigma;<sub>t</sub><sup>2</sup> = &gamma; + &alpha;&sigma;<sub>t&minus;1</sub><sup>2</sup> + &beta;&eta;<sub>t</sub><sup>2</sup> = &gamma; + (&alpha; + &beta;)&sigma;<sub>t&minus;1</sub><sup>2</sup> + &beta;(&eta;<sub>t</sub><sup>2</sup> &minus; &sigma;<sub>t&minus;1</sub><sup>2</sup>)",
+          tip: "&alpha;, &beta;, &gamma; &ge; 0 and (&alpha; + &beta;) &lt; 1; &eta;<sub>t</sub> is the unexpected return component. Higher (&alpha; + &beta;) puts more emphasis on past information, causing volatility clustering."
+        },
+        {
+          id: "aa-13",
+          cat: "Asset Allocation & CME",
+          title: "Surplus Optimization Utility (MVO for Surplus Return)",
+          prompt: "Certainty-equivalent surplus utility for liability-relative MVO",
+          answer: "U<sub>m</sub> = E(R<sub>m</sub>) &minus; 0.005 &times; &lambda; &times; Var<sub>m</sub>",
+          tip: "E(R<sub>m</sub>) = expected surplus return; Var<sub>m</sub> = variance of surplus return; &lambda; = risk aversion parameter (0.005 used when return &amp; variance are in % terms)."
+        },
+        {
+          id: "aa-14",
+          cat: "Asset Allocation & CME",
+          title: "After-Tax Standard Deviation",
+          prompt: "Impact of tax rate (t) on portfolio return volatility",
+          answer: "After-tax &sigma; = Pretax &sigma; &times; (1 &minus; t)",
+          tip: "Taxes reduce return volatility by (1 &minus; t) because the government shares in both gains and losses."
+        },
+        {
+          id: "aa-15",
+          cat: "Asset Allocation & CME",
+          title: "After-Tax Rebalancing Range & Asymmetric Corridors",
+          prompt: "How taxes widen rebalancing corridors and create asymmetric ranges",
+          answer: "After-tax deviation = Pretax deviation &divide; (1 &minus; t)<br>Example: 40% &plusmn;5% at t = 30% &rarr; 5% &divide; 0.70 = &plusmn;7.14% (32.86%&ndash;47.14%)",
+          tip: "Taxes DECREASE &sigma; but INCREASE allowable weight deviation. Taxable investors may use a narrower downside corridor (asymmetric) for tax-loss harvesting. Key tax strategies: Tax-loss harvesting &amp; Strategic asset location."
+        },
+        {
+          id: "aa-16",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "7-Step Capital Market Expectations (CME) Process",
+          prompt: "Structured framework for formulating and refining CMEs",
+          answer: "<strong>1.</strong> Specify CMEs needed (asset classes &amp; time horizon) &nbsp;&bull;&nbsp; <strong>2.</strong> Investigate historical drivers &amp; plausible range<br><strong>3.</strong> Identify valuation model &amp; requirements &nbsp;&bull;&nbsp; <strong>4.</strong> Collect best data possible<br><strong>5.</strong> Apply experience/judgment for consistent inputs &nbsp;&bull;&nbsp; <strong>6.</strong> Formulate CMEs &amp; record rationales<br><strong>7.</strong> Monitor performance &amp; refine process/model",
+          tip: "Good forecasts are unbiased, objective, well-researched, efficient (small error), and internally consistent. Guideline: &ge;30 observations to test a hypothesis. Cover Geography, Major classes, and Sub-asset classes."
+        },
+        {
+          id: "aa-17",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "Business Cycle: Initial Recovery & Early Expansion",
+          prompt: "Inflation, policy, and market behavior in early cycle phases",
+          answer: '<table class="mini-table"><tr><th>Phase</th><th>Inflation &amp; Policy</th><th>Rates, Bonds &amp; Stocks</th></tr><tr><td><strong>Initial Recovery</strong></td><td>Initially declining inflation;<br>Policy: <strong>Stimulative</strong></td><td>ST rates low/declining; LT rates bottoming &amp; bond prices peaking; <strong>Stocks rising</strong></td></tr><tr><td><strong>Early Expansion</strong></td><td>Low inflation, good growth;<br>Policy: <strong>Less stimulative</strong></td><td>ST rates rising; LT rates bottoming/rising (bonds start falling); <strong>Stocks rising</strong></td></tr></table>',
+          tip: "Stocks lead the cycle by rising early in recovery. Bond prices peak during initial recovery and start declining in early expansion as yields bottom."
+        },
+        {
+          id: "aa-18",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "Business Cycle: Late Expansion, Slowdown & Contraction",
+          prompt: "Inflation, policy, and market behavior in late cycle & recession",
+          answer: '<table class="mini-table"><tr><th>Phase</th><th>Inflation &amp; Policy</th><th>Rates, Bonds &amp; Stocks</th></tr><tr><td><strong>Late Expansion</strong></td><td>Inflation rising;<br>Policy: <strong>Restrictive</strong></td><td>ST &amp; LT rates rising (bonds falling); <strong>Stocks peaking &amp; volatile</strong></td></tr><tr><td><strong>Slowdown</strong></td><td>Inflation still accelerating;<br>Policy: <strong>Less restrictive</strong></td><td>ST &amp; LT rates peaking then falling (bonds start rising); <strong>Stocks declining</strong></td></tr><tr><td><strong>Contraction</strong></td><td>Activity falling, inflation peaking;<br>Policy: <strong>Easing</strong></td><td>ST &amp; LT rates declining (bonds rising); <strong>Stocks begin rising late in recession</strong></td></tr></table>',
+          tip: "Inflation lags real activity—it keeps accelerating into Slowdown and only peaks during Contraction. Bonds rally first; stocks bottom and turn up late in the recession."
+        },
+        {
+          id: "aa-19",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "Inflation Expectations & Asset Classes (Within vs. Unexpected)",
+          prompt: "How expected vs. unexpected inflation affects Cash, Bonds, Equity & RE",
+          answer: '<table class="mini-table"><tr><th>Asset</th><th>Within Expectations</th><th>Above / Below Expectations</th></tr><tr><td><strong>Cash</strong></td><td>Earns real rate of interest</td><td>Positive (negative) with rising (falling) yields</td></tr><tr><td><strong>Bonds</strong></td><td>ST yields more volatile than LT</td><td><strong>LT yields more volatile</strong> than ST</td></tr><tr><td><strong>Equity</strong></td><td>No impact (predictable growth)</td><td>Negative (CB tightening/falling prices), unless firm can pass costs on</td></tr><tr><td><strong>Real Estate</strong></td><td>Neutral (typical returns)</td><td><strong>Positive</strong> as real asset values rise with inflation</td></tr></table>',
+          tip: "Key contrast: Expected inflation makes SHORT-term bond yields more volatile; unexpected inflation shocks make LONG-term bond yields more volatile."
+        },
+        {
+          id: "aa-20",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "Deflation: Impact Across Asset Classes",
+          prompt: "How falling price levels affect Cash, Bonds, Equities & Real Estate",
+          answer: "<strong>Cash Equivalents:</strong> Positive impact if nominal interest rates are bound at 0%<br><strong>Bonds:</strong> Positive impact&mdash;fixed future cash flows gain purchasing power (assuming no default)<br><strong>Equity:</strong> Negative impact as economic activity and business profits decline<br><strong>Real Estate:</strong> Negative impact as property values generally decline",
+          tip: "Deflation strongly favors high-quality fixed-rate government bonds and cash (at the zero lower bound) while hurting equities, credit-risky debt, and real estate."
+        },
+        {
+          id: "aa-21",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "Negative Interest Rates: Why They Persist Below 0%",
+          prompt: "Definition and why zero was NOT a hard lower bound",
+          answer: "<strong>Definition:</strong> Net payment/fee paid to hold money on deposit or invest in short-term instruments.<br><strong>Why sustainable:</strong> The implicit convenience of quickly settling large daily transactions via bank deposits outweighs the explicit negative-rate cost, preventing a mass flight into physical cash.",
+          tip: "Traditional theory assumed investors would withdraw deposits into 0% physical cash, shrinking bank lending and pushing rates back up—modern settlement needs broke that assumption."
+        },
+        {
+          id: "aa-22",
+          cat: "Asset Allocation & CME",
+          title: "Current Account Identity (Macro Linkage)",
+          prompt: "Relationship between net exports, private saving, and fiscal balance",
+          answer: "(X &minus; M) = (S &minus; I) + (T &minus; G)<br>Net Exports = Net Private Saving + Government Surplus",
+          tip: "X = exports, M = imports, S = private saving, I = investment, T = taxes, G = gov spending. A current account deficit (X &lt; M) requires foreign capital inflows to fund low private saving or a fiscal deficit."
+        },
+        {
+          id: "aa-23",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "Currency Pegs & Interest Rate Differentials",
+          prompt: "How unilateral pegs and market confidence drive rate spreads",
+          answer: "<strong>Pegged Currency:</strong> Links business cycles; pegging country must mirror anchor policy. Pegged rates typically exceed anchor rates, widening as confidence falls&mdash;forcing higher ST rates to defend the peg.<br><strong>No Peg:</strong> Overvalued currency expected to fall &rarr; higher bond yields to compensate foreign investors; strong economic activity &rarr; higher nominal &amp; real yields.",
+          tip: "If investors doubt a unilateral peg, capital flees and the pegging central bank must hike short-term rates to attract capital and maintain the exchange rate."
+        },
+        {
+          id: "aa-24",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "6 Criticisms of Mean-Variance Optimization (MVO)",
+          prompt: "Key weaknesses of traditional asset-only MVO (LOS 4.a)",
+          answer: "<strong>1. GIGO:</strong> Output weights are highly sensitive to small input errors<br><strong>2. Concentrated allocations:</strong> Often over-allocates to a few asset classes<br><strong>3. Ignores skewness &amp; kurtosis:</strong> Only uses mean and variance<br><strong>4. Risk diversification:</strong> Diversifies asset classes, not necessarily underlying risk sources<br><strong>5. Ignores liabilities</strong> &nbsp;&bull;&nbsp; <strong>6. Single-period:</strong> Ignores interim cash flows &amp; serial correlation",
+          tip: "Know which fix matches which flaw: Resampling/Black-Litterman fix GIGO &amp; concentration; Monte Carlo fixes single-period limits; Surplus Opt fixes ignoring liabilities."
+        },
+        {
+          id: "aa-25",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "Variations & Complements to MVO (LOS 4.b, 4.d, 4.e)",
+          prompt: "How Resampling, Reverse Opt, Black-Litterman & Monte Carlo improve MVO",
+          answer: "<strong>Resampling:</strong> Uses multiple simulated input sets &rarr; less input-sensitive, more diversified weights.<br><strong>Reverse Optimization:</strong> Uses world market weights to solve for implied consensus E(R).<br><strong>Black-Litterman:</strong> Starts with reverse-optimized consensus returns, then blends manager views.<br><strong>Monte Carlo:</strong> Multiperiod simulation addressing rebalancing, taxes, and client risk tolerance.",
+          tip: "When choosing an allocation on the frontier, check: (1) how client quantifies return-to-risk, (2) asset class exclusions/inclusions, and (3) asset-only vs. liability-relative vs. goals-based approach."
+        },
+        {
+          id: "aa-26",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "Adapting MVO: Human Capital, Illiquids, Risk & Factors",
+          prompt: "Real-world MVO extensions (LOS 4.c, 4.f, 4.g, 4.h, 4.i)",
+          answer: "<strong>Human Capital &amp; Home (4.c):</strong> Estimate E(R)/risk and constrain weights to current values.<br><strong>Illiquid Assets (4.f):</strong> Direct RE, infrastructure &amp; PE require a <strong>liquidity return premium</strong>.<br><strong>Risk Budgeting (4.g):</strong> Maximize return per unit of risk (total, active, or residual).<br><strong>Risk Preferences (4.h):</strong> Add constraints, specify risk aversion (&lambda;), or use Monte Carlo.<br><strong>Factor AA (4.i):</strong> Target risk factors (market, size, value, momentum, liquidity, duration, credit, vol).",
+          tip: "Econometric forecasting (Quiz 1.2) uses a system of equations with current and lagged variables to forecast GDP and macro inputs for these models."
+        },
+        {
+          id: "aa-27",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "Liability Characteristics & Liability-Relative AA (LOS 4.j–4.l)",
+          prompt: "Key liability traits and the 3 liability-relative allocation approaches",
+          answer: "<strong>3 Approaches:</strong> (1) <strong>Surplus Optimization</strong> (MVO on surplus return/vol); (2) <strong>Two-Portfolio</strong> (hedging + return-seeking subportfolios); (3) <strong>Integrated Asset-Liability</strong> (jointly optimize assets &amp; liabilities).<br><strong>7 Liability Traits:</strong> Fixed vs. contingent; Legal vs. quasi-legal; Duration &amp; convexity; Size vs. sponsor; Factors driving future cash; Timing; Valuation regulations.",
+          tip: "Two-portfolio works best for overfunded plans (fund hedging portfolio first, put surplus in return-seeking); Surplus Optimization works at any funded status."
+        },
+        {
+          id: "aa-28",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "Goals-Based vs. Ad Hoc Asset Allocation (LOS 4.m, 4.n)",
+          prompt: "Subportfolio planning for individuals vs. heuristic allocation rules",
+          answer: "<strong>Goals-Based AA (Individuals):</strong> Addresses multiple (often conflicting) goals with different horizons &amp; urgencies via separate subportfolios, taxable &amp; tax-exempt assets, and minimum expectations per goal.<br><strong>5 Ad Hoc Approaches:</strong> 120 minus age &bull; 60/40 split &bull; Endowment (Yale) model &bull; Risk parity &bull; 1/N rule.",
+          tip: "In goals-based AA, high-priority/near-term goals require high probability of success (conservative subportfolios); aspirational goals allow higher risk."
+        },
+        {
+          id: "aa-29",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "Rebalancing Corridor Width Determinants (LOS 4.o)",
+          prompt: "Factors calling for wider vs. narrower asset class corridors",
+          answer: "<strong>WIDER Corridor:</strong><br>&bull; Higher transaction costs &nbsp;&bull;&nbsp; Higher investor risk tolerance<br>&bull; Higher correlation of asset class with rest of portfolio<br><strong>NARROWER Corridor:</strong><br>&bull; Higher asset class volatility (to control portfolio risk drift)",
+          tip: "Corridor width is always a trade-off between risk control, transaction costs, and correlations. Higher taxes also widen corridors via Pretax &divide; (1 &minus; t)."
+        },
+        {
+          id: "aa-30",
+          cat: "Asset Allocation & CME",
+          style: "concept",
+          title: "After-Tax Return & Embedded Tax Liability Adjustments",
+          prompt: "Multi-step after-tax return and 3 ways to adjust MV for unrealized gains",
+          answer: "<strong>Multi-Step Return:</strong> Tax dividends &amp; capital gains separately (e.g., 16% split 10%/90% at 30%/20% tax = 1.6%&times;0.7 + 14.4%&times;0.8 = <strong>12.64%</strong>).<br><strong>3 Embedded Tax Adjustments to MV:</strong> (1) Subtract embedded tax as if sold today; (2) Discount future tax at asset's after-tax return; (3) Discount future tax at after-tax risk-free rate.",
+          tip: "After-tax inputs usually reduce allocations to tax-inefficient assets (like high-yield bonds), though low correlation with other assets can still justify holding them."
+        },
+
+        // --- COMMAND WORDS (10) ---
+        {
+          id: "cw-1",
+          cat: "Command Words",
+          title: "Identify",
+          prompt: "CFA Level III Essay Command Word — Rule & Length",
+          answer: "RULE: Name the specific item, choice, or factor ONLY. LENGTH: 1 to 3 words (no sentences).",
+          tip: "Common Trap: Adding an unrequested explanation wastes precious time and can lose credit if your extra reasoning is flawed."
+        },
+        {
+          id: "cw-2",
+          cat: "Command Words",
+          title: "State",
+          prompt: "CFA Level III Essay Command Word — Rule & Length",
+          answer: "RULE: Express a concise fact, number, or conclusion directly. LENGTH: 1 short phrase or single sentence.",
+          tip: "Common Trap: Over-explaining. Graders only look for the exact stated fact or figure—keep it brief and move on."
+        },
+        {
+          id: "cw-3",
+          cat: "Command Words",
+          title: "Justify",
+          prompt: "CFA Level III Essay Command Word — Rule & Length",
+          answer: "RULE: Give valid reasons tied directly to vignette facts/numbers. LENGTH: 1–2 crisp bullet points per reason.",
+          tip: "Common Trap: Writing generic textbook definitions. Every bullet MUST anchor to specific client data (age, tax, liquidity, horizon)."
+        },
+        {
+          id: "cw-4",
+          cat: "Command Words",
+          title: "Support",
+          prompt: "CFA Level III Essay Command Word — Rule & Length",
+          answer: "RULE: Provide evidence, calculations, or vignette facts backing a given conclusion. LENGTH: 1–2 targeted bullets.",
+          tip: "Common Trap: Arguing against the prompt or restating the conclusion without citing the specific supporting evidence from the case."
+        },
+        {
+          id: "cw-5",
+          cat: "Command Words",
+          title: "Recommend",
+          prompt: "CFA Level III Essay Command Word — Rule & Length",
+          answer: "RULE: Select the single best option/strategy for the client. LENGTH: 1 clear recommendation + concise justification if prompted.",
+          tip: "Common Trap: Recommending multiple options when asked for one. Graders only grade the first item or award zero."
+        },
+        {
+          id: "cw-6",
+          cat: "Command Words",
+          title: "Formulate",
+          prompt: "CFA Level III Essay Command Word — Rule & Length",
+          answer: "RULE: Express a structured plan, IPS statement, or strategy. LENGTH: 2–4 concise bullets with concrete client parameters.",
+          tip: "Common Trap: Leaving out quantitative constraints (e.g., return target, time horizon, liquidity need) from the vignette."
+        },
+        {
+          id: "cw-7",
+          cat: "Command Words",
+          title: "Determine",
+          prompt: "CFA Level III Essay Command Word — Rule & Length",
+          answer: "RULE: Make an unambiguous selection or numerical conclusion. LENGTH: 1 clear choice on line 1 (+ brief support if asked).",
+          tip: "Common Trap: Hedging with 'it depends' or listing two possibilities. Commit clearly to one answer."
+        },
+        {
+          id: "cw-8",
+          cat: "Command Words",
+          title: "Calculate",
+          prompt: "CFA Level III Essay Command Word — Rule & Length",
+          answer: "RULE: Compute a numerical result. LENGTH: Formula setup + key inputs + clearly boxed/bolded final number.",
+          tip: "Common Trap: Writing only a wrong final number. Showing your formula and inputs earns partial credit if you make a calculator typo."
+        },
+        {
+          id: "cw-9",
+          cat: "Command Words",
+          title: "Discuss",
+          prompt: "CFA Level III Essay Command Word — Rule & Length",
+          answer: "RULE: Examine key implications, trade-offs, or pros/cons in context. LENGTH: 2–3 focused bullet points (no long essays).",
+          tip: "Common Trap: Writing a full paragraph of filler. Use short, direct bullets tied to the vignette's specific scenario."
+        },
+        {
+          id: "cw-10",
+          cat: "Command Words",
+          title: "Contrast / Compare",
+          prompt: "CFA Level III Essay Command Word — Rule & Length",
+          answer: "RULE: Contrast = DIFFERENCES ONLY. Compare = SIMILARITIES & DIFFERENCES. LENGTH: 1–2 comparative bullets ('X is..., whereas Y is...').",
+          tip: "Common Trap: Describing A and B in separate paragraphs without explicitly linking the comparison or difference."
+        },
+
+        // --- FIXED INCOME (7) ---
+        {
+          id: "fi-1",
+          cat: "Fixed Income",
+          title: "BPV Hedge Ratio (Bond Futures)",
+          prompt: "Number of bond futures contracts to reach target BPV",
+          answer: "N<sub>f</sub> = [(BPV<sub>Target</sub> &minus; BPV<sub>Portfolio</sub>) &divide; BPV<sub>CTD</sub>] &times; CF<sub>CTD</sub>",
+          tip: "BPV = ModDur &times; MV &times; 0.0001. Positive N<sub>f</sub> = Buy futures (add duration); Negative N<sub>f</sub> = Sell futures."
+        },
+        {
+          id: "fi-2",
+          cat: "Fixed Income",
+          title: "Portfolio Immunization Conditions (Single Liability)",
+          prompt: "Three conditions to immunize a single future cash outflow",
+          answer: "1) MV<sub>Assets</sub> &ge; PV<sub>Liability</sub><br>2) MacDur<sub>Assets</sub> = Horizon (H)<br>3) Minimize Convexity / Dispersion",
+          tip: "Minimizing convexity (subject to MacDur = H) reduces structural risk from non-parallel yield curve twists."
+        },
+        {
+          id: "fi-3",
+          cat: "Fixed Income",
+          title: "Cash Flow Matching vs. Immunization",
+          prompt: "Key trade-offs between dedication and duration matching",
+          answer: "Cash Flow Matching: Zero interest rate/rebalancing risk, no yield curve assumptions, but higher cost &amp; limited bond selection.<br>Immunization: Lower cost &amp; more flexibility, but requires ongoing rebalancing and faces structural risk.",
+          tip: "Combination matching uses cash flow matching for near-term liabilities (first 3–5 yrs) and immunization for longer-term liabilities."
+        },
+        {
+          id: "fi-4",
+          cat: "Fixed Income",
+          title: "Expected Return of a Bond (5-Component Decomposition)",
+          prompt: "Decomposing total expected fixed-income return over a horizon",
+          answer: "E(R) &approx; Yield Income + Rolldown Return + E(&Delta;Price from &Delta;Yield/Spread) &minus; E(Credit Losses) + E(&Delta;Currency)",
+          tip: "Yield Income = Annual Coupon / Price. E(Credit Losses) = POD &times; LGD. Rolldown assumes a static, upward-sloping yield curve."
+        },
+        {
+          id: "fi-5",
+          cat: "Fixed Income",
+          title: "Effective Duration / Convexity Price Change",
+          prompt: "Approximating percentage bond price change for a yield shift",
+          answer: "%&Delta;PV &approx; (&minus;EffDur &times; &Delta;y) + (0.5 &times; EffConv &times; &Delta;y<sup>2</sup>)",
+          tip: "Always use Effective Duration &amp; Effective Convexity for bonds with embedded options (callable/putable) and MBS."
+        },
+        {
+          id: "fi-6",
+          cat: "Fixed Income",
+          title: "Rolling Down the Yield Curve",
+          prompt: "When does buying longer-maturity bonds than your horizon pay off?",
+          answer: "Works best when yield curve is:<br>1) Upward-sloping &amp; Steep &nbsp;|&nbsp; 2) Static (unchanged) over holding period",
+          tip: "Return comes from higher initial yield PLUS rolldown price appreciation as the bond ages down the curve into lower yields."
+        },
+        {
+          id: "fi-7",
+          cat: "Fixed Income",
+          title: "Credit Spread Duration & Excess Spread Return",
+          prompt: "Expected excess return over duration-matched government bonds",
+          answer: "EXR &approx; (s &times; t) &minus; (EffSpreadDur &times; &Delta;s) &minus; (t &times; POD &times; LGD)",
+          tip: "DTS = EffSpreadDur &times; Spread (s). Spread widening (&Delta;s &gt; 0) reduces excess return; spread tightening adds capital gain."
+        },
+
+        // --- DERIVATIVES & FX (6) ---
+        {
+          id: "df-1",
+          cat: "Derivatives & FX",
+          title: "Target Beta Futures Adjustment",
+          prompt: "Equity index futures contracts needed to shift portfolio beta",
+          answer: "N<sub>f</sub> = [(&beta;<sub>T</sub> &minus; &beta;<sub>P</sub>) &divide; &beta;<sub>f</sub>] &times; (MV<sub>P</sub> &divide; (F<sub>price</sub> &times; Multiplier))",
+          tip: "Positive N<sub>f</sub> = Buy futures to increase beta; Negative N<sub>f</sub> = Sell futures to reduce beta."
+        },
+        {
+          id: "df-2",
+          cat: "Derivatives & FX",
+          title: "Cash Equitization / Synthetic Equity",
+          prompt: "Converting idle cash into equity exposure (or vice versa) with futures",
+          answer: "Equitize Cash (&beta;<sub>P</sub> = 0): Buy N<sub>f</sub> = (&beta;<sub>T</sub> &divide; &beta;<sub>f</sub>) &times; (Cash &divide; Futures Value)<br>Synthetic Cash (&beta;<sub>T</sub> = 0): Sell N<sub>f</sub> = (&minus;&beta;<sub>P</sub> &divide; &beta;<sub>f</sub>) &times; (MV<sub>P</sub> &divide; Futures Value)",
+          tip: "Cash equitization eliminates cash drag without disrupting underlying manager holdings or incurring equity trading costs."
+        },
+        {
+          id: "df-3",
+          cat: "Derivatives & FX",
+          title: "Collar / Bull Spread / Bear Spread Breakeven & Max Gain",
+          prompt: "Payoff profiles for vertical spreads and protective collars",
+          answer: "Bull Call Spread: Max Gain = (X<sub>H</sub> &minus; X<sub>L</sub>) &minus; Net Prem | BE = X<sub>L</sub> + Net Prem<br>Bear Put Spread: Max Gain = (X<sub>H</sub> &minus; X<sub>L</sub>) &minus; Net Prem | BE = X<sub>H</sub> &minus; Net Prem<br>Collar: Long Stock + Long Put (X<sub>L</sub>) + Short Call (X<sub>H</sub>)",
+          tip: "Zero-cost collar sets Put premium = Call premium, capping upside at X<sub>H</sub> to finance downside protection below X<sub>L</sub>."
+        },
+        {
+          id: "df-4",
+          cat: "Derivatives & FX",
+          title: "Forward Rate Bias (Carry Trade)",
+          prompt: "Borrowing in low-yield currency to invest in high-yield currency",
+          answer: "Carry Return &approx; (r<sub>high</sub> &minus; r<sub>low</sub>) + %&Delta;S<sub>high/low</sub>",
+          tip: "Violates Uncovered Interest Rate Parity (UIRP). Earns positive returns in calm markets, but suffers sharp crash risk (negative skewness) in crises."
+        },
+        {
+          id: "df-5",
+          cat: "Derivatives & FX",
+          title: "Minimum-Variance Hedge Ratio (Currency)",
+          prompt: "Optimal FX hedge accounting for asset-currency correlation",
+          answer: "h* = &rho;(R<sub>DC</sub>, R<sub>FX</sub>) &times; (&sigma;<sub>DC</sub> &divide; &sigma;<sub>FX</sub>) = Cov(R<sub>DC</sub>, R<sub>FX</sub>) &divide; Var(R<sub>FX</sub>)",
+          tip: "If &rho; &gt; 0, h* &gt; 1 (over-hedge). If &rho; &lt; 0, h* &lt; 1 (under-hedge). Regression slope of R<sub>DC</sub> on R<sub>FX</sub> equals h*."
+        },
+        {
+          id: "df-6",
+          cat: "Derivatives & FX",
+          title: "Cross-Currency Basis / FX Swap Roll Yield",
+          prompt: "Roll yield from hedging currency forward at a premium or discount",
+          answer: "Roll Yield = (F &minus; S) &divide; S &approx; (r<sub>price</sub> &minus; r<sub>base</sub>) &times; (days &divide; 360)",
+          tip: "Selling a foreign currency (base) forward when it trades at a forward PREMIUM (F &gt; S) generates POSITIVE roll yield."
+        },
+
+        // --- PORTFOLIO & PERFORMANCE (5) ---
+        {
+          id: "pp-1",
+          cat: "Portfolio & Perf",
+          title: "Brinson-Fachler Allocation & Selection Effects",
+          prompt: "Decomposing active return vs. benchmark",
+          answer: "Alloc = (w<sub>p</sub> &minus; w<sub>b</sub>)(R<sub>bi</sub> &minus; R<sub>B</sub>)<br>Select = w<sub>b</sub>(R<sub>pi</sub> &minus; R<sub>bi</sub>) &nbsp;|&nbsp; Inter = (w<sub>p</sub> &minus; w<sub>b</sub>)(R<sub>pi</sub> &minus; R<sub>bi</sub>)",
+          tip: "In Brinson-Fachler, overweighting a sector whose benchmark beats the overall benchmark (R<sub>bi</sub> &gt; R<sub>B</sub>) yields POSITIVE allocation effect."
+        },
+        {
+          id: "pp-2",
+          cat: "Portfolio & Perf",
+          title: "Information Ratio & Fundamental Law",
+          prompt: "Expected active return and active skill drivers",
+          answer: "IR = (R<sub>P</sub> &minus; R<sub>B</sub>) &divide; &sigma;<sub>A</sub> = TC &times; IC &times; &radic;BR<br>E(R<sub>A</sub>) = TC &times; IC &times; &radic;BR &times; &sigma;<sub>A</sub>",
+          tip: "TC = Transfer Coefficient (1.0 if unconstrained), IC = Information Coefficient (skill), BR = Breadth (independent bets/yr)."
+        },
+        {
+          id: "pp-3",
+          cat: "Portfolio & Perf",
+          title: "Implementation Shortfall (Paper Return − Actual Return)",
+          prompt: "Decomposing total trading cost vs. paper portfolio",
+          answer: "IS = Paper Return &minus; Actual Return = Delay + Market Impact + Opportunity Cost + Explicit Fees",
+          tip: "Opportunity Cost applies to unexecuted shares: (Unfilled / Total) &times; (P<sub>close</sub> &minus; P<sub>decision</sub>)."
+        },
+        {
+          id: "pp-4",
+          cat: "Portfolio & Perf",
+          title: "Appraisal Ratio & Capture Ratio",
+          prompt: "Measuring manager skill per unit of idiosyncratic risk and asymmetry",
+          answer: "Appraisal Ratio = &alpha; &divide; &sigma;<sub>&epsilon;</sub><br>Capture Ratio = Upside Capture &divide; Downside Capture",
+          tip: "Capture Ratio &gt; 1.0 indicates positive asymmetry (convex return profile: captures more of up markets than down markets)."
+        },
+        {
+          id: "pp-5",
+          cat: "Portfolio & Perf",
+          title: "Risk Budgeting (MCTR & ACTR)",
+          prompt: "Marginal and absolute contribution to total portfolio risk",
+          answer: "MCTR<sub>i</sub> = &beta;<sub>i,P</sub> &times; &sigma;<sub>P</sub><br>ACTR<sub>i</sub> = w<sub>i</sub> &times; MCTR<sub>i</sub> &nbsp;|&nbsp; &Sigma; ACTR<sub>i</sub> = &sigma;<sub>P</sub>",
+          tip: "Optimal allocation equalizes the ratio of Excess Return to MCTR across all assets: [E(R<sub>i</sub>) &minus; R<sub>f</sub>] / MCTR<sub>i</sub> = Sharpe<sub>P</sub>."
+        },
+
+        // --- ETHICS & GIPS (3) ---
+        {
+          id: "eg-1",
+          cat: "Ethics & GIPS",
+          title: "GIPS Composite Construction Rules",
+          prompt: "Mandatory inclusion and historical record requirements",
+          answer: "Include ALL actual, fee-paying, discretionary portfolios in at least one composite. Minimum 5 yrs history (or since inception), building to 10 yrs.",
+          tip: "Non-discretionary accounts are NEVER included. Terminated portfolios MUST remain in historical composite performance (prevents survivorship bias)."
+        },
+        {
+          id: "eg-2",
+          cat: "Ethics & GIPS",
+          title: "Soft Dollar Standards (III(A) / Brokerage)",
+          prompt: "Permissible use of client brokerage commissions",
+          answer: "Client brokerage is an asset of the client: soft dollars may ONLY purchase research/goods that directly benefit the client (never firm overhead).",
+          tip: "Mixed-use services (e.g., terminal used for both research and marketing) require a reasonable, documented allocation between soft and hard dollars."
+        },
+        {
+          id: "eg-3",
+          cat: "Ethics & GIPS",
+          title: "Trade Allocation & Fair Dealing (III(B))",
+          prompt: "Equitable treatment of clients in trade execution and IPOs",
+          answer: "Treat all clients fairly (not necessarily equally) when taking investment action. Allocate oversubscribed IPOs pro-rata across suitable accounts.",
+          tip: "Fee-paying family accounts must be treated as regular clients (neither favored nor disadvantaged). Priority: Clients &rarr; Employer &rarr; Personal."
+        }
+      ];
+
+      // =========================================================================
+      // 2. CONSTANTS & STATE (STRICT ES5)
+      // =========================================================================
+      var CATEGORIES = [
+        "All",
+        "Weak Spots",
+        "Asset Allocation & CME",
+        "Command Words",
+        "Fixed Income",
+        "Derivatives & FX",
+        "Portfolio & Perf",
+        "Ethics & GIPS"
+      ];
+
+      var THEMES = ["bright", "dark", "dim"];
+      var THEME_LABELS = { bright: "Bright", dark: "Dark", dim: "Dim" };
+      var INTERVALS = [15, 30, 45, 60];
+      var STORAGE_KEY = "cfa_l3_display_prefs_v2";
+
+      var state = {
+        category: "All",
+        themeIdx: 0,
+        intervalIdx: 1,
+        studyMode: "ambient", // "ambient" (flip halfway) or "full" (always show answer)
+        isPlaying: true,
+        isShuffled: false,
+        isRevealed: false,
+        currentIndex: 0,
+        elapsedMs: 0,
+        filteredCards: [],
+        weakSpots: {}
+      };
+
+      var tickTimer = null;
+      var touchStartX = 0;
+      var touchStartY = 0;
+
+      // =========================================================================
+      // 3. DOM ELEMENT REFERENCES
+      // =========================================================================
+      var cardCounter  = document.getElementById("cardCounter");
+      var studyModeBtn = document.getElementById("studyModeBtn");
+      var themeBtn     = document.getElementById("themeBtn");
+      var filterScroll = document.getElementById("filterScroll");
+
+      var cardEl       = document.getElementById("cardEl");
+      var progressFill = document.getElementById("progressFill");
+      var catBadge     = document.getElementById("catBadge");
+      var starBtn      = document.getElementById("starBtn");
+      var cardTitle    = document.getElementById("cardTitle");
+      var cardPrompt   = document.getElementById("cardPrompt");
+      var cardDivider  = document.getElementById("cardDivider");
+      var cardBack     = document.getElementById("cardBack");
+      var cardAnswer   = document.getElementById("cardAnswer");
+      var cardTip      = document.getElementById("cardTip");
+      var cardHint     = document.getElementById("cardHint");
+
+      var emptyState   = document.getElementById("emptyState");
+      var showAllBtn   = document.getElementById("showAllBtn");
+
+      var prevBtn      = document.getElementById("prevBtn");
+      var flipBtn      = document.getElementById("flipBtn");
+      var playBtn      = document.getElementById("playBtn");
+      var intervalBtn  = document.getElementById("intervalBtn");
+      var shuffleBtn   = document.getElementById("shuffleBtn");
+      var nextBtn      = document.getElementById("nextBtn");
+
+      // =========================================================================
+      // 4. LOCAL STORAGE PERSISTENCE (SAFE FOR PRIVATE / OLD SAFARI)
+      // =========================================================================
+      function loadPrefs() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) { return; }
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (typeof parsed.themeIdx === "number" && parsed.themeIdx >= 0 && parsed.themeIdx < THEMES.length) {
+              state.themeIdx = parsed.themeIdx;
+            }
+            if (typeof parsed.intervalIdx === "number" && parsed.intervalIdx >= 0 && parsed.intervalIdx < INTERVALS.length) {
+              state.intervalIdx = parsed.intervalIdx;
+            }
+            if (parsed.studyMode === "ambient" || parsed.studyMode === "full") {
+              state.studyMode = parsed.studyMode;
+            }
+            if (parsed.weakSpots && typeof parsed.weakSpots === "object") {
+              state.weakSpots = parsed.weakSpots;
+            }
+          }
+        } catch (e) {
+          // Ignore storage errors on restricted browsers
+        }
+      }
+
+      function savePrefs() {
+        try {
+          var data = {
+            themeIdx: state.themeIdx,
+            intervalIdx: state.intervalIdx,
+            studyMode: state.studyMode,
+            weakSpots: state.weakSpots
+          };
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          // Ignore storage errors on restricted browsers
+        }
+      }
+
+      // =========================================================================
+      // 5. DECK, FILTER & BADGE HELPERS
+      // =========================================================================
+      function getBadgeClass(cat) {
+        if (cat === "Command Words")          { return "cat-badge badge-command"; }
+        if (cat === "Fixed Income")           { return "cat-badge badge-fi"; }
+        if (cat === "Derivatives & FX")       { return "cat-badge badge-deriv"; }
+        if (cat === "Asset Allocation & CME") { return "cat-badge badge-aa"; }
+        if (cat === "Portfolio & Perf")       { return "cat-badge badge-perf"; }
+        if (cat === "Ethics & GIPS")          { return "cat-badge badge-ethics"; }
+        return "cat-badge badge-command";
+      }
+
+      function countWeakSpots() {
+        var count = 0;
+        var i;
+        for (i = 0; i < CARDS.length; i++) {
+          if (state.weakSpots[CARDS[i].id]) {
+            count++;
+          }
+        }
+        return count;
+      }
+
+      function shuffleArray(arr) {
+        var copy = arr.slice(0);
+        var i, j, temp;
+        for (i = copy.length - 1; i > 0; i--) {
+          j = Math.floor(Math.random() * (i + 1));
+          temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function rebuildDeck(resetIndex) {
+        var list = [];
+        var i, c;
+        for (i = 0; i < CARDS.length; i++) {
+          c = CARDS[i];
+          if (state.category === "All") {
+            list.push(c);
+          } else if (state.category === "Weak Spots") {
+            if (state.weakSpots[c.id]) {
+              list.push(c);
+            }
+          } else if (c.cat === state.category) {
+            list.push(c);
+          }
+        }
+
+        if (state.isShuffled) {
+          list = shuffleArray(list);
+        }
+
+        state.filteredCards = list;
+
+        if (resetIndex || state.currentIndex >= list.length) {
+          state.currentIndex = 0;
+        }
+
+        state.elapsedMs = 0;
+        state.isRevealed = (state.studyMode === "full");
+        renderAll();
+      }
+
+      // =========================================================================
+      // 6. RENDER FUNCTIONS
+      // =========================================================================
+      function applyTheme() {
+        var theme = THEMES[state.themeIdx];
+        document.body.className = (theme === "bright") ? "" : ("theme-" + theme);
+        themeBtn.innerHTML = "Theme: " + THEME_LABELS[theme];
+      }
+
+      function renderFilters() {
+        var html = "";
+        var i, cat, isActive, cls, label;
+        var weakCount = countWeakSpots();
+
+        for (i = 0; i < CATEGORIES.length; i++) {
+          cat = CATEGORIES[i];
+          isActive = (state.category === cat);
+          cls = "filter-pill";
+          if (cat === "Weak Spots") { cls += " weak-pill"; }
+          if (isActive) { cls += " active"; }
+
+          if (cat === "Weak Spots") {
+            label = "&#9733; Weak Spots (" + weakCount + ")";
+          } else if (cat === "All") {
+            label = "All (" + CARDS.length + ")";
+          } else {
+            label = cat;
+          }
+
+          html += '<button class="' + cls + '" type="button" data-cat="' + cat + '">' + label + "</button>";
+        }
+
+        filterScroll.innerHTML = html;
+
+        // Bind click listeners to each pill
+        var buttons = filterScroll.getElementsByTagName("button");
+        for (i = 0; i < buttons.length; i++) {
+          buttons[i].onclick = function() {
+            var chosen = this.getAttribute("data-cat");
+            if (chosen && chosen !== state.category) {
+              state.category = chosen;
+              rebuildDeck(true);
+            }
+          };
+        }
+      }
+
+      function renderControls() {
+        if (state.studyMode === "ambient") {
+          studyModeBtn.innerHTML = "Ambient Auto-Reveal";
+          studyModeBtn.className = "top-btn mode-ambient";
+        } else {
+          studyModeBtn.innerHTML = "Always Show Answer";
+          studyModeBtn.className = "top-btn";
+        }
+
+        if (state.isPlaying) {
+          playBtn.innerHTML = "&#10074;&#10074; Pause";
+          playBtn.className = "ctrl-btn primary";
+        } else {
+          playBtn.innerHTML = "&#9654; Play";
+          playBtn.className = "ctrl-btn";
+        }
+
+        intervalBtn.innerHTML = "Speed: " + INTERVALS[state.intervalIdx] + "s";
+
+        if (state.isShuffled) {
+          shuffleBtn.className = "ctrl-btn active-toggle";
+          shuffleBtn.innerHTML = "&#8644; Shuffled";
+        } else {
+          shuffleBtn.className = "ctrl-btn";
+          shuffleBtn.innerHTML = "&#8644; Shuffle";
+        }
+      }
+
+      function renderCard() {
+        var total = state.filteredCards.length;
+
+        if (total === 0) {
+          cardEl.className = "card hidden";
+          emptyState.className = "card empty-state";
+          cardCounter.innerHTML = "0 / 0";
+          progressFill.style.width = "0%";
+          return;
+        }
+
+        cardEl.className = "card";
+        emptyState.className = "card empty-state hidden";
+
+        var card = state.filteredCards[state.currentIndex];
+        cardCounter.innerHTML = (state.currentIndex + 1) + " / " + total;
+
+        catBadge.className = getBadgeClass(card.cat);
+        catBadge.innerHTML = card.cat;
+
+        if (state.weakSpots[card.id]) {
+          starBtn.className = "card-star-btn starred";
+          starBtn.innerHTML = "&#9733; Weak Spot";
+        } else {
+          starBtn.className = "card-star-btn";
+          starBtn.innerHTML = "&#9734; Weak Spot";
+        }
+
+        cardTitle.innerHTML = card.title;
+        cardPrompt.innerHTML = card.prompt;
+        cardAnswer.className = (card.style === "concept") ? "formula-box concept-box" : "formula-box";
+        cardAnswer.innerHTML = card.answer;
+        cardTip.innerHTML = card.tip;
+
+        if (state.isRevealed) {
+          cardDivider.className = "card-divider";
+          cardBack.className = "card-back";
+          cardHint.innerHTML = "Tap card to hide answer &bull; Swipe left/right to navigate";
+        } else {
+          cardDivider.className = "card-divider hidden";
+          cardBack.className = "card-back hidden";
+          if (state.studyMode === "ambient" && state.isPlaying) {
+            cardHint.innerHTML = "Auto-reveals halfway &bull; Tap card to reveal now";
+          } else {
+            cardHint.innerHTML = "Tap anywhere on card to reveal answer";
+          }
+        }
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderFilters();
+        renderControls();
+        renderCard();
+      }
+
+      // =========================================================================
+      // 7. NAVIGATION & AUTO-ROTATE TIMER
+      // =========================================================================
+      function goNext() {
+        var total = state.filteredCards.length;
+        if (total === 0) { return; }
+        state.currentIndex = (state.currentIndex + 1) % total;
+        state.elapsedMs = 0;
+        state.isRevealed = (state.studyMode === "full");
+        progressFill.style.width = "0%";
+        renderCard();
+      }
+
+      function goPrev() {
+        var total = state.filteredCards.length;
+        if (total === 0) { return; }
+        state.currentIndex = (state.currentIndex - 1 + total) % total;
+        state.elapsedMs = 0;
+        state.isRevealed = (state.studyMode === "full");
+        progressFill.style.width = "0%";
+        renderCard();
+      }
+
+      function startTicker() {
+        if (tickTimer !== null) {
+          clearInterval(tickTimer);
+        }
+        tickTimer = setInterval(function() {
+          if (!state.isPlaying || state.filteredCards.length === 0) {
+            return;
+          }
+          var totalMs = INTERVALS[state.intervalIdx] * 1000;
+          state.elapsedMs += 200;
+
+          var pct = (state.elapsedMs / totalMs) * 100;
+          if (pct > 100) { pct = 100; }
+          progressFill.style.width = pct + "%";
+
+          if (state.studyMode === "ambient" && !state.isRevealed && state.elapsedMs >= totalMs / 2) {
+            state.isRevealed = true;
+            renderCard();
+          }
+
+          if (state.elapsedMs >= totalMs) {
+            goNext();
+          }
+        }, 200);
+      }
+
+      // =========================================================================
+      // 8. EVENT HANDLERS (CLICK, TOUCH SWIPE & KEYBOARD)
+      // =========================================================================
+      cardEl.onclick = function() {
+        if (state.filteredCards.length === 0) { return; }
+        state.isRevealed = !state.isRevealed;
+        renderCard();
+      };
+
+      starBtn.onclick = function(e) {
+        if (e && e.stopPropagation) {
+          e.stopPropagation();
+        } else if (window.event) {
+          window.event.cancelBubble = true;
+        }
+        if (state.filteredCards.length === 0) { return; }
+
+        var card = state.filteredCards[state.currentIndex];
+        if (state.weakSpots[card.id]) {
+          delete state.weakSpots[card.id];
+        } else {
+          state.weakSpots[card.id] = true;
+        }
+        savePrefs();
+
+        if (state.category === "Weak Spots") {
+          rebuildDeck(false);
+        } else {
+          renderFilters();
+          renderCard();
+        }
+      };
+
+      showAllBtn.onclick = function() {
+        state.category = "All";
+        rebuildDeck(true);
+      };
+
+      studyModeBtn.onclick = function() {
+        state.studyMode = (state.studyMode === "ambient") ? "full" : "ambient";
+        state.isRevealed = (state.studyMode === "full");
+        state.elapsedMs = 0;
+        progressFill.style.width = "0%";
+        savePrefs();
+        renderControls();
+        renderCard();
+      };
+
+      themeBtn.onclick = function() {
+        state.themeIdx = (state.themeIdx + 1) % THEMES.length;
+        savePrefs();
+        applyTheme();
+      };
+
+      prevBtn.onclick = function() {
+        goPrev();
+      };
+
+      flipBtn.onclick = function() {
+        if (state.filteredCards.length === 0) { return; }
+        state.isRevealed = !state.isRevealed;
+        renderCard();
+      };
+
+      nextBtn.onclick = function() {
+        goNext();
+      };
+
+      playBtn.onclick = function() {
+        state.isPlaying = !state.isPlaying;
+        renderControls();
+        renderCard();
+      };
+
+      intervalBtn.onclick = function() {
+        state.intervalIdx = (state.intervalIdx + 1) % INTERVALS.length;
+        state.elapsedMs = 0;
+        progressFill.style.width = "0%";
+        savePrefs();
+        renderControls();
+      };
+
+      shuffleBtn.onclick = function() {
+        state.isShuffled = !state.isShuffled;
+        rebuildDeck(true);
+      };
+
+      // Touch swipe navigation on the card
+      cardEl.addEventListener("touchstart", function(e) {
+        if (!e.touches || e.touches.length === 0) { return; }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, false);
+
+      cardEl.addEventListener("touchend", function(e) {
+        if (!e.changedTouches || e.changedTouches.length === 0) { return; }
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx < 0) {
+            goNext();
+          } else {
+            goPrev();
+          }
+        }
+      }, false);
+
+      // Optional keyboard shortcuts for desktop preview
+      document.onkeydown = function(e) {
+        var evt = e || window.event;
+        var code = evt.keyCode || evt.which;
+        if (code === 39) {
+          goNext();
+        } else if (code === 37) {
+          goPrev();
+        } else if (code === 32) {
+          if (evt.preventDefault) { evt.preventDefault(); }
+          if (state.filteredCards.length > 0) {
+            state.isRevealed = !state.isRevealed;
+            renderCard();
+          }
+        } else if (code === 80) {
+          state.isPlaying = !state.isPlaying;
+          renderControls();
+          renderCard();
+        }
+      };
+
+      // =========================================================================
+      // 9. INITIALIZE APP
+      // =========================================================================
+      loadPrefs();
+      rebuildDeck(true);
+      startTicker();
+    })();
+  </script>
+</body>
+</html>
