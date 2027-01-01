@@ -6,7 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="CFA L3 Deck">
-<title>CFA Level III Study Display (v11)</title>
+<meta name="robots" content="noindex, nofollow">
+<title>CFA Level III Study Display (v13)</title>
 <style>
 *, *:before, *:after {
   -webkit-box-sizing: border-box;
@@ -814,8 +815,8 @@ body.theme-dim .btn-flip {
   <div class="top-bar">
     <div class="brand-group">
       <span class="app-title">CFA L3 Display</span>
-      <span class="card-counter" id="cardCounter">1 / 86</span>
-      <span class="version-tag">v11</span>
+      <span class="card-counter" id="cardCounter">1 / 93</span>
+      <span class="version-tag">v13</span>
     </div>
     <div class="top-actions">
       <button type="button" id="reloadBtn" title="Force reload from GitHub">&#8635;</button>
@@ -876,7 +877,7 @@ body.theme-dim .btn-flip {
 </div>
 
 <div class="wall-bar" id="wallBar">
-  <span class="wall-meta" id="wallMeta">1/86 &middot; 30s</span>
+  <span class="wall-meta" id="wallMeta">1/93 &middot; 30s</span>
   <button type="button" id="wallPrevBtn">&#8592;</button>
   <button type="button" id="wallPlayBtn">&#10074;&#10074;</button>
   <button type="button" id="wallNextBtn">&#8594;</button>
@@ -887,16 +888,36 @@ body.theme-dim .btn-flip {
 <script>
 (function() {
   var CARDS = [
-    /* ===================== ALTERNATIVES (7) ===================== */
+    /* ===================== ALTERNATIVES (11) ===================== */
     {
       id: "alt_roles_horizon",
       cat: "Alternatives",
       catClass: "cat-alt",
       isConcept: true,
       title: "Alternatives: Portfolio Roles & Risk Mitigation by Horizon",
-      prompt: "Classify alternative asset roles (LOS 8.a) and compare bonds vs. alternatives as equity risk mitigators across horizons (LOS 8.b).",
-      formula: "<ul class='concept-list'><li><strong>Core Roles (LOS 8.a):</strong> Adding alternatives can improve risk-adjusted returns vs. traditional-only portfolios. <strong>Private equity &amp; private credit</strong> = primarily <em>return-enhancing</em>; <strong>Real assets</strong> = <em>risk-reducing</em>; <strong>Hedge funds</strong> = <em>either</em> depending on strategy.</li><li><strong>Short Horizons (LOS 8.b):</strong> Return volatility is the main risk &rarr; <strong>bonds</strong> are better mitigators because bonds have lower correlation with equities than alternatives do.</li><li><strong>Long Horizons (LOS 8.b):</strong> Failing to meet target return is the main risk &rarr; <strong>alternatives</strong> may be more suitable than bonds due to higher expected returns.</li></ul>",
+      prompt: "State the 4 portfolio roles of alternatives (LOS 8.a) and compare bonds vs. alternatives as equity risk mitigators across horizons (LOS 8.b).",
+      formula: "<ul class='concept-list'><li><strong>4 Portfolio Roles (LOS 8.a):</strong> Increase risk-adjusted return via <strong>capital growth, income generation, risk diversification, and/or safety</strong>. <strong>Private equity &amp; private credit</strong> = return-enhancing; <strong>Real assets</strong> = inflation hedge / risk-reducing; <strong>Hedge funds</strong> = either depending on strategy.</li><li><strong>Short Horizons (LOS 8.b):</strong> Volatility is the main risk &rarr; <strong>bonds</strong> have been a more effective volatility mitigator than alternatives (lower correlation with equities).</li><li><strong>Long Horizons (LOS 8.b):</strong> Falling short of target return is the main risk &rarr; <strong>alternatives</strong> may be more suitable than bonds due to higher expected returns.</li></ul>",
       tip: "Don't automatically pick alternatives as a diversifier&mdash;check the client's time horizon first (short horizon favors bonds; long horizon favors alternatives)."
+    },
+    {
+      id: "alt_hf_strategies",
+      cat: "Alternatives",
+      catClass: "cat-alt",
+      isConcept: true,
+      title: "Alternatives: Hedge Fund Strategy Roles",
+      prompt: "Compare the return and risk-exposure profiles of Long/Short Equity, Short-Biased, and Arbitrage/Event-Driven hedge funds.",
+      formula: "<ul class='concept-list'><li><strong>Long/Short Equity:</strong> Expected to deliver <em>equity-like returns</em> with <strong>less than full exposure</strong> to the equity risk premium.</li><li><strong>Short-Biased Equity:</strong> Expected to <strong>lower overall portfolio equity beta</strong> while producing some measure of alpha.</li><li><strong>Arbitrage &amp; Event-Driven:</strong> Expected to provide <em>equity-like returns</em> with <strong>little to no correlation</strong> with traditional asset classes.</li></ul>",
+      tip: "Match the client need: use Short-Biased to actively cut equity beta, Long/Short for reduced-beta equity upside, and Event-Driven/Arb for uncorrelated returns."
+    },
+    {
+      id: "alt_real_assets",
+      cat: "Alternatives",
+      catClass: "cat-alt",
+      isConcept: true,
+      title: "Alternatives: Real Assets & Real Estate Profiles",
+      prompt: "Summarize the inflation-hedging, income, and growth traits of Timber, Commodities, Farmland, Energy, Infrastructure, and Real Estate.",
+      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Sub-Asset</th><th>Key Portfolio Characteristics</th></tr><tr><td><strong>Timber</strong></td><td>Provides both <strong>growth</strong> and <strong>inflation-hedging</strong> properties.</td></tr><tr><td><strong>Commodities</strong></td><td>Inflation hedge + differentiated alpha; certain metals/assets act as <strong>crisis safe havens</strong>.</td></tr><tr><td><strong>Farmland</strong></td><td>Can exhibit a <strong>commodity-like</strong> or <strong>commercial real-estate-like</strong> profile.</td></tr><tr><td><strong>Energy</strong></td><td>Ownership of mineral rights to commodities correlated with inflation factors.</td></tr><tr><td><strong>Infrastructure</strong></td><td><strong>Stable/modestly growing income</strong> + high correlation with overall inflation.</td></tr><tr><td><strong>Real Estate</strong></td><td>Hedges <strong>unanticipated inflation</strong>; <strong>Core</strong> = income-oriented vs. <strong>Opportunistic</strong> = capital appreciation.</td></tr></table></div>",
+      tip: "Real assets broadly hedge inflation, but watch the nuance: Real Estate hedges UNANTICIPATED inflation and spans Core (income) to Opportunistic (growth)."
     },
     {
       id: "alt_opp_set",
@@ -904,9 +925,19 @@ body.theme-dim .btn-flip {
       catClass: "cat-alt",
       isConcept: true,
       title: "Alternatives: Defining the Investment Opportunity Set",
-      prompt: "Compare traditional approaches vs. the risk factor-based approach to classifying alternative asset classes (LOS 8.c).",
-      formula: "<ul class='concept-list'><li><strong>Liquidity-Based (Traditional):</strong> Separates publicly traded alternatives (REITs, commodity futures) from non-publicly traded ones (private equity).</li><li><strong>Expected Performance (Traditional):</strong> Separates high-growth outperformers (private equity) from inflation hedges (indexed bonds, real assets).</li><li><strong>Risk Factor-Based:</strong> Statistically estimates factor sensitivities. <em>Pros:</em> Identifies common risk sources across classes (e.g., public &amp; private equity) and analyzes multiple risk dimensions. <em>Cons:</em> Hard to communicate/implement; sensitive to the historical sample period.</li></ul>",
-      tip: "Exam favorite: Risk factor-based classification exposes hidden equity beta shared by public equities and private equity."
+      prompt: "Compare traditional classification methods vs. the risk factor-based approach (LOS 8.c).",
+      formula: "<ul class='concept-list'><li><strong>Traditional Approaches:</strong> <em>Liquidity-based</em> (public REITs/futures vs. private equity) and <em>Expected-performance</em> (growth outperformers vs. inflation hedges). <em>Pros:</em> Easy to communicate &amp; implement. <em>Cons:</em> <strong>Overestimate diversification</strong> and <strong>obscure primary risk drivers</strong>.</li><li><strong>Risk Factor-Based:</strong> Statistically estimates sensitivities so every asset class is described in the <strong>same framework</strong>, exposing shared risks (e.g., equity beta in public &amp; private equity).</li></ul>",
+      tip: "Classic essay contrast: Traditional buckets are intuitive but overstate diversification; factor models reveal hidden common exposures."
+    },
+    {
+      id: "alt_risk_factors",
+      cat: "Alternatives",
+      catClass: "cat-alt",
+      isConcept: true,
+      title: "Alternatives: Risk-Factor Allocation & Caveats",
+      prompt: "List the 8 typical alternative risk factors, model-sizing tradeoffs, and implementation caveats.",
+      formula: "<ul class='concept-list'><li><strong>8 Typical Risk Factors:</strong> Equity, size, value, liquidity, duration, inflation, credit spread, and currency.</li><li><strong>Model Design Tradeoff:</strong> Too many factors = hard to administer &amp; interpret; too few = fail to accurately describe alternatives.</li><li><strong>Implementation &amp; Stability Caveats:</strong> Factor targets must still be implemented via <strong>asset classes</strong> (similar factor exposures can yield vastly different weights); factor definitions vary across investors; sensitivities depend heavily on the historical look-back and can be unstable; factor correlations shift across market regimes.</li></ul>",
+      tip: "You cannot buy 'pure factors' directly in private markets&mdash;always flag asset-class implementation friction and look-back sensitivity."
     },
     {
       id: "alt_vehicles_consider",
@@ -925,7 +956,7 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "Alternatives: Liquidity, Fees & FoF vs. In-House",
       prompt: "Summarize liquidity frictions, fee/tax mechanics, and the decision between Fund of Funds vs. an in-house program.",
-      formula: "<ul class='concept-list'><li><strong>Liquidity Concerns:</strong> Lockup periods, redemption restrictions, opportunity cost of committed capital, and <strong>side pocketing</strong> (exempting illiquid assets from hedge fund redemption terms).</li><li><strong>Fees &amp; Taxes:</strong> Charge management + incentive fees; management fees are based on <strong>committed capital</strong> (not called capital). Ensure fund activities/distributions align with investor taxes.</li><li><strong>FoF vs. In-House Program:</strong> Weigh (1) cost of building/maintaining an in-house team, (2) need for customization &amp; close control, and (3) intent to make <strong>co-investments</strong> with GPs.</li></ul>",
+      formula: "<ul class='concept-list'><li><strong>Liquidity Concerns:</strong> Lockup periods, redemption restrictions, opportunity cost of committed capital, and <strong>side pocketing</strong> (exempting illiquid assets from hedge fund redemption terms).</li><li><strong>Fees &amp; Taxes:</strong> Charge management + incentive fees; management fees are based on <strong>committed capital</strong> (not called capital). Ensure fund activities/distributions align with investor taxes.</li><li><strong>FoF vs. In-House Program:</strong> Weigh (1) cost/skills/resources to build an in-house team, (2) need for customization &amp; close control, and (3) intent to make <strong>co-investments</strong> with GPs.</li></ul>",
       tip: "Watch the classic fee trap: private fund management fees apply to COMMITTED capital even before capital is called."
     },
     {
@@ -933,10 +964,20 @@ body.theme-dim .btn-flip {
       cat: "Alternatives",
       catClass: "cat-alt",
       isConcept: true,
-      title: "Alternatives: Suitability & AA Model Adjustments",
-      prompt: "Who are alternatives suitable for (LOS 8.e), and what two fixes are required when adding them to AA models (LOS 8.f)?",
-      formula: "<ul class='concept-list'><li><strong>Suitable Investor Profile (6 traits):</strong> Large scale, long time horizon, specialized knowledge, strong governance framework, comfort with limited transparency, and belief that active management adds value.</li><li><strong>AA Approaches:</strong> Monte Carlo simulation, MVO, and risk factor-based optimization can all incorporate alternatives.</li><li><strong>2 Mandatory Adjustments:</strong> (1) Adjust data for <strong>smoothed returns</strong> (which understate risk) and (2) add <strong>allocation constraints</strong>&mdash;otherwise models will <strong>overallocate</strong> to alternatives.</li></ul>",
-      tip: "On an essay critique of an MVO with raw private equity returns, flag BOTH smoothed volatility and missing upper-bound constraints."
+      title: "Alternatives: Investor Suitability, Horizon & Transparency",
+      prompt: "Who are alternatives suitable for (LOS 8.e), what is the 15-year rule, and what reporting limitations apply?",
+      formula: "<ul class='concept-list'><li><strong>Suitable Profile (6 traits):</strong> Large scale, long time horizon, specialized skills/expertise/resources, <strong>strong governance</strong>, comfort with limited transparency, and belief that active management adds value.</li><li><strong>&lt;15-Year Horizon Rule:</strong> Investors with <strong>less than a 15-year horizon</strong> should generally <strong>avoid</strong> private real estate, private real asset, and private equity funds.</li><li><strong>Reporting Frictions:</strong> Illiquid fund reports arrive <strong>well past monthly/quarter-end deadlines</strong>, and full position-level transparency is rare.</li></ul>",
+      tip: "If a vignette investor has a 10-year horizon or weak investment governance, immediately flag private illiquid funds as unsuitable."
+    },
+    {
+      id: "alt_modeling_opt",
+      cat: "Alternatives",
+      catClass: "cat-alt",
+      isConcept: true,
+      title: "Alternatives: Modeling Challenges, Monte Carlo & Mean-CVaR",
+      prompt: "Explain the 2 analytical modeling challenges for alternatives and how Monte Carlo, MVO, and Mean-CVaR address them (LOS 8.f).",
+      formula: "<ul class='concept-list'><li><strong>2 Modeling Challenges:</strong> (1) <strong>Stale/smoothed returns</strong>&mdash;detect via <em>serial correlation</em> and unsmooth; (2) <strong>Skewness &amp; fat tails (excess kurtosis)</strong>&mdash;use <em>empirically observed returns</em> or advanced statistical models.</li><li><strong>Monte Carlo (2 Uses):</strong> Relaxes normality by (1) simulating skewed/fat-tailed variables across <em>low-vol vs. high-vol regimes</em> (distinct means/covariances), and (2) simulating &plusmn;1 SD outcomes to estimate <em>shortfall likelihood</em>.</li><li><strong>Optimization:</strong> Unconstrained MVO concentrates in cash/FI (low risk) and <strong>private equity</strong> (high risk) and is highly input-sensitive &rarr; add min/max constraints. <strong>Mean&ndash;CVaR</strong> minimizes downside tail risk rather than volatility.</li></ul>",
+      tip: "On an essay critique of raw MVO with alternatives, flag smoothed volatility (test serial correlation), fat tails/skew (use Mean-CVaR or regime Monte Carlo), and missing constraints."
     },
     {
       id: "alt_liquidity_plan",
@@ -944,19 +985,19 @@ body.theme-dim .btn-flip {
       catClass: "cat-alt",
       isConcept: true,
       title: "Alternatives: Liquidity Planning & Commitment Models",
-      prompt: "How should investors plan liquidity for private funds, and which 4 assumptions must be sensitivity-tested?",
-      formula: "<ul class='concept-list'><li><strong>Core Objective:</strong> Manage liquidity so the investor can always meet capital commitments (capital calls).</li><li><strong>Forecasting Models:</strong> Project cash flows to/from funds and forecast the capital commitments needed to reach and maintain the target allocation.</li><li><strong>4 Sensitivity Test Variables:</strong> (1) Timing of capital calls, (2) timing/size of distributions, (3) growth rates, and (4) fund lifetimes.</li></ul>",
-      tip: "Because commitments are drawn slowly and distributions return capital over time, you often must over-commit to maintain your target weight."
+      prompt: "How do commitment-pacing models work for private funds, and which 4 assumptions must be sensitivity-tested?",
+      formula: "<ul class='concept-list'><li><strong>Core Objective:</strong> Manage portfolio liquidity so the investor can always meet capital calls.</li><li><strong>Cash Flow &amp; Commitment-Pacing Models:</strong> Project inflows/outflows to set <strong>realistic annual commitment targets</strong> needed to reach and maintain the target allocation.</li><li><strong>4 Sensitivity Test Variables:</strong> (1) Timing of capital calls, (2) timing/size of distributions, (3) growth rates, and (4) fund lifetimes.</li></ul>",
+      tip: "Because commitments are drawn gradually while older funds distribute cash back, investors often must over-commit to reach target weights."
     },
     {
       id: "alt_monitoring",
       cat: "Alternatives",
       catClass: "cat-alt",
       isConcept: true,
-      title: "Alternatives: Program Monitoring & MOIC vs. IRR",
-      prompt: "How should an alternatives program be evaluated and monitored on an ongoing basis (LOS 8.h)?",
-      formula: "<ul class='concept-list'><li><strong>Performance Evaluation:</strong> Judge against <strong>stated goals</strong> rather than a benchmark (benchmarks are hard to set because results depend heavily on active manager selection).</li><li><strong>Private Fund Metric:</strong> Investors may monitor <strong>Multiple on Invested Capital (MOIC)</strong> instead of fund-reported IRR.</li><li><strong>Qualitative Monitoring:</strong> Track key persons, risk management framework, third-party service providers, and the profile of other investors; stay alert for <strong>style drift</strong> or <strong>misaligned manager interests</strong>.</li></ul>",
-      tip: "MOIC avoids IRR's reinvestment-rate and early-distribution timing distortions (e.g., subscription credit lines inflating IRR)."
+      title: "Alternatives: Program Monitoring, Benchmarks & IRR Limits",
+      prompt: "How should an alternatives program be benchmarked, evaluated, and monitored (LOS 8.h)?",
+      formula: "<ul class='concept-list'><li><strong>Goals &amp; Thesis:</strong> Evaluate against <strong>stated goals</strong> (not just benchmarks) and monitor market developments to verify the <strong>fundamental thesis</strong> remains intact.</li><li><strong>Benchmark, IRR &amp; Pricing Limits:</strong> Custom index proxies &amp; peer groups have major flaws. <strong>IRR</strong> is sensitive to capital-call/distribution timing (similar portfolios can show different IRRs)&rarr; also monitor <strong>MOIC</strong>. Pricing issues distort returns, <strong>betas, correlations, and Sharpe ratios</strong>.</li><li><strong>Firm/Process Monitoring:</strong> Critical because managers <strong>cannot be terminated easily</strong>&mdash;track key person risk, alignment of interests, style drift, risk management, <strong>client/asset turnover</strong>, client profile, and service providers.</li></ul>",
+      tip: "Remember the 3 distorted risk metrics from stale pricing: betas, correlations, and Sharpe ratios&mdash;and why firm monitoring matters more in lockup funds."
     },
 
     /* ===================== EQUITY PM (5) ===================== */
@@ -1010,7 +1051,7 @@ body.theme-dim .btn-flip {
       tip: "Express weights as decimals (e.g., 0.25^2 = 0.0625). For an equally weighted index of n stocks, HHI = 1/n and Effective Stocks = n."
     },
 
-    /* ===================== FIXED INCOME (13) ===================== */
+    /* ===================== FIXED INCOME (16) ===================== */
     {
       id: "fi_roles_mandates",
       cat: "Fixed Income",
@@ -1018,37 +1059,47 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "Fixed-Income Roles & Mandate Classifications",
       prompt: "Recall the 3 roles of fixed income and compare Liability-Based vs. Total Return mandates.",
-      formula: "<ul class='concept-list'><li><strong>3 Roles:</strong> Diversification, regular cash flows, and inflation protection (floating-rate &amp; inflation-linked bonds).</li><li><strong>Liability-Based:</strong> <em>Cash Flow Matching</em> (coupons &amp; par match liability dates), <em>Duration Matching</em> (more asset flexibility, lower cost), <em>Contingent Immunization (CI)</em> (hybrid active + immunization; must start overfunded; surplus grows if active wins or lost &rarr; higher cost if active fails).</li><li><strong>Total Return:</strong> <em>Pure Indexing</em> (exact holdings), <em>Enhanced Indexing</em> (modest deviations, duration matched), <em>Active Management</em> (unrestricted deviations &amp; duration mismatches).</li></ul>",
-      tip: "Enhanced indexing allows modest credit/sector tilts while keeping duration tightly matched to control interest rate risk."
+      formula: "<ul class='concept-list'><li><strong>3 Roles:</strong> Diversification (low correlation with equities), regular cash flows (funding future liabilities), and inflation protection (floating-rate &amp; inflation-linked bonds).</li><li><strong>Liability-Based:</strong> <em>Cash Flow Matching</em>, <em>Duration Matching</em>, and <em>Contingent Immunization (CI)</em> (hybrid active + immunization; requires starting overfunded).</li><li><strong>Total Return (Track/Outperform Benchmark):</strong> Classified by <strong>target active return &amp; active risk</strong>&mdash;<em>Pure Indexing</em> (exact holdings), <em>Enhanced Indexing</em> (modest tilts, duration matched), and <em>Active Management</em> (unrestricted tilts &amp; duration bets).</li></ul>",
+      tip: "Duration management is the primary tool of FI managers; enhanced indexing allows modest credit/sector tilts while keeping duration tightly matched."
     },
     {
       id: "fi_dur_suite",
       cat: "Fixed Income",
       catClass: "cat-fi",
       isConcept: true,
-      title: "Fixed-Income Duration Suite & Money Duration",
-      prompt: "Distinguish the 6 core duration measures and how portfolio duration is aggregated.",
-      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Measure</th><th>Definition / Use Case</th></tr><tr><td><strong>Macaulay Dur</strong></td><td>Weighted avg time to receive CFs; rises linearly with maturity.</td></tr><tr><td><strong>Modified Dur</strong></td><td>Est. %&Delta;P for 1% &Delta;y = MacDur / (1 + periodic yield).</td></tr><tr><td><strong>Effective Dur</strong></td><td>Modeled %&Delta;P for 1% benchmark shift (<strong>embedded options</strong>).</td></tr><tr><td><strong>Key Rate Dur</strong></td><td>%&Delta;P for 1% shift at one key maturity (non-parallel shifts).</td></tr><tr><td><strong>Empirical Dur</strong></td><td>Actual sensitivity to benchmark rates from linear regression.</td></tr><tr><td><strong>Money Dur / BPV</strong></td><td>MoneyDur = ModDur &times; MV; BPV (DV01) = MoneyDur &times; 0.0001.</td></tr></table></div>",
-      tip: "Aggregate portfolio duration and convexity using the cash-weighted (market-value-weighted) average of individual bonds."
+      title: "Fixed-Income Duration Suite, Formula & Dispersion",
+      prompt: "Distinguish the 6 duration measures, state portfolio Modified Duration, and define portfolio dispersion.",
+      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Measure</th><th>Definition / Use Case</th></tr><tr><td><strong>Macaulay Dur</strong></td><td>Weighted avg time to receive CFs; rises linearly with maturity.</td></tr><tr><td><strong>Modified Dur</strong></td><td>Est. %&Delta;P for 1% &Delta;y = MacDur / (1 + periodic yield).</td></tr><tr><td><strong>Effective Dur</strong></td><td>Modeled %&Delta;P for 1% shift (<strong>contingent CFs / embedded options</strong>).</td></tr><tr><td><strong>Key Rate Dur</strong></td><td>%&Delta;P for 1% shift at one key maturity (non-parallel shifts).</td></tr><tr><td><strong>Empirical Dur</strong></td><td>Actual sensitivity to benchmark rates from linear regression.</td></tr><tr><td><strong>Money Dur / BPV</strong></td><td>MoneyDur = ModDur &times; MV; BPV (DV01) = MoneyDur &times; 0.0001.</td></tr></table></div><ul class='concept-list' style='margin-top:8px;'><li><strong>Portfolio ModDur:</strong> Weighted avg time of aggregate CFs, or MV-weighted avg: <strong>ModDur<sub>P</sub> = &Sigma; (MV<sub>j</sub> / MV) &times; ModDur<sub>j</sub></strong>.</li><li><strong>Portfolio Dispersion:</strong> Variance of CF receipt times around duration; key metric for interest-rate immunization.</li></ul>",
+      tip: "Both portfolio duration and convexity are commonly estimated as the market-value-weighted average of the constituent bonds."
     },
     {
       id: "fi_conv_dts",
       cat: "Fixed Income",
       catClass: "cat-fi",
       title: "Convexity, Spread Duration & DTS",
-      prompt: "State the DTS formula, key convexity properties, and active positioning rules for rates and spreads.",
-      formula: "DTS = Spread Duration &times; Credit Spread\nConvexity &approx; Proportional to Duration<sup>2</sup> &amp; CF Dispersion",
-      tip: "Expect rates to rise (fall) &rarr; lower (raise) duration. Expect spreads to widen (narrow) &rarr; lower (raise) spread duration. Use Effective Convexity for embedded options."
+      prompt: "State the DTS formula, explain why DTS is used, and describe convexity asymmetry and derivative adjustments.",
+      formula: "DTS = Spread Duration &times; Credit Spread\nConvexity &approx; Proportional to Duration<sup>2</sup> &amp; CF Dispersion\nWhy DTS: Credit spread changes tend to occur on a proportional % basis rather than absolute basis points.\nConvexity Asymmetry: At equal duration, higher convexity gives larger gains on big yield drops &amp; smaller losses on big yield rises.",
+      tip: "Spread Duration = approx. %&Delta;P for a 1% spread move. Convexity is a minor second-order effect for small shifts but vital when added via derivatives (which adjust both duration &amp; convexity)."
     },
     {
       id: "fi_liquidity",
       cat: "Fixed Income",
       catClass: "cat-fi",
       isConcept: true,
-      title: "Bond Market Liquidity & Portfolio Implications",
-      prompt: "Why is fixed-income liquidity much lower than equities, and how do managers adapt?",
-      formula: "<ul class='concept-list'><li><strong>Why Illiquid:</strong> Most bonds go <em>off-the-run</em> after issuance; immense number/variety of issues; mostly OTC with unreported prices/volumes; smaller issues are less liquid.</li><li><strong>Most Liquid:</strong> Sovereign government, higher-quality, and recently issued (<em>on-the-run</em>) bonds.</li><li><strong>Manager Effects:</strong> Pricing data is harder to obtain; must weigh liquidity vs. capturing an illiquidity premium; use <strong>derivatives and ETFs</strong> as more liquid alternatives.</li></ul>",
+      title: "Bond Market Liquidity & YTM Trade-Off",
+      prompt: "Why is fixed-income liquidity lower than equities, how does it affect pricing, and what is the YTM trade-off?",
+      formula: "<ul class='concept-list'><li><strong>Why Illiquid:</strong> Varies greatly across sectors; most bonds go <em>off-the-run</em>; vast variety of issues; mostly OTC where many bonds trade infrequently or not at all (affecting pricing data).</li><li><strong>Most Liquid:</strong> Sovereign government, higher-quality, and recently issued (<em>on-the-run</em>) bonds.</li><li><strong>Liquidity vs. YTM Trade-Off:</strong> Less liquid bonds offer <strong>higher YTMs</strong> (more desirable for <em>buy-and-hold</em> investors); investors expecting liquidity needs forego YTM for liquid bonds, or use <strong>ETFs &amp; derivatives</strong>.</li></ul>",
       tip: "Relative value analysis ranks individual bonds on fundamental value drivers to pick the best securities expressing a top-down market view."
+    },
+    {
+      id: "fi_access_trs",
+      cat: "Fixed Income",
+      catClass: "cat-fi",
+      isConcept: true,
+      title: "Bond Market Access: Mutual Funds, ETFs & Total Return Swaps",
+      prompt: "Compare bond mutual funds, ETFs, and Total Return Swaps (TRS) for gaining fixed-income exposure.",
+      formula: "<ul class='concept-list'><li><strong>Mutual Funds vs. ETFs:</strong> Mutual fund shares are redeemable at NAV with a <strong>one-day time lag</strong>; ETF shares trade directly on an exchange.</li><li><strong>Total Return Swap (TRS):</strong> Customized OTC derivative transforming cash flows (e.g., variable-rate MRR &rarr; total return of a bond index).</li><li><strong>TRS Pros &amp; Cons:</strong> Requires <strong>less initial cash outlay</strong> than direct bond/ETF investment and unlocks <strong>hard-to-access assets</strong> (high-yield, commercial loans), but introduces <strong>counterparty risk</strong>.</li></ul>",
+      tip: "Choose a TRS when an institutional investor wants leveraged/capital-efficient exposure to illiquid credit (HY or bank loans) and can manage counterparty risk."
     },
     {
       id: "fi_exp_return",
@@ -1063,10 +1114,30 @@ body.theme-dim .btn-flip {
       id: "fi_levered_ret",
       cat: "Fixed Income",
       catClass: "cat-fi",
-      title: "Leveraged Portfolio Return & Funding Risk",
-      prompt: "Calculate leveraged fixed-income return, list leverage tools, and state the key downside risk.",
+      title: "Leveraged Portfolio Return & 5 Leverage Tools",
+      prompt: "Calculate leveraged fixed-income return, list the 5 leverage methods, and state the key downside risk.",
       formula: "R<sub>P</sub> = r<sub>I</sub> + (V<sub>B</sub> / V<sub>E</sub>) &times; (r<sub>I</sub> &minus; r<sub>B</sub>)",
-      tip: "Tools: repos, securities lending, futures, swaps. If r_I &lt; r_B, leverage magnifies losses AND lenders can demand repayment&mdash;forcing fire-sale liquidations."
+      tip: "5 Tools: futures, swaps, repos, structured financial instruments, and securities lending. If r_I &lt; r_B, leverage magnifies losses AND lenders can force fire-sale liquidations."
+    },
+    {
+      id: "fi_taxes",
+      cat: "Fixed Income",
+      catClass: "cat-fi",
+      isConcept: true,
+      title: "Fixed-Income Taxation Mechanics",
+      prompt: "What drives tax complexity in fixed-income PM, and how are coupons vs. capital gains/losses taxed?",
+      formula: "<ul class='concept-list'><li><strong>Sources of Complexity:</strong> Taxation varies widely across <strong>investor types, countries, and income sources</strong>.</li><li><strong>Two Primary Taxable Sources:</strong> <strong>Coupon payments (interest income)</strong> and <strong>capital gains/losses</strong>; tax is usually payable only when actually received/realized.</li><li><strong>Rates &amp; Loss Carryforwards:</strong> Capital gains are frequently taxed at a <strong>lower effective tax rate</strong> than interest income; excess capital losses can often be <strong>carried forward</strong> to offset future gains.</li></ul>",
+      tip: "Because interest income is often taxed more heavily than capital gains, taxable investors frequently prefer lower-coupon / discount bonds or tax-exempt munis."
+    },
+    {
+      id: "fi_types_defeasance",
+      cat: "Fixed Income",
+      catClass: "cat-fi",
+      isConcept: true,
+      title: "Structured FI: Reference Frame, Type I-IV & Legal Defeasance",
+      prompt: "Contrast Type I vs. Types II-IV assets/liabilities, explain the reference frame, and define legal defeasance.",
+      formula: "<ul class='concept-list'><li><strong>Frame of Reference:</strong> Anchors structured FI investing&mdash;from an individual's <em>time to retirement</em> to a company's <em>balance sheet</em> of rate-sensitive assets and liabilities.</li><li><strong>Type I (Known Amount &amp; Timing):</strong> E.g., option-free fixed-rate bonds &rarr; use <strong>yield duration</strong> (Macaulay, Modified, Money).</li><li><strong>Types II, III &amp; IV (Uncertain Amount and/or Timing):</strong> Require <strong>curve duration</strong> (Effective duration modeled via parallel up/down yield shifts).</li><li><strong>Legal Defeasance:</strong> Motive for cash-flow matching multiple liabilities with high-quality zeros/bonds so <strong>both assets and liabilities are removed from the balance sheet</strong>.</li></ul>",
+      tip: "Any embedded option, floating coupon, or uncertain payout date pushes an asset/liability out of Type I and mandates Effective (curve) Duration."
     },
     {
       id: "fi_ldi_adl",
@@ -1075,8 +1146,8 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "LDI vs. Asset-Driven Liabilities (ALM)",
       prompt: "Contrast Liability-Driven Investing (LDI) and Asset-Driven Liabilities within Asset-Liability Management.",
-      formula: "<ul class='concept-list'><li><strong>Liability-Driven Investing (LDI):</strong> Manages assets relative to liability characteristics; liabilities act as the benchmark. Easiest when liability amounts and timing are known (e.g., DB pensions, insurers).</li><li><strong>Asset-Driven Liabilities:</strong> Less common ALM form that adjusts liabilities to match asset characteristics (e.g., banks/leasing firms funding assets).</li><li><strong>Tax Note:</strong> Taxes complicate fixed-income PM&mdash;managers must weigh after-tax effects of every coupon, capital gain, and trade decision.</li></ul>",
-      tip: "Multiple liabilities can be cash-flow matched using zero-coupon bonds or coupon-bearing bonds whose P&amp;I cash flows closely match payouts."
+      formula: "<ul class='concept-list'><li><strong>Liability-Driven Investing (LDI):</strong> Manages assets relative to liability characteristics; liabilities act as the benchmark. Easiest when liability amounts and timing are known (e.g., DB pensions, insurers).</li><li><strong>Asset-Driven Liabilities:</strong> Less common ALM form that adjusts liabilities to match asset characteristics (e.g., banks/leasing firms funding assets).</li><li><strong>Cash-Flow Matching Multiple Liabilities:</strong> Purchase high-quality zero-coupon or fixed-income bonds matching liability amounts and dates closely.</li></ul>",
+      tip: "LDI adapts assets to liabilities; Asset-Driven Liabilities adapts liabilities (funding structure) to match asset cash flows."
     },
     {
       id: "fi_ladder",
@@ -1084,19 +1155,19 @@ body.theme-dim .btn-flip {
       catClass: "cat-fi",
       isConcept: true,
       title: "Laddered Fixed-Income Portfolios",
-      prompt: "State the 4 core qualities and advantages of a laddered bond portfolio.",
-      formula: "<ul class='concept-list'><li><strong>1. Multi-Liability Matching:</strong> Useful for cash-flow matching multiple scheduled liabilities.</li><li><strong>2. Curve Diversification &amp; Natural Liquidity:</strong> Bonds mature each year; in an upward-sloping curve, maturing bonds roll into the longest (highest-yielding) rung.</li><li><strong>3. Higher Convexity:</strong> More convexity than a bullet portfolio because cash flows are more widely distributed.</li><li><strong>4. ETF Implementation:</strong> Can be constructed with a sequence of <strong>target-date bond ETFs</strong> instead of individual bonds.</li></ul>",
-      tip: "Ladder vs. Bullet: Ladder gives natural annual liquidity + higher convexity; Bullet minimizes convexity for a single-horizon immunization."
+      prompt: "State the 4 core advantages of a laddered bond portfolio vs. bullet and barbell portfolios.",
+      formula: "<ul class='concept-list'><li><strong>1. Yield-Curve Diversification:</strong> Spreads maturities evenly across the curve vs. <em>bullet</em> or <em>barbell</em> structures; maturing rungs roll into the longest rung.</li><li><strong>2. Higher Convexity:</strong> Greater cash-flow dispersion than a concentrated <em>bullet</em> portfolio increases convexity.</li><li><strong>3. Liquidity &amp; Repo Collateral:</strong> Always holds a soon-to-mature bond usable as <strong>high-quality, low-duration repo collateral</strong> if liquidity is needed.</li><li><strong>4. Wealth Mgmt &amp; ETF Use:</strong> Common for individual clients and multi-liability matching; buildable with <strong>target-date bond ETFs</strong>.</li></ul>",
+      tip: "Exam favorite liquidity nuance: even before maturity, the shortest rung in a ladder makes ideal low-duration collateral for a repo borrowing."
     },
     {
       id: "fi_single_imm",
       cat: "Fixed Income",
       catClass: "cat-fi",
       isConcept: true,
-      title: "Single-Liability Immunization Conditions",
-      prompt: "What 3 conditions immunize a single future cash outflow against parallel yield shifts?",
-      formula: "<ul class='concept-list'><li>1. <strong>Market Value:</strong> PV(Assets) &ge; PV(Liability).</li><li>2. <strong>Duration Match:</strong> Portfolio Macaulay Duration = Liability Horizon.</li><li>3. <strong>Minimize Convexity:</strong> Keep convexity as low as possible (subject to MacDur match) to reduce structural risk from non-parallel twists.</li></ul>",
-      tip: "Classic trap: For a SINGLE liability, MINIMIZE convexity (concentrate cash flows near horizon). For MULTIPLE liabilities, convexity of assets must EXCEED liabilities."
+      title: "Single-Liability Immunization & Structural Risk",
+      prompt: "What 3 conditions immunize a single future cash outflow, and how is structural risk reduced?",
+      formula: "<ul class='concept-list'><li>1. <strong>Market Value:</strong> PV(Assets) &ge; PV(Liability).</li><li>2. <strong>Duration Match:</strong> Portfolio Macaulay Duration = Liability Horizon.</li><li>3. <strong>Minimize Dispersion &amp; Convexity:</strong> Structural risk from non-parallel shifts/twists is reduced by <strong>minimizing cash-flow dispersion</strong> (accomplished by minimizing portfolio convexity).</li></ul>",
+      tip: "Classic trap: For a SINGLE liability, MINIMIZE dispersion/convexity (bullet around horizon). For MULTIPLE liabilities, asset convexity must EXCEED liability convexity."
     },
     {
       id: "fi_multi_imm",
@@ -2221,7 +2292,7 @@ body.theme-dim .btn-flip {
 
   reloadBtn.addEventListener("click", function() {
     var base = window.location.href.split("?")[0];
-    window.location.href = base + "?v=11&t=" + (new Date().getTime());
+    window.location.href = base + "?v=13&t=" + (new Date().getTime());
   }, false);
 
   wallBtn.addEventListener("click", function() {
