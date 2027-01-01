@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="CFA L3 Deck">
 <meta name="robots" content="noindex, nofollow">
-<title>CFA Level III Study Display (v13)</title>
+<title>CFA Level III Study Display (v14)</title>
 <style>
 *, *:before, *:after {
   -webkit-box-sizing: border-box;
@@ -815,8 +815,8 @@ body.theme-dim .btn-flip {
   <div class="top-bar">
     <div class="brand-group">
       <span class="app-title">CFA L3 Display</span>
-      <span class="card-counter" id="cardCounter">1 / 93</span>
-      <span class="version-tag">v13</span>
+      <span class="card-counter" id="cardCounter">1 / 94</span>
+      <span class="version-tag">v14</span>
     </div>
     <div class="top-actions">
       <button type="button" id="reloadBtn" title="Force reload from GitHub">&#8635;</button>
@@ -877,7 +877,7 @@ body.theme-dim .btn-flip {
 </div>
 
 <div class="wall-bar" id="wallBar">
-  <span class="wall-meta" id="wallMeta">1/93 &middot; 30s</span>
+  <span class="wall-meta" id="wallMeta">1/94 &middot; 30s</span>
   <button type="button" id="wallPrevBtn">&#8592;</button>
   <button type="button" id="wallPlayBtn">&#10074;&#10074;</button>
   <button type="button" id="wallNextBtn">&#8594;</button>
@@ -888,26 +888,26 @@ body.theme-dim .btn-flip {
 <script>
 (function() {
   var CARDS = [
-    /* ===================== ALTERNATIVES (11) ===================== */
+    /* ===================== ALTERNATIVES (12) ===================== */
     {
       id: "alt_roles_horizon",
       cat: "Alternatives",
       catClass: "cat-alt",
       isConcept: true,
-      title: "Alternatives: Portfolio Roles & Risk Mitigation by Horizon",
-      prompt: "State the 4 portfolio roles of alternatives (LOS 8.a) and compare bonds vs. alternatives as equity risk mitigators across horizons (LOS 8.b).",
-      formula: "<ul class='concept-list'><li><strong>4 Portfolio Roles (LOS 8.a):</strong> Increase risk-adjusted return via <strong>capital growth, income generation, risk diversification, and/or safety</strong>. <strong>Private equity &amp; private credit</strong> = return-enhancing; <strong>Real assets</strong> = inflation hedge / risk-reducing; <strong>Hedge funds</strong> = either depending on strategy.</li><li><strong>Short Horizons (LOS 8.b):</strong> Volatility is the main risk &rarr; <strong>bonds</strong> have been a more effective volatility mitigator than alternatives (lower correlation with equities).</li><li><strong>Long Horizons (LOS 8.b):</strong> Falling short of target return is the main risk &rarr; <strong>alternatives</strong> may be more suitable than bonds due to higher expected returns.</li></ul>",
-      tip: "Don't automatically pick alternatives as a diversifier&mdash;check the client's time horizon first (short horizon favors bonds; long horizon favors alternatives)."
+      title: "Alternatives: Portfolio Roles, Return Ranking & Horizon",
+      prompt: "State the 4 roles & expected-return ranking (LOS 8.a), and compare bonds vs. alternatives as risk mitigators across horizons (LOS 8.b).",
+      formula: "<ul class='concept-list'><li><strong>4 Roles &amp; Role Mapping (LOS 8.a):</strong> Capital growth, income generation, risk diversification, and/or safety. <strong>Private equity</strong> = strong <em>capital growth</em> (pair PE + public equities for highest return / funded-status probability); <strong>Private RE</strong> = <em>income generation</em>; <strong>Fixed income</strong> = strong <em>safety</em>.</li><li><strong>Expected Return Order:</strong> Typically <strong>Private Equity &gt; Hedge Funds &gt; Bonds</strong>.</li><li><strong>Bonds vs. Alternatives (LOS 8.b):</strong> <strong>Bonds</strong> are a more effective <em>volatility mitigator</em> than alternatives over <strong>both short and extended periods</strong>, but reduce the probability of achieving a long-term target return&mdash;making <strong>alternatives</strong> more suitable over long horizons when shortfall risk dominates.</li></ul>",
+      tip: "Exam trap: Bonds beat alternatives at cutting volatility even over extended periods&mdash;long-horizon investors choose alternatives for higher expected return, not lower volatility."
     },
     {
       id: "alt_hf_strategies",
       cat: "Alternatives",
       catClass: "cat-alt",
       isConcept: true,
-      title: "Alternatives: Hedge Fund Strategy Roles",
-      prompt: "Compare the return and risk-exposure profiles of Long/Short Equity, Short-Biased, and Arbitrage/Event-Driven hedge funds.",
-      formula: "<ul class='concept-list'><li><strong>Long/Short Equity:</strong> Expected to deliver <em>equity-like returns</em> with <strong>less than full exposure</strong> to the equity risk premium.</li><li><strong>Short-Biased Equity:</strong> Expected to <strong>lower overall portfolio equity beta</strong> while producing some measure of alpha.</li><li><strong>Arbitrage &amp; Event-Driven:</strong> Expected to provide <em>equity-like returns</em> with <strong>little to no correlation</strong> with traditional asset classes.</li></ul>",
-      tip: "Match the client need: use Short-Biased to actively cut equity beta, Long/Short for reduced-beta equity upside, and Event-Driven/Arb for uncorrelated returns."
+      title: "Alternatives: Hedge Fund Roles & Public-Equity Diversification",
+      prompt: "Compare Absolute Return, Long/Short, Short-Biased, and Arbitrage/Event-Driven hedge funds plus public-equity diversification tiers.",
+      formula: "<ul class='concept-list'><li><strong>Absolute Return HFs:</strong> Often carry a <strong>lower equity beta</strong> than private equity or private real estate, offering <strong>high</strong> potential to diversify public equities.</li><li><strong>Long/Short Equity:</strong> Equity-like returns with <em>less than full exposure</em> to the equity premium; <strong>moderate</strong> public-equity diversification potential.</li><li><strong>Short-Biased Equity:</strong> Lowers overall equity beta in an equity-dominated portfolio while adding <strong>alpha from shorting individual stocks</strong>.</li><li><strong>Arbitrage &amp; Event-Driven:</strong> Equity-like returns with <strong>little to no correlation</strong> to traditional asset classes.</li><li><strong>Public-Equity Diversification Tiers:</strong> <em>High</em> = Absolute Return HFs &amp; Commodities; <em>Moderate</em> = Equity L/S HFs, Private Equity, Private Real Estate.</li></ul>",
+      tip: "When a vignette asks for the strongest diversifier of dominant public-equity risk among PE, Private RE, and Absolute Return HF, pick Absolute Return HF (or Commodities)."
     },
     {
       id: "alt_real_assets",
@@ -915,9 +915,9 @@ body.theme-dim .btn-flip {
       catClass: "cat-alt",
       isConcept: true,
       title: "Alternatives: Real Assets & Real Estate Profiles",
-      prompt: "Summarize the inflation-hedging, income, and growth traits of Timber, Commodities, Farmland, Energy, Infrastructure, and Real Estate.",
-      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Sub-Asset</th><th>Key Portfolio Characteristics</th></tr><tr><td><strong>Timber</strong></td><td>Provides both <strong>growth</strong> and <strong>inflation-hedging</strong> properties.</td></tr><tr><td><strong>Commodities</strong></td><td>Inflation hedge + differentiated alpha; certain metals/assets act as <strong>crisis safe havens</strong>.</td></tr><tr><td><strong>Farmland</strong></td><td>Can exhibit a <strong>commodity-like</strong> or <strong>commercial real-estate-like</strong> profile.</td></tr><tr><td><strong>Energy</strong></td><td>Ownership of mineral rights to commodities correlated with inflation factors.</td></tr><tr><td><strong>Infrastructure</strong></td><td><strong>Stable/modestly growing income</strong> + high correlation with overall inflation.</td></tr><tr><td><strong>Real Estate</strong></td><td>Hedges <strong>unanticipated inflation</strong>; <strong>Core</strong> = income-oriented vs. <strong>Opportunistic</strong> = capital appreciation.</td></tr></table></div>",
-      tip: "Real assets broadly hedge inflation, but watch the nuance: Real Estate hedges UNANTICIPATED inflation and spans Core (income) to Opportunistic (growth)."
+      prompt: "Summarize unexpected-inflation hedging, implementation, and correlation traits across Real Assets and Real Estate.",
+      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Sub-Asset</th><th>Key Portfolio Characteristics</th></tr><tr><td><strong>Commodities</strong></td><td>Hedges a <strong>core constituent of inflation measures</strong> + crisis safe haven; access via <strong>commodity / managed futures</strong> (not physical); <strong>much lower public-equity correlation</strong> than PE or HFs.</td></tr><tr><td><strong>Timber</strong></td><td>Provides both <strong>growth</strong> and <strong>inflation-hedging</strong> properties.</td></tr><tr><td><strong>Farmland</strong></td><td>Can exhibit a <strong>commodity-like</strong> or <strong>commercial real-estate-like</strong> profile.</td></tr><tr><td><strong>Energy</strong></td><td>Ownership of mineral rights to commodities correlated with inflation factors.</td></tr><tr><td><strong>Infrastructure</strong></td><td><strong>Stable/modestly growing income</strong> + high correlation with overall inflation.</td></tr><tr><td><strong>Real Estate</strong></td><td>Primary advantage = <strong>income generation</strong> (moderate equity diversification); hedges unanticipated inflation; <strong>Core</strong> = income vs. <strong>Opportunistic</strong> = capital appreciation.</td></tr></table></div>",
+      tip: "Real assets broadly mitigate UNEXPECTED inflation. Commodities offer both direct CPI-component hedging (via managed futures) and superior public-equity diversification vs. PE/HFs."
     },
     {
       id: "alt_opp_set",
@@ -926,7 +926,7 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "Alternatives: Defining the Investment Opportunity Set",
       prompt: "Compare traditional classification methods vs. the risk factor-based approach (LOS 8.c).",
-      formula: "<ul class='concept-list'><li><strong>Traditional Approaches:</strong> <em>Liquidity-based</em> (public REITs/futures vs. private equity) and <em>Expected-performance</em> (growth outperformers vs. inflation hedges). <em>Pros:</em> Easy to communicate &amp; implement. <em>Cons:</em> <strong>Overestimate diversification</strong> and <strong>obscure primary risk drivers</strong>.</li><li><strong>Risk Factor-Based:</strong> Statistically estimates sensitivities so every asset class is described in the <strong>same framework</strong>, exposing shared risks (e.g., equity beta in public &amp; private equity).</li></ul>",
+      formula: "<ul class='concept-list'><li><strong>Traditional Approaches:</strong> <em>Liquidity-based</em> (public REITs/futures vs. private equity) and <em>Expected-performance</em> (grouping by <strong>different macroeconomic conditions</strong>: growth vs. inflation hedges). <em>Pros:</em> Easy to communicate &amp; implement. <em>Cons:</em> <strong>Overestimate diversification</strong> and <strong>obscure primary risk drivers</strong>.</li><li><strong>Risk Factor-Based:</strong> Statistically estimates sensitivities so every asset class is described in the <strong>same framework</strong>, exposing shared risks (e.g., equity beta in public &amp; private equity).</li></ul>",
       tip: "Classic essay contrast: Traditional buckets are intuitive but overstate diversification; factor models reveal hidden common exposures."
     },
     {
@@ -935,9 +935,9 @@ body.theme-dim .btn-flip {
       catClass: "cat-alt",
       isConcept: true,
       title: "Alternatives: Risk-Factor Allocation & Caveats",
-      prompt: "List the 8 typical alternative risk factors, model-sizing tradeoffs, and implementation caveats.",
-      formula: "<ul class='concept-list'><li><strong>8 Typical Risk Factors:</strong> Equity, size, value, liquidity, duration, inflation, credit spread, and currency.</li><li><strong>Model Design Tradeoff:</strong> Too many factors = hard to administer &amp; interpret; too few = fail to accurately describe alternatives.</li><li><strong>Implementation &amp; Stability Caveats:</strong> Factor targets must still be implemented via <strong>asset classes</strong> (similar factor exposures can yield vastly different weights); factor definitions vary across investors; sensitivities depend heavily on the historical look-back and can be unstable; factor correlations shift across market regimes.</li></ul>",
-      tip: "You cannot buy 'pure factors' directly in private markets&mdash;always flag asset-class implementation friction and look-back sensitivity."
+      prompt: "State the core benefit of risk-factor AA, list the 8 typical risk factors, and summarize sizing & implementation caveats.",
+      formula: "<ul class='concept-list'><li><strong>Core Benefit:</strong> Risk factor-based AA produces <strong>more robust asset allocation proposals</strong> than traditional asset-class buckets.</li><li><strong>8 Typical Risk Factors:</strong> Equity, size, value, liquidity, duration, inflation, credit spread, and currency.</li><li><strong>Sizing &amp; Implementation Caveats:</strong> Too many factors = hard to administer/interpret; too few = poor description. Targets must still be implemented via <strong>asset classes</strong> (similar factor exposures can yield vastly different weights); definitions vary; sensitivities are unstable and <strong>sensitive to the historical look-back period</strong>; correlations shift across regimes.</li></ul>",
+      tip: "Watch the MCQ contrast: look-back sensitivity is a limitation of RISK FACTOR approaches, whereas overestimating diversification is a limitation of TRADITIONAL approaches."
     },
     {
       id: "alt_vehicles_consider",
@@ -964,10 +964,10 @@ body.theme-dim .btn-flip {
       cat: "Alternatives",
       catClass: "cat-alt",
       isConcept: true,
-      title: "Alternatives: Investor Suitability, Horizon & Transparency",
-      prompt: "Who are alternatives suitable for (LOS 8.e), what is the 15-year rule, and what reporting limitations apply?",
-      formula: "<ul class='concept-list'><li><strong>Suitable Profile (6 traits):</strong> Large scale, long time horizon, specialized skills/expertise/resources, <strong>strong governance</strong>, comfort with limited transparency, and belief that active management adds value.</li><li><strong>&lt;15-Year Horizon Rule:</strong> Investors with <strong>less than a 15-year horizon</strong> should generally <strong>avoid</strong> private real estate, private real asset, and private equity funds.</li><li><strong>Reporting Frictions:</strong> Illiquid fund reports arrive <strong>well past monthly/quarter-end deadlines</strong>, and full position-level transparency is rare.</li></ul>",
-      tip: "If a vignette investor has a 10-year horizon or weak investment governance, immediately flag private illiquid funds as unsuitable."
+      title: "Alternatives: Suitability, 15-Year Rule & Blind-Pool Transparency",
+      prompt: "Who are alternatives suitable for (LOS 8.e), what is the 15-year rule, and why do blind pools create transparency risk?",
+      formula: "<ul class='concept-list'><li><strong>Suitable Profile (6 traits):</strong> Large scale, long horizon, specialized skills/resources, <strong>strong governance</strong>, comfort with limited transparency, and belief in active value-add.</li><li><strong>&lt;15-Year Horizon Rule:</strong> Investors with <strong>less than a 15-year horizon</strong> should generally <strong>avoid</strong> private real estate, private real asset, and private equity funds.</li><li><strong>Blind Pools &amp; Reporting:</strong> PE funds are often <strong>blind pools</strong> (capital committed to unspecified future assets; prior funds give <em>no assurance</em> future deals will replicate them). Reporting is delayed well past quarter-end and lacks position-level detail&mdash;a primary concern for <strong>public pensions</strong> with public disclosure mandates.</li></ul>",
+      tip: "Even when a public pension passes the 15-year horizon and governance tests, flag blind-pool opacity as a primary concern due to public reporting obligations."
     },
     {
       id: "alt_modeling_opt",
@@ -975,9 +975,9 @@ body.theme-dim .btn-flip {
       catClass: "cat-alt",
       isConcept: true,
       title: "Alternatives: Modeling Challenges, Monte Carlo & Mean-CVaR",
-      prompt: "Explain the 2 analytical modeling challenges for alternatives and how Monte Carlo, MVO, and Mean-CVaR address them (LOS 8.f).",
-      formula: "<ul class='concept-list'><li><strong>2 Modeling Challenges:</strong> (1) <strong>Stale/smoothed returns</strong>&mdash;detect via <em>serial correlation</em> and unsmooth; (2) <strong>Skewness &amp; fat tails (excess kurtosis)</strong>&mdash;use <em>empirically observed returns</em> or advanced statistical models.</li><li><strong>Monte Carlo (2 Uses):</strong> Relaxes normality by (1) simulating skewed/fat-tailed variables across <em>low-vol vs. high-vol regimes</em> (distinct means/covariances), and (2) simulating &plusmn;1 SD outcomes to estimate <em>shortfall likelihood</em>.</li><li><strong>Optimization:</strong> Unconstrained MVO concentrates in cash/FI (low risk) and <strong>private equity</strong> (high risk) and is highly input-sensitive &rarr; add min/max constraints. <strong>Mean&ndash;CVaR</strong> minimizes downside tail risk rather than volatility.</li></ul>",
-      tip: "On an essay critique of raw MVO with alternatives, flag smoothed volatility (test serial correlation), fat tails/skew (use Mean-CVaR or regime Monte Carlo), and missing constraints."
+      prompt: "Explain why MVO overallocates to private alternatives and how Monte Carlo and Mean-CVaR address modeling flaws (LOS 8.f).",
+      formula: "<ul class='concept-list'><li><strong>2 Modeling Challenges:</strong> (1) <strong>Stale/smoothed returns</strong>&mdash;detect via <em>serial correlation</em> and unsmooth; (2) <strong>Skewness &amp; fat tails (excess kurtosis)</strong>&mdash;use <em>empirically observed returns</em> or advanced models.</li><li><strong>Why MVO Overallocates:</strong> Unconstrained MVO concentrates in cash/FI (low risk) and <strong>overallocates to private alternatives</strong> (high risk) partly due to <strong>underestimated risk from stale pricing</strong> and the <strong>normality assumption</strong> &rarr; add min/max constraints.</li><li><strong>Better Tools:</strong> <strong>Monte Carlo</strong> models <em>low-vol vs. high-vol regimes</em> and &plusmn;1 SD <em>shortfall likelihood</em>; <strong>Mean&ndash;CVaR</strong> minimizes downside tail risk rather than volatility.</li></ul>",
+      tip: "If asked why MVO overallocates to private alternatives, cite BOTH underestimated risk from stale pricing AND the assumption of normally distributed returns."
     },
     {
       id: "alt_liquidity_plan",
@@ -985,19 +985,29 @@ body.theme-dim .btn-flip {
       catClass: "cat-alt",
       isConcept: true,
       title: "Alternatives: Liquidity Planning & Commitment Models",
-      prompt: "How do commitment-pacing models work for private funds, and which 4 assumptions must be sensitivity-tested?",
-      formula: "<ul class='concept-list'><li><strong>Core Objective:</strong> Manage portfolio liquidity so the investor can always meet capital calls.</li><li><strong>Cash Flow &amp; Commitment-Pacing Models:</strong> Project inflows/outflows to set <strong>realistic annual commitment targets</strong> needed to reach and maintain the target allocation.</li><li><strong>4 Sensitivity Test Variables:</strong> (1) Timing of capital calls, (2) timing/size of distributions, (3) growth rates, and (4) fund lifetimes.</li></ul>",
-      tip: "Because commitments are drawn gradually while older funds distribute cash back, investors often must over-commit to reach target weights."
+      prompt: "How do commitment-pacing models work, what 4 variables are stress-tested, and what happens in a bear market?",
+      formula: "<ul class='concept-list'><li><strong>Cash Flow &amp; Commitment-Pacing Models:</strong> Project inflows/outflows to maintain liquidity for capital calls and set <strong>realistic annual commitment targets</strong> to reach/hold target weights.</li><li><strong>4 Sensitivity Test Variables:</strong> (1) Timing of capital calls, (2) timing/size of distributions, (3) growth rates, and (4) fund lifetimes.</li><li><strong>Bear-Market Extension Risk:</strong> When public equities and fixed income perform poorly, <strong>GPs may exercise an option to extend the life of the fund</strong>, delaying exits/distributions during stress.</li></ul>",
+      tip: "Stress-testing fund lifetimes is vital because GP bear-market extensions lock up capital right when your liquid portfolio is down."
+    },
+    {
+      id: "alt_uncalled_proxy",
+      cat: "Alternatives",
+      catClass: "cat-alt",
+      isConcept: true,
+      title: "Alternatives: Investing Uncalled Capital Commitments",
+      prompt: "How should committed, uncalled capital be invested during the multi-year capital call period?",
+      formula: "<ul class='concept-list'><li><strong>Use Liquid Public Proxies:</strong> Invest committed, uncalled funds in liquid securities with matching risk/return characteristics (e.g., <strong>REITs</strong> for private real estate commitments) to <strong>maintain the Strategic Asset Allocation (SAA)</strong>.</li><li><strong>Avoid Cash Equivalents (or Cash-Heavy Mixes):</strong> While cash lowers short-term volatility, holding cash (e.g., 100% cash or 80% cash / 20% REITs) over multi-year drawdowns creates a major <strong>opportunity cost of being out of the market</strong>, jeopardizing <strong>long-term return objectives</strong>.</li></ul>",
+      tip: "Classic vignette trap: Do NOT park private real estate commitments in T-bills/cash&mdash;use public REITs until capital is actually called."
     },
     {
       id: "alt_monitoring",
       cat: "Alternatives",
       catClass: "cat-alt",
       isConcept: true,
-      title: "Alternatives: Program Monitoring, Benchmarks & IRR Limits",
-      prompt: "How should an alternatives program be benchmarked, evaluated, and monitored (LOS 8.h)?",
-      formula: "<ul class='concept-list'><li><strong>Goals &amp; Thesis:</strong> Evaluate against <strong>stated goals</strong> (not just benchmarks) and monitor market developments to verify the <strong>fundamental thesis</strong> remains intact.</li><li><strong>Benchmark, IRR &amp; Pricing Limits:</strong> Custom index proxies &amp; peer groups have major flaws. <strong>IRR</strong> is sensitive to capital-call/distribution timing (similar portfolios can show different IRRs)&rarr; also monitor <strong>MOIC</strong>. Pricing issues distort returns, <strong>betas, correlations, and Sharpe ratios</strong>.</li><li><strong>Firm/Process Monitoring:</strong> Critical because managers <strong>cannot be terminated easily</strong>&mdash;track key person risk, alignment of interests, style drift, risk management, <strong>client/asset turnover</strong>, client profile, and service providers.</li></ul>",
-      tip: "Remember the 3 distorted risk metrics from stale pricing: betas, correlations, and Sharpe ratios&mdash;and why firm monitoring matters more in lockup funds."
+      title: "Alternatives: Monitoring, IRR Limits & Qualitative Due Diligence",
+      prompt: "How should alternative funds be benchmarked, evaluated, and screened qualitatively (LOS 8.h)?",
+      formula: "<ul class='concept-list'><li><strong>Goals, Benchmarks &amp; Pricing:</strong> Evaluate vs. <strong>stated goals</strong> and verify the <strong>fundamental thesis</strong>. Custom proxies &amp; peer groups are flawed. <strong>IRR</strong> is sensitive to CF timing (don't pick on a tiny IRR lead alone; track <strong>MOIC</strong>). Pricing issues distort returns, <strong>betas, correlations, and Sharpe ratios</strong>.</li><li><strong>Qualitative Firm/Process Screen:</strong> Crucial because managers <strong>cannot be terminated easily</strong>. Positive cue: reputable service providers (<strong>administrators, custodians, auditors</strong>). Red flags: <strong>style drift</strong> (returns conflict with stated philosophy/edge) and <strong>key person departures</strong> (jeopardize future returns). Also track alignment, risk mgmt, client/asset turnover, and client profile.</li></ul>",
+      tip: "Manager selection rule: Choose a fund with slightly lower IRR + impeccable service providers over a slightly higher IRR tainted by style drift or key person departures."
     },
 
     /* ===================== EQUITY PM (5) ===================== */
@@ -2292,7 +2302,7 @@ body.theme-dim .btn-flip {
 
   reloadBtn.addEventListener("click", function() {
     var base = window.location.href.split("?")[0];
-    window.location.href = base + "?v=13&t=" + (new Date().getTime());
+    window.location.href = base + "?v=14&t=" + (new Date().getTime());
   }, false);
 
   wallBtn.addEventListener("click", function() {
