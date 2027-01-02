@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="CFA L3 Deck">
 <meta name="robots" content="noindex, nofollow">
-<title>CFA Level III Study Display (v14)</title>
+<title>CFA Level III Study Display (v23)</title>
 <style>
 *, *:before, *:after {
   -webkit-box-sizing: border-box;
@@ -569,6 +569,241 @@ body.wall-mode .tip-box {
   padding: 14px 18px;
 }
 
+/* ===================== SEARCH & TOPIC REVISION DRAWER ===================== */
+.search-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  background-color: rgba(15, 23, 42, 0.58);
+}
+
+.search-overlay.open {
+  display: block;
+}
+
+.search-sheet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 980px;
+  margin: 0 auto;
+  background-color: #F3F5F8;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.35);
+}
+
+.search-top {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  padding: 12px 14px 10px 14px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.search-input-row {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+.search-input-wrap {
+  position: relative;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  margin-right: 8px;
+}
+
+.search-input {
+  width: 100%;
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 10px 36px 10px 12px;
+  border: 2px solid #BFDBFE;
+  border-radius: 10px;
+  background-color: #F8FAFC;
+  color: #111827;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-input:focus {
+  border-color: #2563EB;
+  background-color: #FFFFFF;
+}
+
+.search-clear-btn {
+  display: none;
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  margin-top: -13px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 13px;
+  border: none;
+  background-color: #CBD5E1;
+  color: #1E293B;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 26px;
+  text-align: center;
+}
+
+.search-clear-btn.visible {
+  display: block;
+}
+
+.search-close-btn {
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  background-color: #111827;
+  border-color: #111827;
+  color: #FFFFFF;
+}
+
+.search-meta-row {
+  overflow: hidden;
+  margin-top: 9px;
+}
+
+.search-status {
+  float: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4B5563;
+  padding-top: 6px;
+}
+
+.search-meta-actions {
+  float: right;
+}
+
+.search-meta-actions button {
+  font-size: 12px;
+  padding: 5px 10px;
+  margin-left: 6px;
+}
+
+.search-cat-bar {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  padding: 7px 14px;
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.search-results {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 14px 28px 14px;
+}
+
+.search-empty {
+  text-align: center;
+  padding: 44px 16px;
+  color: #64748B;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.search-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+}
+
+.search-card-head {
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.search-card-btns {
+  float: right;
+}
+
+.search-card-btns button {
+  font-size: 11px;
+  padding: 4px 8px;
+  margin-left: 4px;
+}
+
+.search-card-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 5px 0;
+  line-height: 1.3;
+}
+
+.search-card-prompt {
+  font-size: 13px;
+  color: #4B5563;
+  margin: 0 0 10px 0;
+  line-height: 1.4;
+}
+
+.search-card .formula-box {
+  font-size: 14px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.search-card .formula-box.concept-box {
+  font-size: 13.5px;
+}
+
+.search-card .tip-box {
+  font-size: 13px;
+  padding: 8px 11px;
+}
+
+.search-reveal-bar {
+  border: 1px dashed #94A3B8;
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2563EB;
+  background-color: #F8FAFC;
+  cursor: pointer;
+}
+
+mark.hl {
+  background-color: #FEF08A;
+  color: #111827;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
 /* Dark Theme */
 body.theme-dark {
   background-color: #0F172A;
@@ -577,14 +812,60 @@ body.theme-dark {
 
 body.theme-dark .top-bar,
 body.theme-dark .filter-bar,
-body.theme-dark .card {
+body.theme-dark .card,
+body.theme-dark .search-top,
+body.theme-dark .search-cat-bar,
+body.theme-dark .search-card {
   background-color: #1E293B;
   border-color: #334155;
 }
 
+body.theme-dark .search-sheet {
+  background-color: #0F172A;
+}
+
+body.theme-dark .search-input {
+  background-color: #0F172A;
+  border-color: #475569;
+  color: #F8FAFC;
+}
+
+body.theme-dark .search-input:focus {
+  border-color: #3B82F6;
+  background-color: #0F172A;
+}
+
+body.theme-dark .search-clear-btn {
+  background-color: #475569;
+  color: #F8FAFC;
+}
+
+body.theme-dark .search-close-btn {
+  background-color: #3B82F6;
+  border-color: #3B82F6;
+  color: #FFFFFF;
+}
+
+body.theme-dark .search-status,
+body.theme-dark .search-card-prompt {
+  color: #CBD5E1;
+}
+
+body.theme-dark .search-card-title,
 body.theme-dark .app-title,
 body.theme-dark .card-title {
   color: #F8FAFC;
+}
+
+body.theme-dark .search-reveal-bar {
+  background-color: #0F172A;
+  border-color: #475569;
+  color: #93C5FD;
+}
+
+body.theme-dark mark.hl {
+  background-color: #CA8A04;
+  color: #FFFFFF;
 }
 
 body.theme-dark .card-counter {
@@ -688,14 +969,55 @@ body.theme-dim {
 
 body.theme-dim .top-bar,
 body.theme-dim .filter-bar,
-body.theme-dim .card {
+body.theme-dim .card,
+body.theme-dim .search-top,
+body.theme-dim .search-cat-bar,
+body.theme-dim .search-card {
   background-color: #0D1117;
   border-color: #1F2937;
 }
 
+body.theme-dim .search-sheet {
+  background-color: #05070A;
+}
+
+body.theme-dim .search-input {
+  background-color: #080B10;
+  border-color: #30363D;
+  color: #D1D5DB;
+}
+
+body.theme-dim .search-clear-btn {
+  background-color: #30363D;
+  color: #D1D5DB;
+}
+
+body.theme-dim .search-close-btn {
+  background-color: #1D4ED8;
+  border-color: #1D4ED8;
+  color: #E5E7EB;
+}
+
+body.theme-dim .search-card-title,
 body.theme-dim .app-title,
 body.theme-dim .card-title {
   color: #D1D5DB;
+}
+
+body.theme-dim .search-status,
+body.theme-dim .search-card-prompt {
+  color: #9CA3AF;
+}
+
+body.theme-dim .search-reveal-bar {
+  background-color: #080B10;
+  border-color: #374151;
+  color: #60A5FA;
+}
+
+body.theme-dim mark.hl {
+  background-color: #92400E;
+  color: #FDE68A;
 }
 
 body.theme-dim .card-counter {
@@ -806,27 +1128,34 @@ body.theme-dim .btn-flip {
   .eq-lhs { white-space: normal; }
   .card-title { font-size: 20px; }
   .formula-box { font-size: 15px; }
+  .search-status, .search-meta-actions { float: none; display: block; }
+  .search-meta-actions { margin-top: 6px; }
+  .search-meta-actions button { margin-left: 0; margin-right: 6px; }
 }
 </style>
 </head>
 <body class="theme-bright">
 <div class="app-shell" id="appShell">
 
+  <!-- Top Header -->
   <div class="top-bar">
     <div class="brand-group">
       <span class="app-title">CFA L3 Display</span>
-      <span class="card-counter" id="cardCounter">1 / 94</span>
-      <span class="version-tag">v14</span>
+      <span class="card-counter" id="cardCounter">1 / 114</span>
+      <span class="version-tag">v23</span>
     </div>
     <div class="top-actions">
+      <button type="button" id="searchBtn" class="btn-primary-soft" title="Search all cards &amp; remarks (/)">&#128269; Search</button>
       <button type="button" id="reloadBtn" title="Force reload from GitHub">&#8635;</button>
       <button type="button" id="wallBtn" class="btn-primary-soft">Wall Mode</button>
       <button type="button" id="themeBtn">Theme: Bright</button>
     </div>
   </div>
 
+  <!-- Category Filter Strip -->
   <div class="filter-bar" id="filterBar"></div>
 
+  <!-- Main Card Stage -->
   <div class="stage" id="stage">
     <div class="mastered-banner" id="masteredBanner" style="display:none;">
       <span id="masteredText">Viewing Mastered Cards</span>
@@ -859,6 +1188,7 @@ body.theme-dim .btn-flip {
     </div>
   </div>
 
+  <!-- Playback & Study Controls -->
   <div class="bottom-bar" id="bottomBar">
     <div class="control-row">
       <button type="button" id="prevBtn">&#8592; Prev</button>
@@ -876,8 +1206,10 @@ body.theme-dim .btn-flip {
 
 </div>
 
+<!-- Wall Mode Floating Controls -->
 <div class="wall-bar" id="wallBar">
-  <span class="wall-meta" id="wallMeta">1/94 &middot; 30s</span>
+  <span class="wall-meta" id="wallMeta">1/114 &middot; 30s</span>
+  <button type="button" id="wallSearchBtn" title="Search cards">&#128269;</button>
   <button type="button" id="wallPrevBtn">&#8592;</button>
   <button type="button" id="wallPlayBtn">&#10074;&#10074;</button>
   <button type="button" id="wallNextBtn">&#8594;</button>
@@ -885,10 +1217,33 @@ body.theme-dim .btn-flip {
   <button type="button" id="exitWallBtn">Exit Wall</button>
 </div>
 
+<!-- Search & Topic Revision Drawer -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-sheet" id="searchSheet">
+    <div class="search-top">
+      <div class="search-input-row">
+        <div class="search-input-wrap">
+          <input type="search" id="searchInput" class="search-input" placeholder="Search topic, formula, trap, remark... (e.g. tax, taylor, peg)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Clear search">&times;</button>
+        </div>
+        <button type="button" id="searchCloseBtn" class="search-close-btn">Done</button>
+      </div>
+      <div class="search-meta-row">
+        <span class="search-status" id="searchStatus">Showing all 114 cards</span>
+        <div class="search-meta-actions">
+          <button type="button" id="searchAnsToggleBtn" class="btn-toggle-on">Answers: Shown</button>
+        </div>
+      </div>
+    </div>
+    <div class="search-cat-bar" id="searchCatBar"></div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
 <script>
 (function() {
   var CARDS = [
-    /* ===================== ALTERNATIVES (12) ===================== */
+    /* ===================== ALTERNATIVES (14) ===================== */
     {
       id: "alt_roles_horizon",
       cat: "Alternatives",
@@ -896,7 +1251,7 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "Alternatives: Portfolio Roles, Return Ranking & Horizon",
       prompt: "State the 4 roles & expected-return ranking (LOS 8.a), and compare bonds vs. alternatives as risk mitigators across horizons (LOS 8.b).",
-      formula: "<ul class='concept-list'><li><strong>4 Roles &amp; Role Mapping (LOS 8.a):</strong> Capital growth, income generation, risk diversification, and/or safety. <strong>Private equity</strong> = strong <em>capital growth</em> (pair PE + public equities for highest return / funded-status probability); <strong>Private RE</strong> = <em>income generation</em>; <strong>Fixed income</strong> = strong <em>safety</em>.</li><li><strong>Expected Return Order:</strong> Typically <strong>Private Equity &gt; Hedge Funds &gt; Bonds</strong>.</li><li><strong>Bonds vs. Alternatives (LOS 8.b):</strong> <strong>Bonds</strong> are a more effective <em>volatility mitigator</em> than alternatives over <strong>both short and extended periods</strong>, but reduce the probability of achieving a long-term target return&mdash;making <strong>alternatives</strong> more suitable over long horizons when shortfall risk dominates.</li></ul>",
+      formula: "<ul class='concept-list'><li><strong>4 Roles &amp; Role Mapping (LOS 8.a):</strong> Capital growth, income generation, risk diversification, and/or safety. <strong>Private equity</strong> = strong <em>capital growth</em> (pair PE + public equities for highest return / funded-status probability); <strong>Private RE</strong> = <em>income generation</em>; <strong>Private credit</strong> = diversifies pure <em>yield-curve risk</em>; <strong>Fixed income / govt bonds &amp; gold</strong> = strong <em>safety</em>.</li><li><strong>Expected Return Order:</strong> Typically <strong>Private Equity &gt; Hedge Funds &gt; Bonds</strong>.</li><li><strong>Bonds vs. Alternatives (LOS 8.b):</strong> <strong>Bonds</strong> are a more effective <em>volatility mitigator</em> than alternatives over <strong>both short and extended periods</strong> (replacing IG fixed income with PE raises return <em>and</em> increases portfolio volatility), but bonds reduce the probability of achieving a long-term target return&mdash;making <strong>alternatives</strong> more suitable over long horizons when shortfall risk dominates.</li></ul>",
       tip: "Exam trap: Bonds beat alternatives at cutting volatility even over extended periods&mdash;long-horizon investors choose alternatives for higher expected return, not lower volatility."
     },
     {
@@ -906,8 +1261,8 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "Alternatives: Hedge Fund Roles & Public-Equity Diversification",
       prompt: "Compare Absolute Return, Long/Short, Short-Biased, and Arbitrage/Event-Driven hedge funds plus public-equity diversification tiers.",
-      formula: "<ul class='concept-list'><li><strong>Absolute Return HFs:</strong> Often carry a <strong>lower equity beta</strong> than private equity or private real estate, offering <strong>high</strong> potential to diversify public equities.</li><li><strong>Long/Short Equity:</strong> Equity-like returns with <em>less than full exposure</em> to the equity premium; <strong>moderate</strong> public-equity diversification potential.</li><li><strong>Short-Biased Equity:</strong> Lowers overall equity beta in an equity-dominated portfolio while adding <strong>alpha from shorting individual stocks</strong>.</li><li><strong>Arbitrage &amp; Event-Driven:</strong> Equity-like returns with <strong>little to no correlation</strong> to traditional asset classes.</li><li><strong>Public-Equity Diversification Tiers:</strong> <em>High</em> = Absolute Return HFs &amp; Commodities; <em>Moderate</em> = Equity L/S HFs, Private Equity, Private Real Estate.</li></ul>",
-      tip: "When a vignette asks for the strongest diversifier of dominant public-equity risk among PE, Private RE, and Absolute Return HF, pick Absolute Return HF (or Commodities)."
+      formula: "<ul class='concept-list'><li><strong>Absolute Return HFs:</strong> Often carry a <strong>lower equity beta</strong> than private equity or private real estate, offering <strong>high</strong> potential to diversify public equities.</li><li><strong>Long/Short Equity:</strong> Equity-like returns with <em>less than full exposure</em> to the equity premium; <strong>moderate</strong> public-equity diversification, but <strong>no significant capital growth potential</strong>.</li><li><strong>Short-Biased Equity:</strong> Lowers overall equity beta in an equity-dominated portfolio while adding <strong>alpha from shorting individual stocks</strong>.</li><li><strong>Arbitrage &amp; Event-Driven:</strong> Equity-like returns with <strong>little to no correlation</strong> to traditional asset classes.</li><li><strong>Public-Equity Diversification Tiers:</strong> <em>High</em> = Absolute Return HFs, Commodities &amp; Private Real Assets (Timber); <em>Moderate</em> = Equity L/S HFs, Private Equity, Private Real Estate.</li></ul>",
+      tip: "When a vignette asks for the strongest diversifier of dominant public-equity risk among PE, Private RE, and Absolute Return HF, pick Absolute Return HF (or Commodities/Timber if capital growth is also needed)."
     },
     {
       id: "alt_real_assets",
@@ -915,9 +1270,9 @@ body.theme-dim .btn-flip {
       catClass: "cat-alt",
       isConcept: true,
       title: "Alternatives: Real Assets & Real Estate Profiles",
-      prompt: "Summarize unexpected-inflation hedging, implementation, and correlation traits across Real Assets and Real Estate.",
-      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Sub-Asset</th><th>Key Portfolio Characteristics</th></tr><tr><td><strong>Commodities</strong></td><td>Hedges a <strong>core constituent of inflation measures</strong> + crisis safe haven; access via <strong>commodity / managed futures</strong> (not physical); <strong>much lower public-equity correlation</strong> than PE or HFs.</td></tr><tr><td><strong>Timber</strong></td><td>Provides both <strong>growth</strong> and <strong>inflation-hedging</strong> properties.</td></tr><tr><td><strong>Farmland</strong></td><td>Can exhibit a <strong>commodity-like</strong> or <strong>commercial real-estate-like</strong> profile.</td></tr><tr><td><strong>Energy</strong></td><td>Ownership of mineral rights to commodities correlated with inflation factors.</td></tr><tr><td><strong>Infrastructure</strong></td><td><strong>Stable/modestly growing income</strong> + high correlation with overall inflation.</td></tr><tr><td><strong>Real Estate</strong></td><td>Primary advantage = <strong>income generation</strong> (moderate equity diversification); hedges unanticipated inflation; <strong>Core</strong> = income vs. <strong>Opportunistic</strong> = capital appreciation.</td></tr></table></div>",
-      tip: "Real assets broadly mitigate UNEXPECTED inflation. Commodities offer both direct CPI-component hedging (via managed futures) and superior public-equity diversification vs. PE/HFs."
+      prompt: "Summarize unexpected-inflation hedging, implementation, correlation traits, and the FI-to-REIT swap trap.",
+      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Sub-Asset</th><th>Key Portfolio Characteristics</th></tr><tr><td><strong>Commodities</strong></td><td>Hedges a <strong>core constituent of inflation measures</strong> + crisis safe haven; access via <strong>commodity / managed futures</strong> (not physical); <strong>much lower public-equity correlation</strong> than PE or HFs.</td></tr><tr><td><strong>Timber</strong></td><td>Low public-equity correlation (<strong>high</strong> diversification) + <strong>high long-term capital growth</strong> (biological tree growth &amp; land value appreciation) + inflation hedge.</td></tr><tr><td><strong>Farmland</strong></td><td>Can exhibit a <strong>commodity-like</strong> or <strong>commercial real-estate-like</strong> profile.</td></tr><tr><td><strong>Energy</strong></td><td>Ownership of mineral rights to commodities correlated with inflation factors.</td></tr><tr><td><strong>Infrastructure</strong></td><td><strong>Stable/modestly growing income</strong> + high correlation with overall inflation.</td></tr><tr><td><strong>Real Estate</strong></td><td><strong>Private RE:</strong> primary advantage = <strong>income generation</strong> (moderate equity diversification; Core = income vs. Opportunistic = appreciation); hedges unanticipated inflation. <strong>Public RE (REITs):</strong> highly liquid, but <strong>high positive equity corr &amp; equity beta</strong> (swapping FI &rarr; public RE <em>cuts diversification &amp; raises volatility</em> since FI has negative equity corr/beta).</td></tr></table></div>",
+      tip: "Two high-yield traps: (1) Replacing fixed income with public RE (REITs) REDUCES diversification and INCREASES volatility; (2) For both high diversification AND high capital growth, choose timber over public RE or L/S HFs."
     },
     {
       id: "alt_opp_set",
@@ -926,18 +1281,18 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "Alternatives: Defining the Investment Opportunity Set",
       prompt: "Compare traditional classification methods vs. the risk factor-based approach (LOS 8.c).",
-      formula: "<ul class='concept-list'><li><strong>Traditional Approaches:</strong> <em>Liquidity-based</em> (public REITs/futures vs. private equity) and <em>Expected-performance</em> (grouping by <strong>different macroeconomic conditions</strong>: growth vs. inflation hedges). <em>Pros:</em> Easy to communicate &amp; implement. <em>Cons:</em> <strong>Overestimate diversification</strong> and <strong>obscure primary risk drivers</strong>.</li><li><strong>Risk Factor-Based:</strong> Statistically estimates sensitivities so every asset class is described in the <strong>same framework</strong>, exposing shared risks (e.g., equity beta in public &amp; private equity).</li></ul>",
-      tip: "Classic essay contrast: Traditional buckets are intuitive but overstate diversification; factor models reveal hidden common exposures."
+      formula: "<ul class='concept-list'><li><strong>Traditional Approaches:</strong> <em>Liquidity-based</em> (public REITs/futures vs. private equity) and <em>Expected-performance</em> (grouping by <strong>different macroeconomic regimes</strong>: growth vs. inflation hedges). <em>Pros:</em> Intuitive, easier to communicate to less-sophisticated ICs, simpler mandate/liquidity mapping, and low overhead (no costly in-house factor team). <em>Cons:</em> <strong>Commingles divergent-risk assets</strong> (e.g., govt + HY bonds inside FI), <strong>overestimates diversification</strong>, and <strong>obscures primary risk drivers</strong>.</li><li><strong>Risk Factor-Based:</strong> Statistically estimates sensitivities in an <strong>integrated risk framework</strong> across public &amp; private assets, exposing shared risks (e.g., equity beta in public &amp; private equity).</li></ul>",
+      tip: "Choose Traditional for a small, less-sophisticated IC avoiding in-house overhead; choose Risk-Based to uncover hidden common exposures and separate govt vs. HY credit risks."
     },
     {
       id: "alt_risk_factors",
       cat: "Alternatives",
       catClass: "cat-alt",
       isConcept: true,
-      title: "Alternatives: Risk-Factor Allocation & Caveats",
-      prompt: "State the core benefit of risk-factor AA, list the 8 typical risk factors, and summarize sizing & implementation caveats.",
-      formula: "<ul class='concept-list'><li><strong>Core Benefit:</strong> Risk factor-based AA produces <strong>more robust asset allocation proposals</strong> than traditional asset-class buckets.</li><li><strong>8 Typical Risk Factors:</strong> Equity, size, value, liquidity, duration, inflation, credit spread, and currency.</li><li><strong>Sizing &amp; Implementation Caveats:</strong> Too many factors = hard to administer/interpret; too few = poor description. Targets must still be implemented via <strong>asset classes</strong> (similar factor exposures can yield vastly different weights); definitions vary; sensitivities are unstable and <strong>sensitive to the historical look-back period</strong>; correlations shift across regimes.</li></ul>",
-      tip: "Watch the MCQ contrast: look-back sensitivity is a limitation of RISK FACTOR approaches, whereas overestimating diversification is a limitation of TRADITIONAL approaches."
+      title: "Alternatives: Risk-Factor Allocation, R\u00b2 Gap & Proxies",
+      prompt: "State the core benefit, the 8 risk factors with proxies, the public-vs-private R\u00b2 gap, and key implementation caveats.",
+      formula: "<ul class='concept-list'><li><strong>Core Benefit:</strong> Risk factor-based AA produces <strong>more robust asset allocation proposals</strong> than traditional buckets.</li><li><strong>8 Typical Factors &amp; Proxies:</strong> <strong>Equity</strong> (growth proxy), <strong>Size</strong> (small vs. large), <strong>Value</strong> (value vs. growth), <strong>Liquidity</strong> (<em>Pastor&ndash;Stambaugh</em>), <strong>Duration</strong> (<em>10-yr govt yield</em>), <strong>Inflation</strong> (<em>10-yr breakeven</em>), <strong>Credit Spread</strong> (<em>HY spread</em>), and <strong>Currency</strong> (domestic vs. basket).</li><li><strong>Public vs. Private R<sup>2</sup> Gap:</strong> Systematic risk factors explain most risk/return of <strong>public assets (R<sup>2</sup> &approx; 0.8&ndash;1.0)</strong>, but far less for <strong>private/alternative assets (R<sup>2</sup> &approx; 0.3&ndash;0.7)</strong> due to appraisal valuations, manager choices, and idiosyncratic fund risk.</li><li><strong>Caveats:</strong> Must still implement via asset classes; factor sensitivities are <strong>unstable over time</strong> and <strong>sensitive to the historical look-back period</strong>; correlations shift across regimes.</li></ul>",
+      tip: "Watch two MCQ traps: (1) Risk factors do NOT explain private assets equally well as public assets (R^2 = 0.3&ndash;0.7 vs. 0.8&ndash;1.0); (2) Sensitivities are NOT stable over time."
     },
     {
       id: "alt_vehicles_consider",
@@ -948,6 +1303,16 @@ body.theme-dim .btn-flip {
       prompt: "What factors beyond risk/return/correlation matter in alternatives, and how are funds typically structured (LOS 8.d)?",
       formula: "<ul class='concept-list'><li><strong>5 Additional Considerations:</strong> Investment vehicles, liquidity, expenses &amp; fees, taxes, and the need to acquire specialized understanding of the asset class.</li><li><strong>Typical Structure:</strong> Organized as <strong>limited partnerships (LPs)</strong>, with the manager as <strong>general partner (GP)</strong> and investors as <strong>limited partners (LPs)</strong>.</li><li><strong>Access for Smaller Investors:</strong> Investors without enough scale to invest directly in LPs typically use <strong>funds of funds (FoFs)</strong> to gain exposure.</li></ul>",
       tip: "Direct LP access requires large minimum commitments and due-diligence scale; FoFs trade an extra fee layer for access and diversification."
+    },
+    {
+      id: "alt_vehicle_select",
+      cat: "Alternatives",
+      catClass: "cat-alt",
+      isConcept: true,
+      title: "Alternatives: Vehicle Selection (REIT, HF, Angel, FOF, SMA, UCITS)",
+      prompt: "Compare tax efficiency, overhead, liquidity, and access across REITs, Relative Value HFs, Angel, FOFs, SMAs, and UCITS.",
+      formula: "<ul class='concept-list'><li><strong>Public US REIT vs. RV HF vs. Angel:</strong> <strong>Publicly traded US REIT</strong> offers tax advantages via <strong>real estate depreciation</strong> offsetting income + low overhead (no in-house team). <strong>Relative Value HF</strong> is often <strong>tax-inefficient</strong>, especially when <em>tax-exempt investors dominate</em> the client base. <strong>Angel investments</strong> are highly specialized and require a costly <strong>in-house team</strong>.</li><li><strong>FOF vs. SMA vs. UCITS:</strong> <strong>FOF</strong> fits smaller investors needing outside management &amp; co-investment scale without an in-house team. <strong>SMA</strong> requires very high minimums (large family offices/foundations) + greater operational/in-house resources. <strong>UCITS</strong> gives higher liquidity but a weaker risk/return profile &amp; <strong>regulatory restrictions</strong> (avoid when liquidity needs are already met).</li><li><strong>Manager Capacity Reality:</strong> Even as total manager count grows, access to <strong>top-tier alternative managers</strong> stays tightly limited due to <strong>capacity constraints</strong> &amp; limited market volume.</li></ul>",
+      tip: "For a small, tax-sensitive, low-overhead plan: US REIT beats RV HF (tax-insensitive) and Angel (high overhead); FOF beats SMA (high minimums) and UCITS (unneeded liquidity + regulatory limits)."
     },
     {
       id: "alt_liq_fees_fof",
@@ -965,29 +1330,38 @@ body.theme-dim .btn-flip {
       catClass: "cat-alt",
       isConcept: true,
       title: "Alternatives: Suitability, 15-Year Rule & Blind-Pool Transparency",
-      prompt: "Who are alternatives suitable for (LOS 8.e), what is the 15-year rule, and why do blind pools create transparency risk?",
-      formula: "<ul class='concept-list'><li><strong>Suitable Profile (6 traits):</strong> Large scale, long horizon, specialized skills/resources, <strong>strong governance</strong>, comfort with limited transparency, and belief in active value-add.</li><li><strong>&lt;15-Year Horizon Rule:</strong> Investors with <strong>less than a 15-year horizon</strong> should generally <strong>avoid</strong> private real estate, private real asset, and private equity funds.</li><li><strong>Blind Pools &amp; Reporting:</strong> PE funds are often <strong>blind pools</strong> (capital committed to unspecified future assets; prior funds give <em>no assurance</em> future deals will replicate them). Reporting is delayed well past quarter-end and lacks position-level detail&mdash;a primary concern for <strong>public pensions</strong> with public disclosure mandates.</li></ul>",
-      tip: "Even when a public pension passes the 15-year horizon and governance tests, flag blind-pool opacity as a primary concern due to public reporting obligations."
+      prompt: "Who are alternatives suitable for (LOS 8.e), what market view is required, and which transparency requests are realistic vs. unrealistic?",
+      formula: "<ul class='concept-list'><li><strong>Suitable Profile (6 traits):</strong> Large scale, long horizon (<strong>&lt;15-yr horizon</strong> &rarr; generally avoid private RE, private real assets &amp; PE), specialized skills/resources (public-market advisor experience does NOT prove alt due-diligence skill), <strong>strong governance</strong>, comfort with limited transparency, and belief in <strong>specific market inefficiencies</strong> (vs. indexing = efficient markets).</li><li><strong>Blind Pools &amp; Transparency Limit:</strong> PE/private credit are <strong>blind pools</strong> (assets not specified in advance; prior funds give no assurance of replication). If <strong>full holdings transparency</strong> is required (e.g., public pensions with disclosure mandates), alts are unsuitable.</li><li><strong>Realistic vs. Unrealistic IC Requests:</strong> <em>Realistic</em> = asking GP who holds decision authority/qualifications (governance) and <em>how</em> assets are valued; <em>Unrealistic</em> = demanding full quarter-end position holdings.</li></ul>",
+      tip: "Distinguish valuation method from holdings disclosure: GPs can explain HOW they value assets, but investors must accept blind-pool opacity on exact holdings."
     },
     {
       id: "alt_modeling_opt",
       cat: "Alternatives",
       catClass: "cat-alt",
       isConcept: true,
-      title: "Alternatives: Modeling Challenges, Monte Carlo & Mean-CVaR",
-      prompt: "Explain why MVO overallocates to private alternatives and how Monte Carlo and Mean-CVaR address modeling flaws (LOS 8.f).",
-      formula: "<ul class='concept-list'><li><strong>2 Modeling Challenges:</strong> (1) <strong>Stale/smoothed returns</strong>&mdash;detect via <em>serial correlation</em> and unsmooth; (2) <strong>Skewness &amp; fat tails (excess kurtosis)</strong>&mdash;use <em>empirically observed returns</em> or advanced models.</li><li><strong>Why MVO Overallocates:</strong> Unconstrained MVO concentrates in cash/FI (low risk) and <strong>overallocates to private alternatives</strong> (high risk) partly due to <strong>underestimated risk from stale pricing</strong> and the <strong>normality assumption</strong> &rarr; add min/max constraints.</li><li><strong>Better Tools:</strong> <strong>Monte Carlo</strong> models <em>low-vol vs. high-vol regimes</em> and &plusmn;1 SD <em>shortfall likelihood</em>; <strong>Mean&ndash;CVaR</strong> minimizes downside tail risk rather than volatility.</li></ul>",
-      tip: "If asked why MVO overallocates to private alternatives, cite BOTH underestimated risk from stale pricing AND the assumption of normally distributed returns."
+      title: "Alternatives: Modeling Flaws, 2-Stage Opt, Monte Carlo & Mean-CVaR",
+      prompt: "Explain the normality trap, why MVO overallocates to private alts, 2-stage optimization, Monte Carlo, and Mean-CVaR (LOS 8.f).",
+      formula: "<ul class='concept-list'><li><strong>Stale Pricing &amp; Normality Trap:</strong> Appraisal/stale pricing causes serial correlation, <strong>understating volatility &amp; correlations</strong> (must unsmooth). <strong>Neither</strong> traditional (HY bonds, microcap) <strong>nor</strong> alternative returns are truly normal&mdash;MVO assumes normality for both, but alts show worse skew/kurtosis due to <strong>high leverage, liquidity-event sensitivity, and asymmetric performance fees</strong>.</li><li><strong>Why MVO Overallocates:</strong> Unconstrained MVO concentrates in cash/FI and <strong>overallocates to private alternatives</strong> partly from <strong>stale-pricing risk understatement</strong> and the <strong>normality assumption</strong> &rarr; add min/max constraints.</li><li><strong>2-Stage Opt, Monte Carlo &amp; Mean-CVaR:</strong> Common <strong>2-stage process</strong> = Stage 1 MVO for traditional assets, Stage 2 Monte Carlo / advanced tools for non-normal alts. <strong>Mean&ndash;CVaR</strong> minimizes <strong>left-tail risk</strong> (permanent capital loss / breaching a 1-yr loan covenant loss limit).</li></ul>",
+      tip: "Watch two traps: (1) Traditional assets are NOT normally distributed either; (2) When prioritizing a 1-yr loss covenant (e.g., max -20% loss), select the portfolio with the lowest 1-yr 99% CVaR."
     },
     {
       id: "alt_liquidity_plan",
       cat: "Alternatives",
       catClass: "cat-alt",
       isConcept: true,
-      title: "Alternatives: Liquidity Planning & Commitment Models",
-      prompt: "How do commitment-pacing models work, what 4 variables are stress-tested, and what happens in a bear market?",
-      formula: "<ul class='concept-list'><li><strong>Cash Flow &amp; Commitment-Pacing Models:</strong> Project inflows/outflows to maintain liquidity for capital calls and set <strong>realistic annual commitment targets</strong> to reach/hold target weights.</li><li><strong>4 Sensitivity Test Variables:</strong> (1) Timing of capital calls, (2) timing/size of distributions, (3) growth rates, and (4) fund lifetimes.</li><li><strong>Bear-Market Extension Risk:</strong> When public equities and fixed income perform poorly, <strong>GPs may exercise an option to extend the life of the fund</strong>, delaying exits/distributions during stress.</li></ul>",
-      tip: "Stress-testing fund lifetimes is vital because GP bear-market extensions lock up capital right when your liquid portfolio is down."
+      title: "Alternatives: Liquidity Planning, Lock-Ups, Secondaries & Downturns",
+      prompt: "Summarize liquidity planning challenges, lock-up rankings, secondary PE, J-curve limits, and the downturn double-whammy.",
+      formula: "<ul class='concept-list'><li><strong>3 Liquidity Planning Challenges &amp; 4 Stress Variables:</strong> Challenges = (1) achieving/maintaining target allocation, (2) handling capital calls, (3) planning for the unexpected. Stress-test: call timing, distribution timing/size, growth rates, and fund lifetimes.</li><li><strong>Lock-Ups, Timeline &amp; Secondaries:</strong> PE takes up to <strong>5 yrs to commit + 10 yrs to unwind</strong> (ERIP = liquidity risk; annual rebalancing infeasible; <strong>J-curve</strong> hurts early spending increases). <em>Best liquidity:</em> <strong>Market-neutral HF</strong> (~1-yr lock-up, quarterly/annual redemptions) vs. VC, private credit &amp; infra (&gt;10-yr lock-ups). <strong>Secondary PE</strong> is <em>seasoned</em> with <strong>less J-curve</strong>, shorter life (<strong>&lt;10 yrs</strong>), and earlier exits.</li><li><strong>Downturn Double-Whammy:</strong> In a bear market, <strong>newer PE funds may ACCELERATE capital calls</strong> (buying cheap assets when public values are down) while <strong>mature PE funds EXTEND fund life</strong> (delaying distributions).</li></ul>",
+      tip: "Classic downturn trap: Private equity does NOT improve liquidity in a downturn&mdash;newer funds accelerate capital calls while mature funds extend life and withhold exits."
+    },
+    {
+      id: "alt_nav_calc",
+      cat: "Alternatives",
+      catClass: "cat-alt",
+      title: "Private Fund Expected NAV & Distribution",
+      prompt: "Calculate the expected year-end distribution and ending NAV for a private capital fund.",
+      formula: "Expected Distribution = [Prior NAV &times; (1 + g)] &times; Distribution Rate\nExpected NAV = Prior NAV &times; (1 + g) + Capital Contributions &minus; Distributions",
+      tip: "Apply the growth rate (1 + g) to Prior NAV FIRST, then multiply that grown value by the distribution rate before subtracting distributions."
     },
     {
       id: "alt_uncalled_proxy",
@@ -1004,83 +1378,113 @@ body.theme-dim .btn-flip {
       cat: "Alternatives",
       catClass: "cat-alt",
       isConcept: true,
-      title: "Alternatives: Monitoring, IRR Limits & Qualitative Due Diligence",
-      prompt: "How should alternative funds be benchmarked, evaluated, and screened qualitatively (LOS 8.h)?",
-      formula: "<ul class='concept-list'><li><strong>Goals, Benchmarks &amp; Pricing:</strong> Evaluate vs. <strong>stated goals</strong> and verify the <strong>fundamental thesis</strong>. Custom proxies &amp; peer groups are flawed. <strong>IRR</strong> is sensitive to CF timing (don't pick on a tiny IRR lead alone; track <strong>MOIC</strong>). Pricing issues distort returns, <strong>betas, correlations, and Sharpe ratios</strong>.</li><li><strong>Qualitative Firm/Process Screen:</strong> Crucial because managers <strong>cannot be terminated easily</strong>. Positive cue: reputable service providers (<strong>administrators, custodians, auditors</strong>). Red flags: <strong>style drift</strong> (returns conflict with stated philosophy/edge) and <strong>key person departures</strong> (jeopardize future returns). Also track alignment, risk mgmt, client/asset turnover, and client profile.</li></ul>",
-      tip: "Manager selection rule: Choose a fund with slightly lower IRR + impeccable service providers over a slightly higher IRR tainted by style drift or key person departures."
+      title: "Alternatives: Monitoring, Benchmarks, LP Contagion & Due Diligence",
+      prompt: "How should alternative funds be benchmarked, valued, and monitored qualitatively (including LP contagion and alignment of interests)?",
+      formula: "<ul class='concept-list'><li><strong>Benchmarks, Valuation &amp; Ongoing Monitoring:</strong> Public index + spread (e.g., broad equity + 200 bps for non-venture PE; IG FI + 200 bps for direct lending) <strong>is</strong> standard practice; <strong>peer groups</strong> are poor substitutes. Never use raw quarterly appraised values for risk/correlation (stale smoothing). Even <em>before full investment</em>, still monitor market conditions for suitability. <strong>IRR</strong> is timing-sensitive (track <strong>MOIC</strong>).</li><li><strong>7 Qualitative Due-Diligence Pillars:</strong> (1) <strong>Key person risk</strong> (departure/retirement), (2) <strong>Alignment of interests</strong> (org complexity, fees, comp, AUM growth, GP co-investment), (3) <strong>Style drift</strong> (geography/property creep or conflict with edge), (4) <strong>Risk management</strong> (leverage, renovation complexity), (5) <strong>Client/asset turnover</strong>, (6) <strong>Client profile &amp; LP contagion</strong> (if a few large LPs redeem from illiquid funds, forced fire sales hurt all remaining LPs), (7) <strong>Service providers</strong> (reputable administrators, custodians, auditors).</li></ul>",
+      tip: "Two high-yield checks: (1) Other LPs&rsquo; withdrawals CAN hurt your return via forced illiquid sales; (2) Qualitative red flags outweigh a slight IRR edge."
     },
 
-    /* ===================== EQUITY PM (5) ===================== */
+    /* ===================== EQUITY PM (7) ===================== */
     {
       id: "eq_roles_seg",
       cat: "Equity PM",
       catClass: "cat-eq",
       isConcept: true,
-      title: "Equity Roles, ESG & Universe Segmentation",
-      prompt: "State the 4 roles of equities, ESG integration approaches, and the 3 ways to segment the equity universe.",
-      formula: "<ul class='concept-list'><li><strong>4 Portfolio Roles:</strong> Capital appreciation, dividend income, diversification, and potential inflation hedge.</li><li><strong>ESG Approaches:</strong> Negative screening, positive screening, thematic investing, and impact investing.</li><li><strong>Universe Segmentation:</strong> (1) <strong>Size &amp; Style</strong> (market cap; growth/value/blended), (2) <strong>Geography</strong> (developed, emerging, frontier), (3) <strong>Economic Activity</strong> (sectors/industries via market-oriented or production-oriented classification).</li></ul>",
-      tip: "Remember that segmentation approaches can be combined (e.g., Emerging Market Small-Cap Value)."
+      title: "Equity Roles, IPS Drivers, ESG & Segmentation",
+      prompt: "State equity roles, IPS drivers, ESG screening definitions, universe segmentation methods, and geographic segmentation weaknesses.",
+      formula: "<ul class='concept-list'><li><strong>4 Roles &amp; IPS Drivers:</strong> Capital appreciation, dividend income, diversification, potential inflation hedge; driven by risk, return, liquidity, horizon, taxes, legal/regulatory, and unique circumstances.</li><li><strong>ESG Definitions:</strong> <em>Negative (exclusionary)</em> = exclude sectors/firms violating standards (e.g., defense, human rights); <em>Positive</em> = pick top ESG risk/opportunity scorers; <em>Thematic</em> = specific sector/theme (e.g., clean energy); <em>Impact</em>.</li><li><strong>3 Segmentation Methods:</strong> (1) <strong>Size &amp; Style</strong> (cap tiers; style often scored via weighted P/B, P/E, EPS growth, div yield, book growth); (2) <strong>Geography</strong> (macro development &amp; wealth: developed, emerging, frontier); (3) <strong>Economic Activity</strong> (<em>production-oriented</em> = similar products or inputs; vs. market-oriented).</li><li><strong>2 Geographic Weaknesses:</strong> (1) <strong>Domicile &ne; revenue exposure</strong> (globally active firms); (2) <strong>Currency risk</strong> (FX losses &amp; hedging complexity).</li></ul>",
+      tip: "Exam favorite essay cues: geographic segmentation fails when companies earn revenue globally and introduces FX risk; negative screening excludes specific industries even within an ESG-rated universe."
     },
     {
       id: "eq_income_costs",
       cat: "Equity PM",
       catClass: "cat-eq",
       isConcept: true,
-      title: "Equity Portfolio Income Sources & Cost Drivers",
-      prompt: "List the 4 sources of equity portfolio income and the major cost categories (including momentum vs. contrarian liquidity impact).",
-      formula: "<ul class='concept-list'><li><strong>4 Income Sources:</strong> Regular dividends, securities lending (lending fee + return on cash collateral), writing options (premiums), and dividend capture (buy just before / sell just after ex-dividend).</li><li><strong>Fees &amp; Trading Costs:</strong> Regular/performance management fees (focus on <em>total</em> fees, bundled or unbundled) + explicit &amp; implicit trading costs.</li><li><strong>Strategy &amp; Liquidity Costs:</strong> Active costs more, though passive faces hidden <em>predatory pricing</em> (front-running). <strong>Momentum</strong> demands liquidity (high market impact); <strong>contrarian</strong> provides liquidity (lower impact).</li></ul>",
-      tip: "Classic exam contrast: Momentum buys in up / sells in down markets (demands liquidity, high impact); Contrarian does the opposite."
+      title: "Equity Income: Lending, Options & Dividend Capture",
+      prompt: "Explain the 5 equity income sources, manufactured dividends, covered calls vs. cash-covered puts, and dividend capture timing.",
+      formula: "<ul class='concept-list'><li><strong>1. Regular Dividends &amp; 2. Securities Lending:</strong> Lending earns fees + interest on cash collateral; fund does <strong>NOT</strong> lose dividends because the borrower pays <strong>&ldquo;manufactured&rdquo; dividends</strong>.</li><li><strong>3. Dividend Capture:</strong> Buy just before the <strong>ex-dividend date</strong> (NOT record date), hold through the ex-dividend date to earn the dividend, then sell.</li><li><strong>4. Covered Calls:</strong> Own stock + sell call; adds premium income but <strong>caps upside</strong>&mdash;appropriate when shares trade <strong>near intrinsic value</strong> (limited upside expected).</li><li><strong>5. Cash-Covered (Cash-Secured) Puts:</strong> Sell put while setting aside a <strong>separate cash allocation</strong> in a designated account (inappropriate if PM will not hold separate cash).</li></ul>",
+      tip: "Classic traps: (1) Lenders still get paid via manufactured dividends; (2) Dividend capture hinges on EX-DIVIDEND date, not record date; (3) Cash-covered puts require a separate cash deposit."
+    },
+    {
+      id: "eq_fees_trading",
+      cat: "Equity PM",
+      catClass: "cat-eq",
+      isConcept: true,
+      title: "Equity Fees, Explicit Trading Costs & Predatory Trading",
+      prompt: "Define equity fee types, calculate explicit trading costs, and contrast predatory trading and momentum vs. contrarian liquidity impact.",
+      formula: "<ul class='concept-list'><li><strong>Management Fee:</strong> % of AUM covering direct research (analyst/PM pay &amp; expenses) and direct PM costs (software, trade processing, compliance)&mdash;low for index funds.</li><li><strong>Performance Fee:</strong> Typically <strong>&ldquo;upward only&rdquo;</strong> (no reimbursement on losses, though may be reduced after poor results); uses a hurdle/threshold and <strong>high-water mark</strong>.</li><li><strong>Admin &amp; Marketing/Distribution Fees:</strong> Admin covers <strong>corporate actions</strong> (rights issues, optional stock dividends), perf/risk measurement, and proxy voting (often in-house &amp; bundled in mgmt fee).</li><li><strong>Explicit Trading Costs:</strong> <strong>Brokerage Commissions + Transaction Taxes + Exchange Fees + Regulatory Fees</strong>.</li><li><strong>Hidden/Liquidity Costs:</strong> <strong>Index funds</strong> (not active) face hidden <em>predatory trading</em> (traders buy/short before index inclusion/deletion). <strong>Momentum</strong> demands liquidity (high impact); <strong>contrarian</strong> provides liquidity (lower impact).</li></ul>",
+      tip: "Memorize the 4 explicit trading cost add-ons and remember predatory trading is a hidden cost of INDEX funds, not active funds."
     },
     {
       id: "eq_engage_spectrum",
       cat: "Equity PM",
       catClass: "cat-eq",
       isConcept: true,
-      title: "Shareholder Engagement & Passive-Active Spectrum",
-      prompt: "Contrast standard engagement vs. activist investing, and list the rationales for spanning the passive-active spectrum.",
-      formula: "<ul class='concept-list'><li><strong>Engagement:</strong> Calls &amp; proxy voting to improve corporate governance and stock price; note that <em>free riders</em> gain benefits without bearing engagement costs.</li><li><strong>Activist Investors:</strong> Go further by proposing shareholder resolutions, rallying investor support, or launching proxy fights.</li><li><strong>Passive-Active Rationales:</strong> Manager confidence, client preferences, benchmark selection, client mandates, active management costs/risks, and taxes.</li></ul>",
-      tip: "In practice, portfolios rarely sit at pure passive or pure active&mdash;tie your essay recommendation to client tax sensitivity, fee budget, and confidence."
+      title: "Shareholder Engagement: Tools, Voting Scope & Drawbacks",
+      prompt: "Detail voting scope, engagement benefits, all drawbacks (free rider & conflict mechanism), ESG evidence limits, and activists.",
+      formula: "<ul class='concept-list'><li><strong>Most Influential Tool &amp; Voting Scope:</strong> General-meeting participation &amp; <strong>voting rights</strong> (strategy, capital allocation, governance, remuneration, board compensation), plus calls &amp; in-person meetings. Builds corporate governance culture benefiting shareholders &amp; stakeholders.</li><li><strong>Drawbacks:</strong> Costs &amp; time; pressure for <strong>near-term price/earnings targets</strong>; possible <strong>selective disclosure</strong>; <strong>free riders</strong> (benefit without paying costs); <strong>conflicts of interest</strong> (owning shares of a company that is <em>also a client/investor in the PM&rsquo;s fund</em> &rarr; pressure to back management).</li><li><strong>Non-Financial (ESG) Engagement Limits:</strong> Historical capital-return evidence is <strong>mixed</strong>, and management quality correlates with E&amp;S practices, making <strong>cause &amp; effect hard to measure</strong>.</li><li><strong>Activists:</strong> Take stakes to force change for investment gain (resolutions, rallying support, proxy fights).</li></ul>",
+      tip: "Two high-yield traps: (1) Non-financial engagement returns are hard to quantify due to correlated management quality; (2) Conflict of interest happens when a portfolio company is ALSO an investor in the fund."
+    },
+    {
+      id: "eq_passive_active",
+      cat: "Equity PM",
+      catClass: "cat-eq",
+      isConcept: true,
+      title: "Active vs. Index Equity Management Spectrum",
+      prompt: "What drives positioning on the active-index spectrum, why has indexing grown, and what are core index-fund traits?",
+      formula: "<ul class='concept-list'><li><strong>Not a Binary Decision:</strong> Positioning depends on confidence in outperforming, client preference, suitable benchmarks, client mandates, active risks/costs, and taxes.</li><li><strong>Why Indexing Grew:</strong> Many active equity managers fail to beat benchmarks while charging high management fees.</li><li><strong>Index Strategy Characteristics:</strong> Assumes <strong>market efficiency</strong>; <strong>lower management fees</strong> (minimal direct research/PM costs); <strong>lower turnover</strong>; higher % of <strong>long-term capital gains</strong>; minimal rebalancing when replicating a benchmark.</li><li><strong>Correlation Caveat:</strong> Predictability of cross-asset / stock correlations is <strong>uncertain</strong>.</li></ul>",
+      tip: "When comparing active vs. index funds in a vignette, tie index funds to lower turnover, more tax-efficient long-term gains, and lower direct research/PM expenses."
     },
     {
       id: "eq_benchmark",
       cat: "Equity PM",
       catClass: "cat-eq",
       isConcept: true,
-      title: "Equity Index Benchmarks: Criteria & Maintenance",
-      prompt: "What 3 qualities must an equity index benchmark have, how is it weighted, and how does rebalancing differ from reconstitution?",
-      formula: "<ul class='concept-list'><li><strong>3 Mandatory Qualities:</strong> (1) Rules-based, (2) Transparent, (3) Investable.</li><li><strong>Selection Factors:</strong> Desired market exposures, consistency with client objectives/constraints, and construction method.</li><li><strong>4 Weighting Methods:</strong> Market-cap, price, equal, and fundamental weighting.</li><li><strong>Maintenance:</strong> <strong>Rebalancing</strong> updates constituent weights; <strong>Reconstitution</strong> removes and replaces stocks that no longer fit the index exposure.</li></ul>",
-      tip: "Rebalancing = adjusting weights of current holdings; Reconstitution = adding/dropping stocks (triggers higher turnover &amp; front-running risk)."
+      title: "Equity Benchmarks: Investability, Style Traits & Maintenance",
+      prompt: "Explain benchmark criteria (buffering & free-float), size/style cues, weighting methods, and rebalancing vs. reconstitution.",
+      formula: "<ul class='concept-list'><li><strong>3 Mandatory Qualities:</strong> (1) Rule-based, (2) Transparent, (3) <strong>Investable</strong>&mdash;improved by <strong>buffering</strong> (gradual, orderly transitions) and <strong>free-float adjustment</strong> (excludes founder/govt/cross-held shares to reflect <em>true liquidity</em>; does NOT lower liquidity).</li><li><strong>IPS Matching Traits:</strong> Domestic vs. global market (global strategy &rarr; global index, e.g., MSCI ACWI), cap tier, value&ndash;growth tilt, risk factors. <em>Large-cap</em> = highest liquidity, lower beta (vs. small-cap = riskier); <em>Value</em> = high div yield, low P/E &amp; P/B; <em>Growth</em> = high momentum, high P/E &amp; EPS growth.</li><li><strong>Weighting &amp; Maintenance:</strong> Market-cap (<strong>auto-adjusts</strong>), price, equal, fundamental. <strong>Rebalancing</strong> resets weights after <em>price moves, mergers, corporate events</em>; <strong>Reconstitution</strong> deletes exiting names &amp; adds new members.</li></ul>",
+      tip: "Watch the free-float distractor: free-float adjustment MORE accurately reflects actual liquidity (making an index MORE investable), while buffering smooths index transitions."
     },
     {
       id: "eq_hhi",
       cat: "Equity PM",
       catClass: "cat-eq",
       title: "Stock Concentration: HHI & Effective Number of Stocks",
-      prompt: "Calculate the Herfindahl-Hirschman Index (HHI) and the effective number of stocks in an equity index.",
+      prompt: "Calculate the Herfindahl-Hirschman Index (HHI) and effective number of stocks, and interpret concentration risk.",
       formula: "HHI = &Sigma;<sub>i=1..n</sub> w<sub>i</sub><sup>2</sup>\nEffective Number of Stocks = 1 / HHI",
-      tip: "Express weights as decimals (e.g., 0.25^2 = 0.0625). For an equally weighted index of n stocks, HHI = 1/n and Effective Stocks = n."
+      tip: "Always sum squared decimal weights across ALL securities (not just top 5). LOWER HHI &rarr; HIGHER Effective Stocks &rarr; LOWER stock concentration risk (for equal-weighted n stocks, HHI = 1/n)."
     },
 
-    /* ===================== FIXED INCOME (16) ===================== */
+    /* ===================== FIXED INCOME (17) ===================== */
     {
       id: "fi_roles_mandates",
       cat: "Fixed Income",
       catClass: "cat-fi",
       isConcept: true,
-      title: "Fixed-Income Roles & Mandate Classifications",
-      prompt: "Recall the 3 roles of fixed income and compare Liability-Based vs. Total Return mandates.",
-      formula: "<ul class='concept-list'><li><strong>3 Roles:</strong> Diversification (low correlation with equities), regular cash flows (funding future liabilities), and inflation protection (floating-rate &amp; inflation-linked bonds).</li><li><strong>Liability-Based:</strong> <em>Cash Flow Matching</em>, <em>Duration Matching</em>, and <em>Contingent Immunization (CI)</em> (hybrid active + immunization; requires starting overfunded).</li><li><strong>Total Return (Track/Outperform Benchmark):</strong> Classified by <strong>target active return &amp; active risk</strong>&mdash;<em>Pure Indexing</em> (exact holdings), <em>Enhanced Indexing</em> (modest tilts, duration matched), and <em>Active Management</em> (unrestricted tilts &amp; duration bets).</li></ul>",
-      tip: "Duration management is the primary tool of FI managers; enhanced indexing allows modest credit/sector tilts while keeping duration tightly matched."
+      title: "Fixed-Income Roles, Inflation Split & Liability Mandates",
+      prompt: "Recall the 3 FI roles, distinguish inflation protection across bond types, and state the 2 defining features of liability-based mandates.",
+      formula: "<ul class='concept-list'><li><strong>3 Roles:</strong> Diversification (low equity correlation), regular cash flows (funding future liabilities, absent a credit event), and selective inflation protection (NOT all FI hedges inflation).</li><li><strong>Inflation Protection Split:</strong> <strong>Floating-coupon bonds</strong> hedge <em>coupon/interest income only</em> (reference rate resets); <strong>Inflation-linked bonds</strong> hedge <em>BOTH coupon &amp; principal</em> (coupon hedge % = % Floaters + % Linkers); <strong>Fixed-coupon bonds</strong> hedge neither, but offer better <em>cash-flow predictability</em> &amp; lower equity correlation.</li><li><strong>Liability-Based Mandates (2 Key Features):</strong> (1) Match expected liability payments with future projected cash inflows, and (2) minimize the risk of <strong>shortfalls / deficient cash inflows</strong>. Approaches: <em>Cash Flow Matching</em>, <em>Duration Matching</em>, and <em>Contingent Immunization</em> (requires starting overfunded).</li></ul>",
+      tip: "Exam traps: (1) Only floaters &amp; linkers protect coupons against inflation (fixed coupons do not, but are superior for predictable liability cash flows); (2) Liability mandates BOTH match cash flows AND minimize shortfall risk."
+    },
+    {
+      id: "fi_tr_mandates",
+      cat: "Fixed Income",
+      catClass: "cat-fi",
+      isConcept: true,
+      title: "Total Return FI Mandates: Pure vs. Enhanced vs. Active",
+      prompt: "Classify Pure Indexing, Enhanced Indexing, and Active Management using duration, sector tilts, tracking error, fees, and turnover.",
+      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Approach</th><th>Duration &amp; Risk Factors</th><th>Tilts, Turnover &amp; Fees</th></tr><tr><td><strong>Pure Indexing</strong></td><td>Matches benchmark duration, quality, credit spread &amp; country exposure tightly.</td><td>Lowest turnover &amp; low fees (fees often cause slight return lag vs. benchmark).</td></tr><tr><td><strong>Enhanced Indexing</strong></td><td>Duration closely matched to benchmark; low tracking error (e.g., <strong>&lt; 50 bps</strong>).</td><td>Small sector/quality/country tilts for modest alpha (e.g., +25 bps); moderate turnover.</td></tr><tr><td><strong>Active Management</strong></td><td>Largest mismatches in <strong>modified duration</strong>, credit spread &amp; key-rate exposures.</td><td>Significant sector/country deviations; highest turnover &amp; higher management fees.</td></tr></table></div><ul class='concept-list' style='margin-top:8px;'><li><strong>Securities Lending Trap:</strong> Whether a fund allows or disallows <strong>securities lending has NO impact</strong> on distinguishing Pure Indexing, Enhanced Indexing, and Active Management.</li></ul>",
+      tip: "When classifying funds in a table, ignore securities lending and anchor first on modified duration mismatch, credit spread deviation, country tilts, and turnover."
     },
     {
       id: "fi_dur_suite",
       cat: "Fixed Income",
       catClass: "cat-fi",
       isConcept: true,
-      title: "Fixed-Income Duration Suite, Formula & Dispersion",
-      prompt: "Distinguish the 6 duration measures, state portfolio Modified Duration, and define portfolio dispersion.",
-      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Measure</th><th>Definition / Use Case</th></tr><tr><td><strong>Macaulay Dur</strong></td><td>Weighted avg time to receive CFs; rises linearly with maturity.</td></tr><tr><td><strong>Modified Dur</strong></td><td>Est. %&Delta;P for 1% &Delta;y = MacDur / (1 + periodic yield).</td></tr><tr><td><strong>Effective Dur</strong></td><td>Modeled %&Delta;P for 1% shift (<strong>contingent CFs / embedded options</strong>).</td></tr><tr><td><strong>Key Rate Dur</strong></td><td>%&Delta;P for 1% shift at one key maturity (non-parallel shifts).</td></tr><tr><td><strong>Empirical Dur</strong></td><td>Actual sensitivity to benchmark rates from linear regression.</td></tr><tr><td><strong>Money Dur / BPV</strong></td><td>MoneyDur = ModDur &times; MV; BPV (DV01) = MoneyDur &times; 0.0001.</td></tr></table></div><ul class='concept-list' style='margin-top:8px;'><li><strong>Portfolio ModDur:</strong> Weighted avg time of aggregate CFs, or MV-weighted avg: <strong>ModDur<sub>P</sub> = &Sigma; (MV<sub>j</sub> / MV) &times; ModDur<sub>j</sub></strong>.</li><li><strong>Portfolio Dispersion:</strong> Variance of CF receipt times around duration; key metric for interest-rate immunization.</li></ul>",
-      tip: "Both portfolio duration and convexity are commonly estimated as the market-value-weighted average of the constituent bonds."
+      title: "Fixed-Income Duration Suite, Embedded Options & Dispersion",
+      prompt: "Distinguish the 6 duration measures, state embedded-option rules, portfolio Modified Duration, and portfolio dispersion.",
+      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Measure</th><th>Definition / Use Case</th></tr><tr><td><strong>Macaulay Dur</strong></td><td>Weighted avg time to receive CFs; rises linearly with maturity.</td></tr><tr><td><strong>Modified Dur</strong></td><td>Est. %&Delta;P for 1% &Delta;y = MacDur / (1 + periodic yield).</td></tr><tr><td><strong>Effective Dur</strong></td><td>Modeled %&Delta;P for 1% shift (<strong>contingent CFs / embedded options</strong>).</td></tr><tr><td><strong>Key Rate Dur</strong></td><td>%&Delta;P for 1% shift at one key maturity (non-parallel shifts).</td></tr><tr><td><strong>Empirical Dur</strong></td><td>Actual sensitivity to benchmark rates from linear regression.</td></tr><tr><td><strong>Money Dur / BPV</strong></td><td>MoneyDur = ModDur &times; MV; BPV (DV01) = MoneyDur &times; 0.0001.</td></tr></table></div><ul class='concept-list' style='margin-top:8px;'><li><strong>Embedded Options Rule:</strong> For bonds with embedded options, expected price changes from yield/spread views MUST use <strong>Effective Duration AND Effective Convexity</strong> (option-free bonds use Modified Duration &amp; Convexity).</li><li><strong>Portfolio ModDur &amp; Dispersion:</strong> MV-weighted avg: <strong>ModDur<sub>P</sub> = &Sigma; (MV<sub>j</sub> / MV) &times; ModDur<sub>j</sub></strong>. <strong>Dispersion</strong> = variance of CF receipt times around duration (key immunization metric).</li></ul>",
+      tip: "Both portfolio duration and convexity are commonly estimated as the market-value-weighted average of constituent bonds; always switch to Effective Duration/Convexity once embedded options appear."
     },
     {
       id: "fi_conv_dts",
@@ -1096,10 +1500,10 @@ body.theme-dim .btn-flip {
       cat: "Fixed Income",
       catClass: "cat-fi",
       isConcept: true,
-      title: "Bond Market Liquidity & YTM Trade-Off",
-      prompt: "Why is fixed-income liquidity lower than equities, how does it affect pricing, and what is the YTM trade-off?",
-      formula: "<ul class='concept-list'><li><strong>Why Illiquid:</strong> Varies greatly across sectors; most bonds go <em>off-the-run</em>; vast variety of issues; mostly OTC where many bonds trade infrequently or not at all (affecting pricing data).</li><li><strong>Most Liquid:</strong> Sovereign government, higher-quality, and recently issued (<em>on-the-run</em>) bonds.</li><li><strong>Liquidity vs. YTM Trade-Off:</strong> Less liquid bonds offer <strong>higher YTMs</strong> (more desirable for <em>buy-and-hold</em> investors); investors expecting liquidity needs forego YTM for liquid bonds, or use <strong>ETFs &amp; derivatives</strong>.</li></ul>",
-      tip: "Relative value analysis ranks individual bonds on fundamental value drivers to pick the best securities expressing a top-down market view."
+      title: "Bond Market Liquidity, Premium Drivers & Bid-Ask Spreads",
+      prompt: "Why is FI liquidity lower than equities, what 5 factors raise a bond's liquidity premium, and how do dealers quote thinly traded bonds?",
+      formula: "<ul class='concept-list'><li><strong>Why Illiquid &amp; Bid-Ask Spreads:</strong> Varies across sectors; most bonds go <em>off-the-run</em>; vast variety of issues; mostly OTC with infrequent trading. Dealers <strong>WIDEN</strong> (never narrow) bid&ndash;ask spreads on thinly traded securities.</li><li><strong>5 Higher Liquidity Premium Drivers (Less Liquid):</strong> (1) <strong>Lower credit rating</strong>, (2) <strong>longer time since issuance</strong> (seasoned vs. new issue), (3) <strong>smaller issue size</strong>, (4) <strong>smaller total issuance outstanding</strong>, and (5) <strong>longer maturity</strong>.</li><li><strong>Liquidity vs. YTM Trade-Off:</strong> Less liquid bonds offer <strong>higher YTMs</strong> (desirable for <em>buy-and-hold</em> investors); investors expecting liquidity needs forego YTM for liquid bonds (sovereign, high-grade, on-the-run) or use <strong>ETFs &amp; derivatives</strong>.</li></ul>",
+      tip: "Compare corporate bonds for highest liquidity premium by checking all 5 levers: lowest credit rating, oldest/most seasoned, smallest issue size, smallest total outstanding, and longest maturity."
     },
     {
       id: "fi_access_trs",
@@ -1118,26 +1522,26 @@ body.theme-dim .btn-flip {
       title: "Expected Bond Return Decomposition & Rolling Yield",
       prompt: "Break down a bond's projected total return into its 5 components and define Rolling Yield.",
       formula: "Rolling Yield = Coupon Income + Rolldown Return\nCoupon Income = Annual Coupon / Current Bond Price\nRolldown = (Projected Ending Price &minus; Beginning Price) / Beginning Price\nE(R) &approx; Rolling Yield + (&minus;MD &times; &Delta;Y + 0.5C &times; &Delta;Y<sup>2</sup>) + (&minus;MD &times; &Delta;S + 0.5C &times; &Delta;S<sup>2</sup>) &minus; E(Credit Loss) + E(&Delta;FX)",
-      tip: "Rolldown assumes an unchanged yield curve. Benchmark yield change and spread change each include both duration and convexity terms."
+      tip: "3 Exam Traps: (1) Rolldown assumes an UNCHANGED yield curve (NOT regardless of curve shifts); (2) Watch signs: yield/spread widening = negative, spread narrowing = positive (&minus;MD &times; &minus;&Delta;S &gt; 0); (3) Convert bps to decimals (15 bps = 0.0015) and ALWAYS square &Delta;Y and &Delta;S in 0.5 &times; C &times; (&Delta;)<sup>2</sup>."
     },
     {
       id: "fi_levered_ret",
       cat: "Fixed Income",
       catClass: "cat-fi",
-      title: "Leveraged Portfolio Return & 5 Leverage Tools",
-      prompt: "Calculate leveraged fixed-income return, list the 5 leverage methods, and state the key downside risk.",
-      formula: "R<sub>P</sub> = r<sub>I</sub> + (V<sub>B</sub> / V<sub>E</sub>) &times; (r<sub>I</sub> &minus; r<sub>B</sub>)",
-      tip: "5 Tools: futures, swaps, repos, structured financial instruments, and securities lending. If r_I &lt; r_B, leverage magnifies losses AND lenders can force fire-sale liquidations."
+      title: "Leveraged Portfolio Return, 5 Tools & Adding Exposure",
+      prompt: "Calculate leveraged fixed-income return, list the 5 leverage tools, and identify how to add leveraged exposure to a fully invested portfolio.",
+      formula: "R<sub>P</sub> = r<sub>I</sub> + (V<sub>B</sub> / V<sub>E</sub>) &times; (r<sub>I</sub> &minus; r<sub>B</sub>)\nEquivalent = [r<sub>I</sub>(V<sub>E</sub> + V<sub>B</sub>) &minus; (V<sub>B</sub> &times; r<sub>B</sub>)] / V<sub>E</sub>",
+      tip: "5 Tools: futures, swaps, repos, structured instruments, securities lending. Fully invested portfolio expecting rates to fall &rarr; BUY long bond futures (embeds leverage without cash; a pay-fixed swap REDUCES duration, and selling an overnight repo doesn&rsquo;t add bond exposure)."
     },
     {
       id: "fi_taxes",
       cat: "Fixed Income",
       catClass: "cat-fi",
       isConcept: true,
-      title: "Fixed-Income Taxation Mechanics",
-      prompt: "What drives tax complexity in fixed-income PM, and how are coupons vs. capital gains/losses taxed?",
-      formula: "<ul class='concept-list'><li><strong>Sources of Complexity:</strong> Taxation varies widely across <strong>investor types, countries, and income sources</strong>.</li><li><strong>Two Primary Taxable Sources:</strong> <strong>Coupon payments (interest income)</strong> and <strong>capital gains/losses</strong>; tax is usually payable only when actually received/realized.</li><li><strong>Rates &amp; Loss Carryforwards:</strong> Capital gains are frequently taxed at a <strong>lower effective tax rate</strong> than interest income; excess capital losses can often be <strong>carried forward</strong> to offset future gains.</li></ul>",
-      tip: "Because interest income is often taxed more heavily than capital gains, taxable investors frequently prefer lower-coupon / discount bonds or tax-exempt munis."
+      title: "Fixed-Income Taxation & Taxable vs. Tax-Exempt Selling",
+      prompt: "Compare taxable vs. tax-exempt bond liquidation rules and identify the 3 valid taxable FI management principles (and the classic trap).",
+      formula: "<ul class='concept-list'><li><strong>Core Mechanics:</strong> Tax varies across investor types, countries &amp; income sources; payable when coupons are received or gains/losses are realized. Capital gains are often taxed at a <strong>lower effective rate</strong> than interest income; excess capital losses can carry forward to offset future gains.</li><li><strong>3 Valid Taxable FI Rules:</strong> (1) <strong>Minimize interest income relative to capital gains</strong>; (2) <strong>Intentionally harvest tax losses</strong> to offset realized gains (may sell bonds NOT viewed as overvalued); (3) <strong>Forego attractive relative-value trades</strong> if tax cost outweighs alpha.</li><li><strong>Classic Trap &amp; Tax-Exempt Rule:</strong> Do <strong>NOT</strong> &ldquo;minimize capital gains relative to capital losses&rdquo; (losses are only useful to offset gains). For <strong>tax-exempt</strong> investors (e.g., foundations), ignore taxes and sell 100% of the <strong>overvalued</strong> bond purely on investment view.</li></ul>",
+      tip: "Watch two traps: (1) Taxable investors DO intentionally realize capital losses to offset gains, but do NOT minimize gains relative to losses; (2) Tax-exempt investors ignore gains/losses and sell overvalued bonds."
     },
     {
       id: "fi_types_defeasance",
@@ -1164,10 +1568,10 @@ body.theme-dim .btn-flip {
       cat: "Fixed Income",
       catClass: "cat-fi",
       isConcept: true,
-      title: "Laddered Fixed-Income Portfolios",
-      prompt: "State the 4 core advantages of a laddered bond portfolio vs. bullet and barbell portfolios.",
-      formula: "<ul class='concept-list'><li><strong>1. Yield-Curve Diversification:</strong> Spreads maturities evenly across the curve vs. <em>bullet</em> or <em>barbell</em> structures; maturing rungs roll into the longest rung.</li><li><strong>2. Higher Convexity:</strong> Greater cash-flow dispersion than a concentrated <em>bullet</em> portfolio increases convexity.</li><li><strong>3. Liquidity &amp; Repo Collateral:</strong> Always holds a soon-to-mature bond usable as <strong>high-quality, low-duration repo collateral</strong> if liquidity is needed.</li><li><strong>4. Wealth Mgmt &amp; ETF Use:</strong> Common for individual clients and multi-liability matching; buildable with <strong>target-date bond ETFs</strong>.</li></ul>",
-      tip: "Exam favorite liquidity nuance: even before maturity, the shortest rung in a ladder makes ideal low-duration collateral for a repo borrowing."
+      title: "Laddered Bond Portfolios vs. Bullet/Barbell & ETF Ladders",
+      prompt: "State how ladders balance rate risk, contrast convexity with bullets and barbells, and list the 4 ETF ladder advantages.",
+      formula: "<ul class='concept-list'><li><strong>1. Balanced Rate Risk &amp; Curve Diversification:</strong> Spreads maturities evenly across the curve, offering the best <strong>balance between reinvestment risk and market price risk</strong> (maturing rungs roll into the longest rung).</li><li><strong>2. Convexity Ranking (Trap!):</strong> A <strong>Barbell</strong> (NOT a ladder!) <strong>maximizes convexity</strong> (widest CF dispersion from duration); a ladder has higher convexity than a <em>bullet</em>, but lower than a barbell.</li><li><strong>3. Liquidity &amp; Repo Collateral:</strong> Always holds a soon-to-mature rung usable as <strong>high-quality, low-duration repo collateral</strong>.</li><li><strong>4. 4 ETF Ladder Benefits (vs. Direct Corporate Bonds):</strong> (1) Low cost to manage, (2) <strong>liquidity</strong>, (3) <strong>diversification of default risk</strong>, and (4) <strong>lower transaction costs</strong>.</li></ul>",
+      tip: "High-yield contrast: Ladder = best balance of reinvestment vs. price risk; BARBELL = highest convexity; Target-date bond ETFs add liquidity and default-risk diversification to a corporate ladder."
     },
     {
       id: "fi_single_imm",
@@ -1223,10 +1627,10 @@ body.theme-dim .btn-flip {
       cat: "Behavioral Biases",
       catClass: "cat-beh",
       isConcept: true,
-      title: "Loss Aversion in Asset Allocation",
-      prompt: "How does loss aversion distort asset allocation, and how should an advisor mitigate it?",
-      formula: "<ul class='concept-list'><li><strong>Core Bias:</strong> Investors feel the pain of losses more intensely than the pleasure of equal gains, tempting them to abandon target weights after negative returns.</li><li><strong>Mitigation:</strong> Use <strong>goals-based investing</strong>&mdash;rank goals by priority and fund each with a dedicated subportfolio (safer assets for essential goals, higher risk for lower-priority goals).</li><li><strong>Risk Framing:</strong> Emphasize downside metrics such as shortfall risk rather than abstract volatility.</li></ul>",
-      tip: "When a vignette client wants to de-risk after a drawdown, identify Loss Aversion and recommend goals-based subportfolios."
+      title: "Loss Aversion & Self-Control Bias",
+      prompt: "How does loss aversion distort asset allocation and holding decisions, how is it mitigated, and how does it differ from self-control bias?",
+      formula: "<ul class='concept-list'><li><strong>Core Bias (Emotional):</strong> Utility from a gain is much lower than utility lost from an equal loss (e.g., indifferent to gain volatility, strongly averse to any loss).</li><li><strong>Portfolio Distortions:</strong> Tempts abandoning target weights after negative returns; causes investors to <strong>hold losing assets</strong> with little recovery hope (too painful to realize) while <strong>selling winners early</strong> (fear of giving back gains &rarr; capped upside).</li><li><strong>Mitigation:</strong> Use <strong>goals-based investing</strong> (rank priorities: safer assets for essential goals, higher risk for lower-priority goals) and frame via downside shortfall risk.</li><li><strong>Self-Control Bias (Contrast):</strong> Failing to act in pursuit of long-term overarching goals due to <strong>lack of discipline</strong>.</li></ul>",
+      tip: "Vignette cues for Loss Aversion: de-risking after drawdowns, prioritizing not losing money over gains, OR holding losers while selling winners early."
     },
     {
       id: "beh_illusion_control",
@@ -1234,9 +1638,9 @@ body.theme-dim .btn-flip {
       catClass: "cat-beh",
       isConcept: true,
       title: "Illusion of Control & Hindsight Bias",
-      prompt: "Identify warning signs of illusion of control (plus hindsight bias) and the recommended defense.",
-      formula: "<ul class='concept-list'><li><strong>Bias:</strong> Overestimating one's ability to influence outcomes (paired with overconfidence), reinforced by <strong>hindsight bias</strong> (viewing past outcomes as having been predictable).</li><li><strong>Warning Signs:</strong> Frequent market-timing trades, excessive active selection, heavy shorting/leverage, overriding committee consensus, concentrated holdings, and biased inputs creating extreme corner portfolios.</li><li><strong>Mitigation:</strong> Anchor the starting allocation to the global <strong>CAPM market portfolio</strong> and require a formal review process for any deviation.</li></ul>",
-      tip: "Extreme corner portfolios and overtrading after one lucky macro call are classic exam cues for Illusion of Control."
+      prompt: "Identify warning signs of illusion of control (plus overconfidence & hindsight bias) and the recommended defense.",
+      formula: "<ul class='concept-list'><li><strong>Bias (Cognitive):</strong> Overestimating one&rsquo;s ability to control events, exacerbated by <strong>overconfidence (emotional)</strong> (believing you hold better info than the market) and <strong>hindsight bias</strong> (viewing past outcomes as predictable).</li><li><strong>Warning Signs:</strong> Retaining a <strong>concentrated legacy/employer stock</strong> (adding diversifiable risk), frequent market-timing trades, heavy active bets/shorting/leverage, overriding committee consensus, and biased inputs creating extreme corner portfolios.</li><li><strong>Mitigation:</strong> Use a formal AA process with long-term forecasts, anchor optimization constraints to the global <strong>CAPM market portfolio</strong>, and enforce <strong>strict policy ranges</strong> plus formal deviation reviews.</li></ul>",
+      tip: "Classic cues: clinging to a concentrated employer stock or making frequent macro bets after one lucky call = Illusion of Control (cognitive), amplified by Overconfidence (emotional)."
     },
     {
       id: "beh_mental_accounting",
@@ -1244,9 +1648,9 @@ body.theme-dim .btn-flip {
       catClass: "cat-beh",
       isConcept: true,
       title: "Mental Accounting & Endowment Effect",
-      prompt: "How do mental accounting and the endowment effect impair allocation, and how do they differ from goals-based investing?",
-      formula: "<ul class='concept-list'><li><strong>Mental Accounting:</strong> Grouping assets/liabilities into arbitrary subjective buckets (e.g., splurging a tax refund while carrying high-rate debt, or keeping founder stock in a high-risk bucket after losing control).</li><li><strong>Endowment Effect:</strong> Overvaluing an asset simply because you already own it, reinforcing mental accounting.</li><li><strong>Mitigation &amp; Distinction:</strong> Use rational <strong>goals-based investing</strong>. Unlike subjective mental accounting, goals-based AA intentionally ranks goal priorities to improve the probability of funding them.</li></ul>",
-      tip: "Never equate mental accounting with goals-based investing on an essay&mdash;goals-based AA is a structured, rational way to overcome it."
+      prompt: "How do mental accounting and the endowment effect impair allocation, and how does goals-based investing accommodate mental accounting?",
+      formula: "<ul class='concept-list'><li><strong>Mental Accounting:</strong> Treating sums of money differently based solely on arbitrary subjective buckets (e.g., evaluating retirement, education, emergency, or company-share accounts in <strong>silos</strong> instead of a <strong>combined investable total</strong> &rarr; suboptimal allocation).</li><li><strong>Endowment Effect:</strong> Ascribing more value to an asset simply because you already own it, reinforcing mental accounting.</li><li><strong>Goals-Based Accommodation:</strong> <strong>Goals-based investing incorporates/accommodates mental accounting directly</strong> by aligning each goal with a <strong>discrete sub-portfolio</strong> and its own acceptable risk level.</li></ul>",
+      tip: "Essay framing: Mental accounting silos accounts suboptimally; goals-based investing harnesses that tendency rationally by structuring discrete goal sub-portfolios."
     },
     {
       id: "beh_representativeness",
@@ -1254,9 +1658,9 @@ body.theme-dim .btn-flip {
       catClass: "cat-beh",
       isConcept: true,
       title: "Representativeness (Recency) Bias",
-      prompt: "What allocation mistake stems from representativeness/recency bias, and what is the primary defense?",
-      formula: "<ul class='concept-list'><li><strong>Core Bias:</strong> Assigning excessive weight to recent market observations relative to long-term history.</li><li><strong>Typical Error:</strong> Chasing recent winners&mdash;shifting allocations into recently outperforming assets (e.g., booming real estate or hot sectors) while assuming the trend will continue indefinitely.</li><li><strong>Mitigation:</strong> Maintain strong investment governance and a disciplined, objective asset allocation process.</li></ul>",
-      tip: "Extrapolating a short-term streak and reallocating into last year's top asset class points straight to representativeness/recency bias."
+      prompt: "What allocation and manager-selection mistakes stem from representativeness/recency bias, and what is the primary defense?",
+      formula: "<ul class='concept-list'><li><strong>Core Bias:</strong> Overweighting the most recent observations/news relative to a longer-dated, comprehensive history.</li><li><strong>Classic Errors:</strong> <strong>Return chasing</strong>&mdash;overweighting recent winners; <strong>tactical shifts (TAA)</strong> triggered by recent returns/headlines are <em>especially susceptible</em>; hiring/retaining external managers solely on <strong>recent (e.g., 2-year) peer outperformance</strong>.</li><li><strong>Mitigation:</strong> Enforce a formal AA policy with <strong>pre-specified allowable ranges</strong>, strong investment governance, and an objective review process.</li></ul>",
+      tip: "Hiring/firing managers on 2-year relative peer returns or chasing hot EM headlines points to Representativeness/Recency Bias&mdash;NOT loss aversion."
     },
     {
       id: "beh_framing",
@@ -1275,7 +1679,7 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "Availability, Familiarity & Home Bias",
       prompt: "Explain availability bias, its two common offshoots, and the main mitigation step.",
-      formula: "<ul class='concept-list'><li><strong>Availability Bias:</strong> Vivid personal experiences or easily recalled events dominate decisions (e.g., swearing off tech stocks after a crash, or benchmarking against peers with different goals).</li><li><strong>Familiarity Bias:</strong> Offshoot that overweights assets simply because they feel familiar or easy to recall.</li><li><strong>Home Bias:</strong> Offshoot that over-allocates to domestic securities, forfeiting international diversification.</li><li><strong>Mitigation:</strong> Begin the asset allocation process with the <strong>global market portfolio</strong>.</li></ul>",
+      formula: "<ul class='concept-list'><li><strong>Availability Bias (Information-Processing):</strong> Mental shortcut estimating outcome probability based on <strong>how easily the event comes to mind</strong> (e.g., vivid childhood financial hardship or recent family trust EM losses &rarr; perceiving recurrence as much more likely).</li><li><strong>Familiarity Bias:</strong> Offshoot that overweights assets simply because they feel familiar or easy to recall.</li><li><strong>Home Bias:</strong> Offshoot that over-allocates to domestic securities, forfeiting international diversification.</li><li><strong>Mitigation:</strong> Begin the asset allocation process with the <strong>global market portfolio</strong>.</li></ul>",
       tip: "Both Illusion of Control and Availability/Home Bias share the same anchor remedy: starting from the global market portfolio."
     },
     {
@@ -1285,11 +1689,11 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "Investment Governance Framework",
       prompt: "List the 6 core elements of an effective investment governance framework to curb behavioral biases.",
-      formula: "<ul class='concept-list'><li><strong>1. Objectives:</strong> Clearly articulated short-term and long-term goals.</li><li><strong>2. Delegation:</strong> Logical assignment of AA responsibilities aligned with skills and workload.</li><li><strong>3. IPS Process:</strong> Documented procedures for drafting and approving the Investment Policy Statement.</li><li><strong>4. SAA Process:</strong> Documented procedures for developing and approving the Strategic Asset Allocation.</li><li><strong>5. Monitoring:</strong> Ongoing framework to track and report performance against stated goals.</li><li><strong>6. Audits:</strong> Periodic independent reviews/audits.</li></ul>",
-      tip: "For institutional vignettes with biased trustees, recommend formal IPS/SAA approval workflows, skill-based delegation, and periodic audits."
+      formula: "<ul class='concept-list'><li><strong>1. Objectives &amp; Beliefs:</strong> Clearly articulated short-term/long-term goals and <strong>well-documented investment beliefs</strong> guiding objective AA shifts.</li><li><strong>2. Delegation:</strong> Logical assignment of AA responsibilities aligned with skills, capacity, and workload.</li><li><strong>3. IPS Process:</strong> Documented procedures for drafting and approving the Investment Policy Statement.</li><li><strong>4. SAA Process:</strong> Documented procedures for developing and approving the Strategic Asset Allocation.</li><li><strong>5. Monitoring:</strong> Ongoing framework to track and report performance against stated goals.</li><li><strong>6. Audits:</strong> Periodic independent reviews/audits.</li></ul>",
+      tip: "For institutional vignettes with biased trustees, recommend well-documented investment beliefs, formal IPS/SAA approval workflows, skill-based delegation, and periodic audits."
     },
 
-    /* ===================== ASSET ALLOCATION & CME (30) ===================== */
+    /* ===================== ASSET ALLOCATION & CME (45) ===================== */
     {
       id: "aa_taylor",
       cat: "Asset Allocation & CME",
@@ -1297,7 +1701,7 @@ body.theme-dim .btn-flip {
       title: "Taylor Rule (Target Policy Rate)",
       prompt: "State both the nominal and inflation-adjusted (real) Taylor Rule equations.",
       formula: "Nominal: n<sub>target</sub> = r<sub>neutral</sub> + i<sub>expected</sub> + 0.5(GDP<sub>exp</sub> &minus; GDP<sub>trend</sub>) + 0.5(i<sub>exp</sub> &minus; i<sub>target</sub>)\nReal: r<sub>target</sub> = r<sub>neutral</sub> + 0.5(GDP<sub>exp</sub> &minus; GDP<sub>trend</sub>) + 0.5(i<sub>exp</sub> &minus; i<sub>target</sub>)",
-      tip: "Check whether the vignette asks for the nominal target rate (includes i_expected) or the real target rate (excludes standalone i_expected)."
+      tip: "Check whether the vignette asks for the nominal target rate (includes i_expected) or the real target rate (excludes standalone i_expected). Always use REAL GDP growth (Nom GDP &minus; exp inflation) and ignore distractors like earnings growth."
     },
     {
       id: "aa_grinold_kroner",
@@ -1324,7 +1728,7 @@ body.theme-dim .btn-flip {
       title: "Real Estate Cap Rate (Infinite Horizon)",
       prompt: "Relate capitalization rate, expected real estate return, and NOI growth over an infinite holding period.",
       formula: "Cap Rate = E(R<sub>re</sub>) &minus; NOI Growth Rate\nE(R<sub>re</sub>) = Cap Rate + NOI Growth Rate",
-      tip: "Analogous to the Gordon Growth Model: Cap Rate plays the role of dividend yield (D1/P0)."
+      tip: "Analogous to the Gordon Growth Model: Cap Rate plays the role of dividend yield (D1/P0), and steady-state NOI growth &approx; GDP growth."
     },
     {
       id: "aa_cap_rate_fin",
@@ -1333,7 +1737,7 @@ body.theme-dim .btn-flip {
       title: "Real Estate Return (Finite Horizon)",
       prompt: "Adjust expected real estate return for a finite holding period when cap rates change.",
       formula: "E(R<sub>re</sub>) = Cap Rate + NOI Growth Rate &minus; %&Delta;Cap Rate",
-      tip: "Rising cap rates (positive %&Delta;Cap Rate) mean falling property valuations, so subtract %&Delta;Cap Rate."
+      tip: "Rising cap rates (positive %&Delta;Cap Rate) mean falling property valuations, so subtract %&Delta;Cap Rate. Falling cap rates add to return."
     },
     {
       id: "aa_fx_change",
@@ -1402,19 +1806,19 @@ body.theme-dim .btn-flip {
       id: "aa_after_tax_sd",
       cat: "Asset Allocation & CME",
       catClass: "cat-aa",
-      title: "After-Tax Standard Deviation",
-      prompt: "How does a tax rate t reduce the effective volatility of a taxable portfolio?",
-      formula: "&sigma;<sub>after-tax</sub> = &sigma;<sub>pretax</sub> &times; (1 &minus; t)",
-      tip: "Because the government shares both gains and losses, taxes scale down realized return dispersion by (1 &minus; t)."
+      title: "After-Tax Return, Volatility & Optimization Inputs",
+      prompt: "How do taxes alter return distributions, after-tax volatility, and the 3 MVO inputs (including municipal bonds)?",
+      formula: "Return Distribution: Taxes BOTH reduce expected mean return AND mute return dispersion\n&sigma;<sub>after-tax</sub> = &sigma;<sub>pretax</sub> &times; (1 &minus; t)\nMVO Input Rule: Adjust E(R) and &sigma; for taxes; CORRELATIONS require NO adjustment\nAfter-Tax Return: Taxable assets = R<sub>pretax</sub>(1 &minus; t); Tax-exempt munis = R<sub>pretax</sub> (unreduced)",
+      tip: "Two high-yield traps: (1) Return correlations are NOT affected by taxes in after-tax optimization; (2) Never multiply tax-exempt municipal bond yields by (1 &minus; t)."
     },
     {
       id: "aa_after_tax_rebal",
       cat: "Asset Allocation & CME",
       catClass: "cat-aa",
-      title: "After-Tax Rebalancing Range",
-      prompt: "Convert a pre-tax rebalancing corridor width to an equivalent after-tax corridor.",
-      formula: "After-Tax Deviation = Pretax Deviation / (1 &minus; t)\nExample: 5% / (1 &minus; 0.30) = 7.14%",
-      tip: "Taxable accounts need WIDER rebalancing corridors to avoid triggering capital gains; pair with tax-loss harvesting and strategic asset location."
+      title: "After-Tax Rebalancing Range & Frequency",
+      prompt: "Convert a pre-tax corridor to after-tax, and explain why taxable portfolios rebalance LESS often than equal-risk tax-deferred accounts.",
+      formula: "After-Tax Deviation = Pretax Deviation / (1 &minus; t)\nExample: 8.0% / (1 &minus; 0.25) = 10.67%\nWhy Less Often: (1) Avoids realizing deferrable capital gains taxes; (2) Because &sigma;<sub>after-tax</sub> &lt; &sigma;<sub>pretax</sub>, it takes LARGER asset moves to materially alter portfolio risk.",
+      tip: "To match the same risk profile, a taxable account always gets a WIDER corridor and rebalances LESS frequently than a tax-deferred account."
     },
     {
       id: "aa_cme_7steps",
@@ -1423,8 +1827,8 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "7-Step CME Forecasting Process",
       prompt: "Recall the structured workflow for building Capital Market Expectations.",
-      formula: "<ul class='concept-list'><li>1. Specify needed expectations &amp; investment horizon.</li><li>2. Research historical performance and drivers.</li><li>3. Select the forecasting methods/models.</li><li>4. Identify reliable data sources.</li><li>5. Interpret current macro/market environment.</li><li>6. Provide consistent cross-asset expectations &amp; document rationale.</li><li>7. Monitor outcomes and refine the process.</li></ul>",
-      tip: "Consistency across asset classes and clear documentation are frequently tested when critiquing an analyst's CME workflow."
+      formula: "<ul class='concept-list'><li>1. Specify needed expectations &amp; investment horizon.</li><li>2. Research historical performance and drivers.</li><li>3. Select the forecasting methods/models.</li><li>4. Identify reliable data sources.</li><li>5. Interpret current macro/market environment.</li><li>6. Provide consistent cross-asset expectations &amp; document rationale.</li><li>7. Monitor outcomes, compare to forecasts, and provide feedback to improve the process.</li></ul>",
+      tip: "Steps 6 &amp; 7 (documenting assumptions/conclusions and comparing actual outcomes against forecasts for quantitative forecast error) are frequently tested as missing steps."
     },
     {
       id: "aa_cycle_1",
@@ -1433,8 +1837,8 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "Business Cycle: Recovery & Early Expansion",
       prompt: "Compare macro drivers and asset performance during Initial Recovery and Early Expansion.",
-      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Phase</th><th>Macro &amp; Policy</th><th>Yields &amp; Assets</th></tr><tr><td><strong>Initial Recovery</strong></td><td>Stimulative policy; output gap wide; inflation still falling.</td><td>Short rates low; yield curve steep; cyclicals, small caps, HY credit outperform.</td></tr><tr><td><strong>Early Expansion</strong></td><td>Growth accelerates; unemployment falls; policy starts normalizing.</td><td>Short rates rise; curve flattens slightly; broad equities strong; real estate improves.</td></tr></table></div>",
-      tip: "Initial Recovery = steepest curve and strongest bounce in riskier credit/cyclicals before central banks tighten."
+      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Phase</th><th>Macro &amp; Policy</th><th>Yields &amp; Assets</th></tr><tr><td><strong>Initial Recovery</strong></td><td>Stimulative policy; output gap wide; inflation still falling; confidence rising.</td><td>Short rates low/bottoming; yield curve steep; stocks rise strongly; cyclicals, small stocks, HY bonds &amp; EM outperform.</td></tr><tr><td><strong>Early Expansion</strong></td><td>Growth accelerates; unemployment falls; policy becomes less stimulative.</td><td>Short rates rise (curve steeper short end, flatter long end); longer yields stable/up slightly; broad equities trend up; RE improves.</td></tr></table></div>",
+      tip: "Initial Recovery &amp; Early Expansion are the TWO MOST ATTRACTIVE phases for equities; Initial Recovery has the steepest curve and strongest bounce in cyclicals/small caps/HY/EM."
     },
     {
       id: "aa_cycle_2",
@@ -1443,8 +1847,8 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "Business Cycle: Late Expansion, Slowdown & Contraction",
       prompt: "Compare macro drivers and asset performance in the final three cycle phases.",
-      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Phase</th><th>Macro &amp; Policy</th><th>Yields &amp; Assets</th></tr><tr><td><strong>Late Expansion</strong></td><td>Economy overheating; inflation rises; central bank tightens.</td><td>Rates high; curve flat; commodities &amp; inflation-linked bonds shine; equities volatile.</td></tr><tr><td><strong>Slowdown</strong></td><td>Growth decelerates; policy stays tight initially; earnings weaken.</td><td>Long yields peak/fall; curve may invert; defensive equities &amp; long govt bonds lead.</td></tr><tr><td><strong>Contraction</strong></td><td>Recession; inflation drops; policy eases aggressively.</td><td>Short rates plunge; curve steepens; high-grade govt bonds outperform; credit spreads widen.</td></tr></table></div>",
-      tip: "Curve inversion typically occurs in Slowdown; steepening returns in Contraction as short rates are cut."
+      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Phase</th><th>Macro &amp; Policy</th><th>Yields &amp; Assets</th></tr><tr><td><strong>Late Expansion</strong></td><td>Economy overheating; inflation rises; central bank turns restrictive.</td><td>Short rates rise faster than bond yields (curve flattens); stocks rise but volatile; cyclicals lag while inflation hedges/commodities outperform.</td></tr><tr><td><strong>Slowdown</strong></td><td>Growth decelerates; policy still tight initially; earnings weaken.</td><td>Short rates peak; govt yields peak then drop sharply; curve flat/inverted (steepens near term entering contraction); credit spreads widen; interest-sensitive &amp; quality stocks lead.</td></tr><tr><td><strong>Contraction</strong></td><td>Recession; inflation drops; policy eases aggressively.</td><td>Rates &amp; yields drop; curve steepens substantially (steepest just before initial recovery); stocks fall early then rise well before recovery; credit spreads stay wide until trough.</td></tr></table></div>",
+      tip: "Curve inversion occurs in Slowdown, then STEEPENS near term transitioning into Contraction, reaching its steepest point on the cusp of Initial Recovery."
     },
     {
       id: "aa_inflation_assets",
@@ -1452,9 +1856,9 @@ body.theme-dim .btn-flip {
       catClass: "cat-aa",
       isConcept: true,
       title: "Inflation Regimes vs. Asset Classes",
-      prompt: "How do Cash, Bonds, Equities, and Real Estate react to rising vs. falling inflation expectations?",
-      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Asset</th><th>Rising Inflation</th><th>Falling Inflation / Deflation</th></tr><tr><td><strong>Cash</strong></td><td>Beneficial as floating short rates reset higher.</td><td>Negative as short rates fall toward zero.</td></tr><tr><td><strong>Nominal Bonds</strong></td><td>Negative (capital losses from higher yields).</td><td>Positive (capital gains as yields drop).</td></tr><tr><td><strong>Equities</strong></td><td>Neutral in moderate inflation; negative if high/volatile.</td><td>Positive in disinflation; negative in severe deflation.</td></tr><tr><td><strong>Real Estate</strong></td><td>Good hedge if leases reset &amp; occupancy stays high.</td><td>Pressured if rents/property values decline.</td></tr></table></div>",
-      tip: "Distinguish disinflation (bullish for bonds &amp; equities) from deflation (bullish for high-grade govt bonds, bad for equities &amp; credit)."
+      prompt: "How do Cash, Bonds, Equities, and Real Estate react to rising vs. falling inflation / deflation?",
+      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Asset</th><th>Rising Inflation</th><th>Falling Inflation / Deflation</th></tr><tr><td><strong>Cash</strong></td><td>Beneficial as floating short rates reset higher.</td><td>Unattractive as short rates drop sharply (exception: attractive if zero lower bound binds in deflation).</td></tr><tr><td><strong>Nominal Bonds</strong></td><td>Negative (capital losses from higher yields).</td><td>Positive for highest-quality bonds (capital gains + rising purchasing power); impairs lower-quality credit.</td></tr><tr><td><strong>Equities</strong></td><td>Benefits firms with pricing power; hurt if high/volatile; equilibrium/below-expectation inflation is positive.</td><td>Detrimental for asset-intensive &amp; commodity-producing firms unable to pass costs; severe deflation hurts broadly.</td></tr><tr><td><strong>Real Estate</strong></td><td>Good hedge when leases reset &amp; occupancy stays high.</td><td>Negative: downward pressure on rents &amp; property values (sub-prime properties cut rents sharply).</td></tr></table></div>",
+      tip: "Classic trap: In deflation, high-grade Treasury bonds benefit from purchasing power gains, whereas REAL ESTATE suffers downward rent and valuation pressure."
     },
     {
       id: "aa_deflation",
@@ -1463,7 +1867,7 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "Deflation & Debt-Deflation Dynamics",
       prompt: "Why is persistent deflation dangerous for economies and risk assets?",
-      formula: "<ul class='concept-list'><li><strong>Delayed Spending:</strong> Consumers postpone purchases expecting lower future prices.</li><li><strong>Real Debt Burden:</strong> Fixed nominal debt becomes harder to service as wages and revenues fall.</li><li><strong>Policy Constraint:</strong> Nominal rates hit the zero lower bound, limiting conventional monetary easing.</li><li><strong>Asset Impact:</strong> Favors high-quality sovereign bonds; hurts leveraged firms, HY credit, and equities.</li></ul>",
+      formula: "<ul class='concept-list'><li><strong>Delayed Spending:</strong> Consumers postpone purchases expecting lower future prices.</li><li><strong>Real Debt Burden:</strong> Fixed nominal debt becomes harder to service as wages and revenues fall.</li><li><strong>Policy Constraint:</strong> Nominal rates hit the zero lower bound, limiting conventional monetary easing (making cash attractive if ZLB binds).</li><li><strong>Asset Impact:</strong> Favors highest-quality sovereign bonds; hurts leveraged firms, HY credit, equities, and real estate.</li></ul>",
       tip: "In deflation, real interest rates stay painfully high even when nominal rates are near 0%."
     },
     {
@@ -1493,7 +1897,7 @@ body.theme-dim .btn-flip {
       title: "Currency Regimes & Pegs",
       prompt: "Contrast floating rates, fixed pegs, and the Impossible Trinity (Mundell-Fleming).",
       formula: "<ul class='concept-list'><li><strong>Impossible Trinity:</strong> A country cannot simultaneously maintain (1) free capital mobility, (2) a fixed exchange rate, and (3) independent monetary policy.</li><li><strong>Defending a Peg:</strong> Requires FX reserves, interest rate hikes, or capital controls; overvalued pegs face speculative attack risk.</li><li><strong>Undervalued Peg:</strong> Builds FX reserves and risks imported inflation unless sterilized.</li></ul>",
-      tip: "If a country pegs its currency with open capital flows, it effectively imports the anchor country's monetary policy."
+      tip: "If a country pegs its currency with open capital flows, it imports the anchor country&rsquo;s monetary policy; restricting capital flows or floating restores monetary independence."
     },
     {
       id: "aa_mvo_criticisms",
@@ -1502,8 +1906,8 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "6 Key Criticisms of Traditional MVO",
       prompt: "List the major practical limitations of classic Mean-Variance Optimization.",
-      formula: "<ul class='concept-list'><li>1. <strong>GIGO / Input Sensitivity:</strong> Small return changes cause huge weight swings.</li><li>2. <strong>Concentrated Portfolios:</strong> Produces corner solutions in a few asset classes.</li><li>3. <strong>Skewness &amp; Kurtosis Ignored:</strong> Assumes normal returns; misses fat tails.</li><li>4. <strong>Single-Period Framework:</strong> Ignores rebalancing costs, taxes, and path dependency.</li><li>5. <strong>Ignores Liabilities &amp; Liquidity:</strong> Asset-only focus overlooks cash-flow needs.</li><li>6. <strong>Diversification Illusion:</strong> Correlations spike during crises.</li></ul>",
-      tip: "On essay questions, tie the specific MVO flaw directly to the vignette (e.g., fat-tailed hedge funds -&gt; skewness/kurtosis)."
+      formula: "<ul class='concept-list'><li>1. <strong>GIGO / Input Sensitivity:</strong> Small return changes cause huge weight swings (most sensitive to expected return errors).</li><li>2. <strong>Concentrated Portfolios:</strong> Produces corner solutions in a subset of available asset classes (especially with historical inputs).</li><li>3. <strong>Skewness &amp; Kurtosis Ignored:</strong> Assumes normal returns; misses fat tails.</li><li>4. <strong>Single-Period Framework:</strong> Ignores rebalancing costs, taxes, and path dependency.</li><li>5. <strong>Ignores Liabilities &amp; Liquidity:</strong> Asset-only focus overlooks cash-flow needs.</li><li>6. <strong>Diversification Illusion:</strong> Based on market risk only (not diversified across risk factors); correlations spike in crises.</li></ul>",
+      tip: "On essay questions, tie the specific MVO flaw directly to the vignette (e.g., fat-tailed hedge funds &rarr; skewness/kurtosis; rebalancing taxable accounts &rarr; single-period limit)."
     },
     {
       id: "aa_mvo_variations",
@@ -1512,8 +1916,8 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "MVO Enhancements: Reverse, Black-Litterman & Resampled",
       prompt: "Compare the three main fixes for MVO's input sensitivity and concentration.",
-      formula: "<ul class='concept-list'><li><strong>Reverse Optimization:</strong> Starts from market-cap weights to back out implied equilibrium returns (eliminates extreme tilts).</li><li><strong>Black-Litterman:</strong> Blends reverse-optimized equilibrium returns with the manager's active views and confidence levels.</li><li><strong>Resampled MVO:</strong> Uses Monte Carlo draws of inputs to average optimal weights&mdash;smoother, better diversified, though frontier is no longer strictly optimal in sample.</li></ul>",
-      tip: "Choose Black-Litterman when a vignette mentions starting from market equilibrium AND incorporating specific manager views."
+      formula: "<ul class='concept-list'><li><strong>Reverse Optimization:</strong> Takes global market-cap weights as <em>inputs</em> (+ covariances &amp; &lambda;) to back out CAPM implied equilibrium returns as <em>outputs</em> (eliminates extreme tilts).</li><li><strong>Black-Litterman:</strong> Starts from reverse-optimized equilibrium returns and adjusts them for the investor&rsquo;s own active views/confidence.</li><li><strong>Resampled MVO:</strong> Combines MVO + Monte Carlo draws to average optimal weights&mdash;smoother, but riskier portfolios tend to be <strong>over-diversified</strong> and still <strong>inherit estimation errors</strong> from original inputs.</li></ul>",
+      tip: "Classic trap: Resampled MVO makes riskier allocations OVER-diversified (not under-diversified) and does NOT eliminate original input estimation errors."
     },
     {
       id: "aa_human_risk_factor",
@@ -1522,58 +1926,208 @@ body.theme-dim .btn-flip {
       isConcept: true,
       title: "Human Capital, Illiquids, Risk Budgeting & Factors",
       prompt: "How do these four extensions shape real-world Strategic Asset Allocation?",
-      formula: "<ul class='concept-list'><li><strong>Human Capital:</strong> Bond-like career (tenured professor) &rarr; hold more equities; equity-like career (broker) &rarr; hold more bonds.</li><li><strong>Illiquid Assets:</strong> Include via unsmoothed volatility or separate liquidity buckets; cannot be easily rebalanced.</li><li><strong>Risk Budgeting:</strong> Allocate marginal contribution to total risk (MCTR) until excess return per unit of MCTR is equal across assets.</li><li><strong>Factor-Based AA:</strong> Diversify across underlying drivers (growth, inflation, rates, credit) rather than noisy asset labels.</li></ul>",
-      tip: "Risk budgeting optimum: (E[R_i] &minus; R_f) / MCTR_i is equal across all asset classes."
+      formula: "<ul class='concept-list'><li><strong>Human Capital:</strong> Bond-like career (tenured professor) &rarr; hold more equities; equity-like career or concentrated employer stock &rarr; diversify away from employer risk.</li><li><strong>Illiquid Assets:</strong> Cannot eliminate idiosyncratic risk; no low-cost passive tracking vehicles; actual funds differ markedly from broad asset class stats.</li><li><strong>Risk Budgeting:</strong> Goal = <strong>maximize return per unit of risk</strong> (not minimize total risk); optimal when (E[R<sub>i</sub>] &minus; R<sub>f</sub>) / MCTR<sub>i</sub> = Sharpe<sub>P</sub> for all assets.</li><li><strong>Factor-Based AA:</strong> Diversify across underlying drivers; factors are <strong>NOT directly investable</strong> (built as zero-dollar long-short portfolios &rarr; low corr with market &amp; each other).</li></ul>",
+      tip: "Risk budgeting formula check: MCTR_i = &beta;_{i,P} &times; &sigma;_P (NOT w_i &times; &sigma;_P). Optimal ratio (E[R_i] &minus; R_f)/MCTR_i equals the portfolio Sharpe ratio."
     },
     {
       id: "aa_lra",
       cat: "Asset Allocation & CME",
       catClass: "cat-aa",
       isConcept: true,
-      title: "Liability-Relative Asset Allocation (3 Approaches)",
-      prompt: "Contrast Surplus Optimization, Hedging/Return-Seeking, and Integrated Asset-Liability Modeling.",
-      formula: "<ul class='concept-list'><li><strong>Surplus Optimization:</strong> MVO on surplus return/risk; works at any funded status (even underfunded).</li><li><strong>Hedging / Return-Seeking:</strong> Split into a liability-hedging portfolio (LHP) + growth portfolio; cleanest when overfunded (funded ratio &gt; 1).</li><li><strong>Integrated A-L Modeling:</strong> Multi-period Monte Carlo jointly optimizing assets and liability decisions (contributions, benefits).</li></ul>",
-      tip: "If a pension is heavily underfunded, a pure LHP locks in the deficit&mdash;use Surplus Optimization or a partial hedge."
+      title: "Liability-Relative AA, Funding Ratio & DB Sensitivities",
+      prompt: "Compare the 3 LRA approaches, explain the underfunded funding-ratio math trap, basis risk, and DB liability sensitivity drivers.",
+      formula: "<ul class='concept-list'><li><strong>Surplus Optimization:</strong> Single-period MVO on surplus return/risk; works at any funded status.</li><li><strong>Hedging / Return-Seeking:</strong> Split into LHP (allocate <strong>PV(L)/Assets</strong> to liability-matching bonds) + growth portfolio for surplus. Requires <strong>positive surplus</strong> (else needs contributions); hedging inflation-linked liabilities with nominal bonds creates <strong>basis risk</strong>. If <strong>overfunded + cyclical sponsor</strong>, de-risk into bonds to cut contribution uncertainty.</li><li><strong>Integrated A-L Modeling (ALM):</strong> <strong>Multi-period</strong> framework jointly optimizing assets, liabilities &amp; contributions&mdash;best for <strong>underfunded DB plans targeting 100% over several years</strong> and <strong>global banks</strong> stress-testing capital vs. rising liabilities.</li><li><strong>Funding Ratio &amp; DB Sensitivity Traps:</strong> When <strong>underfunded (FR &lt; 1)</strong>, an equal dollar drop in Assets &amp; Liabilities <strong>DECREASES</strong> the funding ratio. Higher <strong>salary growth</strong> or higher <strong>avg participant age</strong> (sooner payouts) <em>worsens</em> funded status; a drop in <strong>short-term rates</strong> has the <em>least impact</em> when liabilities use 10-yr AA corporate rates.</li></ul>",
+      tip: "High-yield checks: (1) Equal -$25M drop on $205M/$241M drops FR from 85.1% to 83.3%; (2) Underfunded plan with 5-yr 100% target or bank stress test &rarr; Integrated ALM."
     },
     {
       id: "aa_goals_vs_adhoc",
       cat: "Asset Allocation & CME",
       catClass: "cat-aa",
       isConcept: true,
-      title: "Goals-Based vs. Ad Hoc Asset Allocation",
-      prompt: "Summarize the structure of Goals-Based AA and common Heuristic/Ad Hoc rules.",
-      formula: "<ul class='concept-list'><li><strong>Goals-Based AA:</strong> Maps each goal's horizon and required probability of success to an optimal module/subportfolio; aggregates into total portfolio.</li><li><strong>Heuristics:</strong> 120&minus;Age (equity %), 60/40, 1/N (equal weight), Endowment/Yale model (high alternatives, long horizon), and Risk Parity (equal risk contribution, often levered).</li></ul>",
-      tip: "Risk parity tends to overweight low-volatility bonds and apply leverage; sensitive to rising-rate shocks."
+      title: "Goals-Based AA, Funding Horizons & Heuristics (Norway/Yale/RP)",
+      prompt: "Detail the 2 Goals-Based steps, funding math, investor funding-horizon trap, institutional sub-portfolios, and heuristic models.",
+      formula: "<ul class='concept-list'><li><strong>2 Implementation Steps &amp; Funding Math:</strong> (1) Create <strong>portfolio modules</strong>; (2) identify client goals &amp; match/allocate capital to sub-portfolios. Pick the module with the highest <strong>probability-adjusted minimum expected return</strong> for the goal&rsquo;s horizon &amp; success rate (= lowest funding cost; use THAT rate, not mean return, to discount PV).</li><li><strong>Funding Horizon Trap:</strong> Risk capacity depends on the <strong>investor&rsquo;s funding horizon</strong>, NOT beneficiary lifetime (funding a lifetime trust within 1 yr = low risk; 8&ndash;10 yr college = higher risk; 20-yr aspirational estate gift = up to 100% equity). Insurers use institutional sub-portfolios tied to liability blocks.</li><li><strong>Safety-First Ratio:</strong> Pick highest <strong>[E(R<sub>p</sub>) &minus; R<sub>L</sub>] / &sigma;<sub>p</sub></strong> (threshold R<sub>L</sub> = cash withdrawal / principal).</li><li><strong>Heuristics:</strong> <em>120&minus;Age</em>; <em>60/40</em> (not an optimization model); <em>1/N</em> (ignores return/vol/corr); <strong>Norway Model</strong> (<strong>passively</strong> invests in public securities + <strong>ESG</strong>); <strong>Endowment/Yale</strong> (active, large illiquid alts &rarr; unsuitable for small/passive/short-horizon investors); <strong>Risk Parity</strong> (w<sub>i</sub>Cov(r<sub>i</sub>,r<sub>p</sub>) = &sigma;<sub>p</sub><sup>2</sup>/n &rarr; overweights low-cov bonds &gt; 1/n).</li></ul>",
+      tip: "Watch two traps: (1) Norway = PASSIVE public + ESG (vs. Endowment = ACTIVE illiquid); (2) A trust lasting 50 years still needs low risk if it must be funded within 1 year."
     },
     {
       id: "aa_rebal_corridors",
       cat: "Asset Allocation & CME",
       catClass: "cat-aa",
       isConcept: true,
-      title: "Optimal Rebalancing Corridor Width Drivers",
-      prompt: "Which factors call for NARROWER vs. WIDER rebalancing corridors?",
-      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Factor</th><th>Corridor Width</th><th>Rationale</th></tr><tr><td>Higher transaction costs / taxes</td><td><strong>Wider</strong></td><td>Avoid frequent costly/taxable trades.</td></tr><tr><td>Higher risk aversion</td><td><strong>Narrower</strong></td><td>Less tolerance for drift from target risk.</td></tr><tr><td>Higher correlation with rest of portfolio</td><td><strong>Wider</strong></td><td>Drift changes total portfolio risk less.</td></tr><tr><td>Higher asset volatility / Momentum</td><td><strong>Narrower</strong> (vol) / <strong>Wider</strong> (mom)</td><td>Volatile assets drift fast; momentum rewards letting winners run.</td></tr></table></div>",
-      tip: "Classic trap: HIGHER correlation with the rest of the portfolio allows a WIDER corridor (less risk impact from drift)."
+      title: "Rebalancing: Calendar vs. Range, Corridors & 3 Return Sources",
+      prompt: "Compare calendar vs. range rebalancing, list corridor width drivers (including momentum), and state why rebalancing adds return.",
+      formula: "<div class='table-wrap'><table class='mini-table'><tr><th>Factor</th><th>Corridor Width</th><th>Rationale</th></tr><tr><td>Higher transaction costs / cap-gains taxes / illiquidity</td><td><strong>Wider</strong></td><td>Avoid frequent costly or taxable trades.</td></tr><tr><td>Higher risk aversion / mean-reversion belief</td><td><strong>Narrower</strong></td><td>Tighter risk control; capture mean reversion.</td></tr><tr><td>Higher correlation with rest / <strong>momentum belief</strong></td><td><strong>Wider</strong></td><td>Assets move in sync; let trending winners run.</td></tr><tr><td>Higher vol of <strong>rest of portfolio</strong></td><td><strong>Narrower</strong></td><td>Greater chance of large divergence from SAA.</td></tr><tr><td>Lower asset vol <em>relative to portfolio</em></td><td><strong>Wider</strong></td><td>Low-vol bonds (e.g. 3.5%) drift less sharply.</td></tr><tr><td>High-risk / volatile asset class</td><td>Theory: <strong>Narrower</strong><br>Practice: <strong>Wider</strong></td><td>Proportional to vol (and rising with costs) to prevent frequent costly rebalancing.</td></tr></table></div><ul class='concept-list' style='margin-top:8px;'><li><strong>Calendar vs. Range-Based:</strong> Calendar resets on a fixed schedule; <strong>Range-based</strong> (fixed width, % based, or volatility based) gives <strong>tighter control of the asset mix</strong>.</li><li><strong>3 Interpretations of Rebalancing Return:</strong> Disciplined rebalancing cuts risk while adding return by earning (1) a <strong>diversification return</strong>, (2) a return from being <strong>short volatility</strong>, and (3) a return for <strong>supplying liquidity</strong> to the market.</li></ul>",
+      tip: "Memorize the 3 rebalancing return interpretations (diversification return, short volatility, supplying liquidity) and note range-based beats calendar-based on asset-mix control."
     },
     {
       id: "aa_embedded_tax",
       cat: "Asset Allocation & CME",
       catClass: "cat-aa",
       isConcept: true,
-      title: "After-Tax Return & Embedded Tax Adjustments",
-      prompt: "How should taxable, tax-deferred, and tax-exempt accounts be weighted and located?",
-      formula: "<ul class='concept-list'><li><strong>Asset Weights:</strong> Adjust tax-deferred accounts (e.g., traditional IRA) downward by (1 &minus; t) to reflect the government's embedded tax claim.</li><li><strong>Asset Location:</strong> Place tax-inefficient assets (taxable bonds, high-turnover active funds) in tax-advantaged accounts; place low-turnover equities/munis in taxable accounts.</li><li><strong>Asymmetric Corridors:</strong> Taxable accounts may tolerate wider upside drift (to defer capital gains) than downside drift.</li></ul>",
-      tip: "Always compute effective after-tax weights before checking if a client's multi-account portfolio matches their SAA."
+      title: "After-Tax Weights, Asset Location & Near-Term Liquidity",
+      prompt: "State the asset-location priority rule, the near-term liquidity exception, embedded tax weights, and tax-efficient liquidation.",
+      formula: "<ul class='concept-list'><li><strong>Asset-Location Rule:</strong> Allocate assets eligible for <strong>lower tax rates &amp; deferred capital gains</strong> (long-term cap-gain equities, munis) <strong>first to taxable accounts</strong> (also lowers after-tax equity volatility); place taxable bonds &amp; high-turnover active funds in tax-advantaged accounts.</li><li><strong>Near-Term Liquidity Exception:</strong> Assets funding near-term spending (e.g., short-term corporate bonds for a 1-year home purchase) belong in the <strong>taxable account</strong> because tax-advantaged accounts carry withdrawal penalties.</li><li><strong>Embedded Tax Weights &amp; Liquidation:</strong> Scale tax-deferred balances by (1 &minus; t) for true SAA weights. Gradually selling <strong>long-term appreciated/concentrated stock</strong> funds short-term cash needs tax-efficiently (LTCG rate &lt; ordinary income) while cutting concentration.</li></ul>",
+      tip: "Two big traps: (1) New long-horizon equities go to a long-horizon TAXABLE account before tax-deferred; (2) Short-term corporate bonds for a 1-year cash need break the rule and go in TAXABLE."
     },
     {
       id: "aa_cme_problems",
       cat: "Asset Allocation & CME",
       catClass: "cat-aa",
       isConcept: true,
-      title: "Statistical & Data Pitfalls in CME",
-      prompt: "Identify key data biases that distort historical return and risk estimates.",
-      formula: "<ul class='concept-list'><li><strong>Survivorship Bias:</strong> Omitting failed funds inflates historical returns.</li><li><strong>Appraisal / Smoothed Data:</strong> Understates true volatility and correlations.</li><li><strong>Time-Period / Regime Bias:</strong> Sample reflects a unique macro regime (e.g., 40-year falling rate cycle).</li><li><strong>Asynchronous Data:</strong> Non-overlapping global market close times understate cross-market correlations.</li><li><strong>Data Mining &amp; Look-Ahead Bias:</strong> Spurious patterns or using data not yet publicly available.</li></ul>",
-      tip: "When a vignette compares US equities and Asian equities using daily closes, flag asynchronous data bias (use weekly/monthly data)."
+      title: "Statistical, Data & Measurement Pitfalls in CME",
+      prompt: "Identify all key economic/historical data biases, high-frequency trade-offs, and modeling pitfalls in CME.",
+      formula: "<ul class='concept-list'><li><strong>Economic &amp; Measurement Biases:</strong> Lack of timeliness &amp; <strong>changing definitions/calculations</strong>; transcription errors; <strong>survivorship bias</strong> (dropped failed/acquired firms inflate returns); <strong>appraisal/smoothed data</strong> (understates <em>BOTH</em> volatility AND correlations&mdash;never exaggerates!).</li><li><strong>Historical Estimate Limits:</strong> <strong>High-frequency (daily) data</strong> improves precision of <em>variances, covariances &amp; correlations</em> (NOT sample mean) and is <strong>more sensitive to asynchronism</strong>. Also watch <strong>nonstationarity / regime changes</strong> (extending history across regimes) and <strong>fat tails &amp; skewness</strong>.</li><li><strong>Method &amp; Risk Pitfalls:</strong> <strong>Ex post risk biased vs. ex ante</strong> (survey risk &gt; realized vol, or feared catastrophe that didn&rsquo;t occur / outlier that did); <strong>data-mining</strong> (validate via economic rationale + out-of-sample test); <strong>time-period bias</strong>; <strong>failure to use conditioning info</strong>; <strong>model uncertainty</strong>; <strong>correlation &ne; causation</strong>.</li></ul>",
+      tip: "High-yield traps: (1) Appraisal bias UNDERSTATES correlations; (2) Daily data sharpens variance/covariance (not mean) but worsens asynchronism."
+    },
+    {
+      id: "aa_rwc_constraints",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "Real-World Constraints: Size, Liquidity, Horizon, Governance & Reg",
+      prompt: "Analyze Asset Size (too small vs. too big), stress-tested Liquidity & outside resources, Horizon drivers, Governance, and Regulation.",
+      formula: "<ul class='concept-list'><li><strong>Asset Size &mdash; Too Small:</strong> High <strong>minimum investments</strong> &amp; <strong>regulatory restrictions</strong> in private alts (e.g., 5% &times; $5.5M = $275k &lt; $500k min = non-viable), poor diversification, and staffing/monitoring limits (<em>wealthy families may pool assets</em> to meet minimums).</li><li><strong>Asset Size &mdash; Too Big:</strong> Gains <strong>operating efficiencies</strong>, but liquidity/trading costs limit deploying capital into active strategies, and large tickets create <strong>fund ownership concentration / operational risk</strong> (e.g., 40% of a PE fund&rsquo;s AUM).</li><li><strong>Liquidity &amp; Time Horizon:</strong> Must evaluate liquidity needs under an <strong>extreme market stress event</strong> AND account for the investor&rsquo;s <strong>financial strength &amp; resources outside the portfolio</strong>. Higher near-term liquidity needs &rarr; avoid illiquids; lower needs / longer horizon &rarr; raise growth/illiquids. Two key time-horizon drivers: <strong>changes in human capital</strong> and the <strong>changing character of liabilities</strong>.</li><li><strong>Governance &amp; Regulation:</strong> Rapid AUM growth + external illiquid mandates + per-manager caps explodes manager count &rarr; strains <strong>governance resources</strong>. <strong>Regulation</strong> can legally restrict eligible assets.</li></ul>",
+      tip: "Essay habit: Name the exact constraint, check BOTH PE minimum dollars AND % of fund AUM, and stress-test liquidity including outside financial resources."
+    },
+    {
+      id: "aa_saa_triggers",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "SAA Reviews, 3 Reassessment Triggers & Glide Path",
+      prompt: "Distinguish Change in Goals, Constraints, and Beliefs, explain routine reviews, and define a Glide Path.",
+      formula: "<ul class='concept-list'><li><strong>Routine Review &amp; Glide Path:</strong> Re-examine SAA <strong>periodically even without changed circumstances</strong>. A <strong>glide path</strong> implements <strong>pre-established SAA changes</strong> anticipating key risk-appetite milestones <em>without</em> running a formal AA study.</li><li><strong>1. Change in Goals:</strong> Personal or institutional shifts that alter overarching objectives, <strong>risk appetite, or risk capacity</strong>.</li><li><strong>2. Change in Constraints:</strong> Material changes in <strong>time horizon</strong> (e.g., early-retirement offer 5 years sooner), <strong>liquidity needs</strong>, <strong>asset size</strong>, or <strong>regulatory/external constraints</strong>.</li><li><strong>3. Change in Beliefs:</strong> Changes in the <strong>investment beliefs or guiding principles</strong>, or updated <strong>long-term economic/CME views</strong> (e.g., expecting permanently lower oil prices/inflows &rarr; cut withdrawals &amp; raise equities).</li></ul>",
+      tip: "Classic traps: Pre-scheduled milestone shifts without a formal study = GLIDE PATH; early retirement = CONSTRAINTS; permanently lower oil inflows = BELIEFS."
+    },
+    {
+      id: "aa_taa_framework",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "Tactical Asset Allocation (TAA): Types, Execution & 4 Success Tests",
+      prompt: "Contrast Systematic vs. Discretionary TAA, compute incremental TAA return, and list all 4 ways to measure TAA success vs. SAA.",
+      formula: "<ul class='concept-list'><li><strong>Systematic TAA:</strong> Uses <strong>rules-based quantitative signals</strong> to capture persistent return anomalies (e.g., <em>50/200-day moving-average crossover</em>).</li><li><strong>Discretionary TAA:</strong> Relies on <strong>qualitative interpretation</strong> of political (e.g., elections), economic &amp; market conditions + persistent manager skill seeking an <strong>asymmetric return distribution</strong>. <em>Dynamic AA</em> = long-term active (not short-term TAA).</li><li><strong>Scope, Benefit &amp; Risks:</strong> Actively re-weights broad asset classes, sectors, or <strong>risk-factor premiums</strong> <strong>within IPS policy limits</strong>. <em>Risks:</em> <strong>higher trading costs &amp; taxes</strong> + <strong>higher risk concentration</strong> vs. SAA.</li><li><strong>Incremental Return &amp; 4 TAA Success Metrics:</strong> Incremental TAA Return = <strong>&Sigma; (w<sub>TAA,i</sub> &minus; w<sub>Policy,i</sub>) &times; R<sub>i</sub></strong> (TAA minus Policy, NOT Current). Measure TAA vs. SAA using: (1) <strong>Sharpe ratio</strong> (slope from R<sub>f</sub>), (2) <strong>Information Ratio (IR)</strong>, (3) <strong>t-statistic of average excess return</strong>, and (4) <strong>plotting outcomes vs. the efficient frontier</strong>. (<em>Corner portfolio</em> = efficient mix where a weight shifts 0 &harr; &gt;0.)</li></ul>",
+      tip: "Memorize all 4 TAA evaluation tools (Sharpe, IR, t-stat of excess return, efficient frontier plot) and always use (w_TAA &minus; w_Policy) for incremental return."
+    },
+    {
+      id: "aa_econ_bs_spec",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "Economic Balance Sheet, 5 Asset Class Criteria & Governance",
+      prompt: "Build an economic balance sheet, list all 5 asset-class specification rules, distinguish asset classes vs. strategies, and spot governance flaws.",
+      formula: "<ul class='concept-list'><li><strong>Economic Balance Sheet (EBS):</strong> Economic Net Worth = (Financial + <strong>Extended Assets</strong>: human capital, restricted shares, pledged endowment gifts/donations) &minus; (Financial + <strong>Extended Liabilities</strong>: PV consumption, education, endowment/trust pledges, capital projects). <em>Pension Trap:</em> Sponsor&rsquo;s off-plan land holdings are NOT on the pension EBS, but sponsor revenue sensitivity to EM economies DOES limit pension EM equity weight.</li><li><strong>5 Asset Class Criteria:</strong> (1) <strong>Relatively homogeneous</strong> (high within-group corr; no bonds + RE in one bucket); (2) <strong>Mutually exclusive</strong> (US + World ex-US, not US + Global); (3) <strong>Diversifying</strong> (pairwise corr &lt; 0.95 AND low corr with any <strong>linear combination</strong> of other classes); (4) <strong>Preponderance of world investable wealth</strong>; (5) <strong>Capacity / liquidity / low trading costs</strong>.</li><li><strong>Asset Class vs. Strategy &amp; Governance:</strong> Asset classes earn <strong>non-skill-based market beta</strong> (strategies rely on skill); modest risk overlap is unavoidable; <strong>EM equities</strong> are a distinct class. <em>Governance:</em> Board approval = transparent decision rights (good); &ldquo;as-requested&rdquo; audits &amp; short 1&ndash;2 yr non-financial committee terms = poor governance.</li></ul>",
+      tip: "Classic traps: (1) Low pairwise correlation alone is NOT enough&mdash;check linear combinations too; (2) Asset classes earn non-skill beta, unlike skill-based strategies."
+    },
+    {
+      id: "aa_mvo_resamp_rb",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "MVO + Risk-Free, Monte Carlo & Illiquid Asset Modeling",
+      prompt: "Explain combining MVO with R_f, why Monte Carlo beats single-period MVO, and why illiquid indexes fail in asset allocation.",
+      formula: "<ul class='concept-list'><li><strong>MVO + Risk-Free Security:</strong> When combining risky MVO portfolios with R<sub>f</sub> to hit a target return, &sigma;<sub>comb</sub> = &sigma;<sub>risky</sub> &times; (1 &minus; w<sub>rf</sub>) &rarr; choose the portfolio with the <strong>highest Sharpe ratio</strong> (lowest combined &sigma;).</li><li><strong>Monte Carlo vs. MVO:</strong> Preferred when (1) <strong>risk tolerance is unknown</strong> (shows goal success odds, wealth paths, max drawdowns), (2) modeling <strong>multi-period rebalancing costs &amp; taxes</strong>, and (3) handling <strong>non-normal distributions</strong> (skewness/kurtosis beyond mean &amp; variance).</li><li><strong>Illiquid Assets in AA (PE/Direct RE/Infra):</strong> (1) <strong>No low-cost passive tracking vehicles</strong> exist; (2) Indexes capture <strong>neither risk nor return accurately</strong> (stale volatility, miss idiosyncratic risk); (3) Actual investment vehicles differ significantly from broad asset-class characteristics.</li><li><strong>Goals-Based Two-Asset Mix:</strong> When fixed income alone cannot hit the required 90%-certainty return, add equity AND run <strong>optimization</strong> (correlation drives risk reduction).</li></ul>",
+      tip: "Double-check PE index wording: Private equity indexes capture NEITHER the risk NOR the return attributes accurately (not even return alone)."
+    },
+    {
+      id: "aa_cme_traps_models",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "CME Consistency, 6 Psychological Traps & 3 Macro Models",
+      prompt: "State the core CME objective, distinguish all 6 psychological forecasting traps, and compare the 3 economic forecasting approaches.",
+      formula: "<ul class='concept-list'><li><strong>Core CME Objective:</strong> <strong>Cross-sectional consistency</strong> (across asset classes) and <strong>intertemporal consistency</strong> (across horizons) matter far more than individual asset accuracy.</li><li><strong>6 Psychological Traps:</strong> <em>Anchoring</em> = overweighting first info/impressions; <em>Status Quo</em> = perpetuating recent observations/avoiding changes; <em>Confirmation</em> = overweighting supporting evidence; <em>Prudence</em> = tempering forecasts to avoid appearing extreme; <em>Availability</em> = vivid/memorable past events; <em>Overconfidence</em> = underestimating forecast error.</li><li><strong>3 Macro Models:</strong> (1) <strong>Leading Indicators</strong> = <em>simplest</em> (limited variables, spots turning points), but revised/look-ahead bias, overfitted in-sample, false signals, binary. (2) <strong>Econometric</strong> = robust, simulates exogenous shocks, imposes discipline, but complex, unstable relations, <em>false sense of precision</em>, poor at turning points. (3) <strong>Checklist</strong> = most flexible, widest data, but most subjective, time-consuming, inconsistent across time.</li></ul>",
+      tip: "Memory hook: Simplest approach = LEADING INDICATORS (not Checklist, which is time-consuming and subjective). Tempering extreme forecasts = PRUDENCE trap."
+    },
+    {
+      id: "aa_cme_cycle_policy",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "Policy Mix, Automatic Stabilizers & Curve Mechanics",
+      prompt: "Map fiscal vs. monetary policy to real rates and inflation, locate central bank fine-tuning risk, and explain curve slope drivers.",
+      formula: "<ul class='concept-list'><li><strong>Fiscal vs. Monetary Split:</strong> Persistently loose (tight) <strong>fiscal policy</strong> &rarr; raises (lowers) average <strong>real interest rates</strong>. Persistently loose (tight) <strong>monetary policy</strong> &rarr; raises (lowers) <strong>actual &amp; expected inflation</strong>. One loose + one tight &rarr; ambiguous / mid nominal rates (either high or low).</li><li><strong>Automatic Stabilizers &amp; Pro-Growth Policy:</strong> Higher <strong>transfer payments</strong> and more <strong>progressive taxes</strong> cushion downturns and boost trend growth during slowdowns/contractions.</li><li><strong>Fine-Tuning Mistake Risk:</strong> Monetary policy risk of exacerbating the cycle is <strong>greatest at the top of the cycle</strong> (overestimating momentum / underestimating tightening potency).</li><li><strong>Yield Curve Slope Drivers:</strong> Primarily driven by expected <strong>short-rate path</strong> (monetary policy + cycle). Fiscal deficit bond issuance has an <em>unclear / temporary</em> curve impact (especially when private borrowing falls in recessions).</li></ul>",
+      tip: "Two quick wins: (1) Persistently tight monetary policy lowers expected inflation &rarr; LOWER nominal rates; (2) Loose monetary + tight fiscal = ambiguous (high or low) nominal rates."
+    },
+    {
+      id: "aa_cme_taylor_fxlink",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "Growth Trend, 6 Exogenous Shocks & Rate-FX Linkages",
+      prompt: "List the 6 exogenous growth shocks, link trend growth to asset returns, and explain fixed vs. floating interest rate-FX linkages.",
+      formula: "<ul class='concept-list'><li><strong>Trend Growth &amp; 6 Shocks:</strong> Trend real GDP = labor input + labor productivity; anchors <strong>long-run default-free bond yields</strong> and <strong>equity appreciation</strong>. <em>Developing markets</em> need larger trend adjustments due to rapid structural change. <strong>6 Shock Sources:</strong> (1) policy/tax changes, (2) new products/tech, (3) geopolitics, (4) natural disasters, (5) natural resources/oil, (6) financial crises. Pro-growth reforms (cutting red tape, training tax incentives) &amp; productivity gains favor equities over existing bonds.</li><li><strong>Shared Yield Curve &amp; At-Risk Pegs:</strong> Two countries share a default-free yield curve <strong>iff</strong> perfect capital mobility + credibly fixed FX <em>forever</em>. If a peg is <strong>at risk of breaking</strong>, bond yields in the <strong>weaker currency RISE</strong>.</li><li><strong>Floating FX &amp; Global Real Rates:</strong> Floating rate-FX link is <em>expectational</em>&mdash;rates must be higher where FX is expected to depreciate, causing FX <strong>overshooting</strong> (severely undervalued FX expected to rise &rarr; lower relative bond yields). Global real yields move together because <strong>global savings = global investment</strong>.</li></ul>",
+      tip: "Watch the peg trap: When a currency peg is likely to break, bond yields of the weaker currency RISE (risk premium), they do NOT drop."
+    },
+    {
+      id: "aa_cme_vcv_arch",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "VCV Matrix Estimators (Sample, Factor, Shrinkage) & ARCH",
+      prompt: "Compare Sample, Linear Factor, and Shrinkage VCV matrices (bias/consistency/sample size), and state key ARCH properties.",
+      formula: "<ul class='concept-list'><li><strong>Sample VCV Matrix:</strong> <strong>Unbiased and consistent</strong> (correct on average), but has 2 main limits: cannot handle large N (needs &ge; <strong>10N observations</strong>, e.g., 200 obs for 20 assets) and suffers high sampling error.</li><li><strong>Linear Factor-Based VCV Matrix:</strong> Handles very large N by imposing structure, BUT is <strong>BIASED and INCONSISTENT unless the assumed factor structure is true</strong>&mdash;and creates <strong>erroneously riskless portfolios</strong> if factors are redundant or fully determine returns.</li><li><strong>Shrinkage Estimator:</strong> Weighted average of sample VCV and a prior target VCV (e.g., factor VCV) &rarr; <strong>INCREASES efficiency</strong> (smaller Mean Squared Error than unbiased sample VCV).</li><li><strong>ARCH / GARCH Models:</strong> Model today&rsquo;s variance as a linear function of yesterday&rsquo;s variance + a new volatility shock (unexpectedly large/small returns); capture volatility clustering; <strong>CAN extend to multiple assets</strong> to estimate VCV matrices.</li></ul>",
+      tip: "Sharp contrast: Sample VCV = unbiased &amp; consistent (fails on large N / &lt;10N obs); Factor VCV = handles large N but BIASED &amp; INCONSISTENT unless factor structure is true; Shrinkage = lower MSE (more efficient)."
+    },
+    {
+      id: "aa_cme_gk_fi",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "Grinold-Kroner Limits, Macro Equity & Fixed-Income CME",
+      prompt: "State very-long-run Grinold-Kroner limits, FI building-block curve/spread mechanics, and the Macaulay duration horizon rule.",
+      formula: "<ul class='concept-list'><li><strong>Grinold-Kroner Very-Long-Run Limits:</strong> Only <strong>%&Delta;E = Nominal GDP growth</strong>, <strong>%&Delta;S = 0</strong>, and <strong>%&Delta;P/E = 0</strong> are economically plausible forever. <strong>Macro Equity:</strong> E(R<sub>e</sub>) = Nom GDP (labor + prod + infl) + &Delta;(E/GDP) + &Delta;(P/E) + D/P.</li><li><strong>FI Building Blocks &amp; Curve Dynamics:</strong> E(R) = ST default-free + Term + Credit + Liquidity (sovereign vs. next-highest agency spread). <strong>Term premiums</strong> are roughly <em>proportional to duration</em>, whereas <strong>credit premiums tend to be LARGER at the SHORT end</strong> of the curve. <strong>Both</strong> term &amp; credit premiums are <strong>positively related to yield-curve slope</strong>. Credit spreads reflect <strong>BOTH credit premium AND expected default losses</strong>.</li><li><strong>Term Premium Drivers &amp; MacDur Rule:</strong> Term premium rises with higher inflation uncertainty and <strong>aggregate-supply-driven</strong> growth/inflation (poor recession hedge). When horizon = <strong>Macaulay duration</strong> (flat curve, immediate shift), price loss &amp; reinvestment offset &rarr; realized return &approx; <strong>original YTM</strong>.</li></ul>",
+      tip: "Curve traps: Term premium scales with duration, while CREDIT premium is LARGER at the SHORT end; BOTH rise with a steeper yield curve; credit spread = credit premium + expected default loss."
+    },
+    {
+      id: "aa_cme_re_em",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "Real Estate Horizons, EM Debt Thresholds & EM Equity Risks",
+      prompt: "Explain REIT horizon behavior, EM debt ability vs. willingness & warning thresholds, EM equity expropriation risks, and integration shifts.",
+      formula: "<ul class='concept-list'><li><strong>REITs &amp; RE Modeling:</strong> REITs act like <strong>equities over 1 yr</strong> (poor short-term diversifier) and like <strong>direct real estate over multi-year horizons</strong>. Long-run E(R<sub>re</sub>) = Cap Rate + NOI growth. Equilibrium RE modeling requires: (1) <strong>unsmoothing</strong>, (2) adding an <strong>illiquidity premium</strong>, and (3) linking to <strong>local</strong> (not global) factors.</li><li><strong>EM Debt (Ability vs. Willingness) &amp; 4 Thresholds:</strong> <strong>Ability to pay</strong> = economic health; <strong>Willingness to pay</strong> = political/legal strength. Red flags: Fiscal deficit/GDP <strong>&gt; 4%</strong>; Debt/GDP <strong>&gt; 70%&ndash;80%</strong>; CA deficit <strong>&gt; 4% of GDP</strong> (weak competitiveness); FX reserves <strong>&lt; 100% of ST external debt</strong>. (Not ALL EM countries are distressed.)</li><li><strong>EM Equity Expropriation Risks &amp; Integration Trade:</strong> Watch 4 expropriation areas: (1) <strong>corporate governance</strong>, (2) <strong>accounting &amp; disclosure</strong>, (3) <strong>property rights laws</strong>, and (4) <strong>checks &amp; balances on government</strong>. <strong>Falling per capita income</strong> = <em>political stress</em>. Under Singer-Terhaar, rising integration lowers required return &rarr; <strong>shift capital from integrated DM to integrating EM</strong>.</li></ul>",
+      tip: "Pair EM debt cleanly: Economic = ABILITY to pay; Political/Legal = WILLINGNESS to pay. For EM equity expropriation, cite governance, accounting/disclosure, property rights, and government checks &amp; balances."
+    },
+    {
+      id: "aa_cme_fx_flows",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "FX Forecasting: Trade vs. Capital Flows, Carry, Portfolio Balance & Sterilization",
+      prompt: "Contrast trade vs. capital flows, PPP, carry trades vs. UIRP, portfolio balance, currency support ranking, and hot-money sterilization.",
+      formula: "<ul class='concept-list'><li><strong>Trade vs. Capital Flows &amp; PPP:</strong> Provided they can be financed, <strong>trade flows usually do NOT significantly move FX</strong>&mdash;capital flows are larger &amp; more volatile (CA impact depends on <em>persistence &amp; sustainability</em>). <strong>PPP</strong> works only over <strong>long-term (multi-year)</strong> horizons; higher relative inflation &rarr; depreciation. Reallocate from secularly <strong>rising CA deficits</strong> to <strong>rising CA surpluses (or narrowing deficits)</strong>.</li><li><strong>Carry Trades &amp; Portfolio Balance:</strong> <strong>Carry trades are profitable on average</strong>, contradicting <strong>UIRP</strong>. Under <strong>portfolio balance</strong>, FX adjusts across-the-board to align relative sizes/compositions of each country&rsquo;s aggregate asset portfolio with global demand (short-run hot money causes overshooting).</li><li><strong>Currency Support Ranking &amp; Sterilization:</strong> Most supportive = <strong>FDI / Private Equity</strong> &gt; Public Equity &gt; <strong>Public Debt</strong> (least supportive; refinancing crisis risk). Hot-money <strong>outflow</strong> &rarr; CB sells FX &amp; <strong>buys domestic bonds</strong> to sterilize; <strong>inflow</strong> &rarr; CB sells domestic bonds.</li></ul>",
+      tip: "Two quick wins: (1) Carry trades work on average (contradicting UIRP); (2) Financed trade flows rarely move FX&mdash;capital flows and portfolio balance adjustments dominate."
+    },
+    {
+      id: "aa_cme_neg_bop",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "Negative Rates in CME, Cycle Horizons & Balance of Payments",
+      prompt: "List the 3 negative-rate CME issues, 3 cycle-translation complications, 4 BoP balancing mechanisms, and the foreign-asset return rule.",
+      formula: "<ul class='concept-list'><li><strong>3 Negative-Rate CME Challenges:</strong> (1) Hard to justify negative rates as an equilibrium &ldquo;risk-free rate&rdquo;; (2) Historical data &amp; <strong>statistical models fail</strong> outside their calibration regime; (3) Concurrent QE distorts market relationships (e.g., yield curve), leaving effectiveness of both NIRP &amp; QE unclear.</li><li><strong>Cycle Translation Limits &amp; Sweet Spot:</strong> Complicated by (1) varying phase length/amplitude, (2) distinguishing <strong>cyclical vs. secular</strong> forces, and (3) uncertain market timing/magnitude. Cycle info is most useful over <strong>intermediate horizons</strong> (one phase); transitory noise clouds short-term, and current phase has <strong>zero predictive value very long run</strong>.</li><li><strong>Balance of Payments (4 Mechanisms):</strong> Current &amp; capital accounts stay balanced via (1) <strong>income (GDP)</strong>, (2) <strong>relative prices</strong>, (3) <strong>interest rates &amp; asset prices</strong>, and (4) <strong>exchange rates</strong>. In the <strong>short run</strong>, fast-moving financial prices (rates, FX, asset prices) adjust to balance the capital account with the slower current account.</li><li><strong>Foreign Asset Return Rule:</strong> Investors care about <em>real return in domestic currency</em> &rarr; for a foreign asset, what matters is its <strong>nominal return + exchange rate change</strong> (not foreign real return).</li></ul>",
+      tip: "Watch the foreign-asset trap: Domestic real return depends on the foreign asset&rsquo;s NOMINAL return plus FX movement, adjusted by DOMESTIC inflation."
+    },
+    {
+      id: "aa_cme_tools_re",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "CME Forecasting Tools & Real Estate's 4 Risk Premiums",
+      prompt: "Classify the 3 formal CME forecasting tool categories (and key limits) and explain all 4 building-block risk premiums in real estate.",
+      formula: "<ul class='concept-list'><li><strong>3 Formal CME Categories:</strong> (1) <strong>Statistical methods</strong> (sample stats = high mean error; shrinkage = blends 2 estimates; <em>time-series</em> = captures dynamics without explaining drivers); (2) <strong>DCF models</strong> (<strong>ONLY</strong> method precise enough to trade <strong>individual fixed-income securities</strong>); (3) <strong>Risk premium models</strong> (<em>equilibrium/CAPM</em>, <em>factor models</em>, <em>building blocks</em>). <em>Equity limit:</em> Building blocks add little to equities because forecasting ERP directly is as hard as forecasting total equity returns.</li><li><strong>Real Estate&rsquo;s 4 Building-Block Premiums:</strong> (1) <strong>Term:</strong> very long-lived asset with stable CFs &rarr; high duration; (2) <strong>Credit:</strong> fixed-term lease acts like a corporate bond issued by the tenant &amp; secured by the property; (3) <strong>Equity:</strong> property value swings + rent growth, lease renewal &amp; vacancy risk; (4) <strong>Liquidity:</strong> infrequent trading &amp; high transaction costs.</li><li><strong>Cap Rate &amp; Cycles:</strong> Higher cap rates reflect <strong>riskier property types, lower quality, and weaker locations</strong>; RE boom&ndash;bust cycles <em>both drive and are driven by</em> the business cycle.</li></ul>",
+      tip: "Classic exam cues: DCF is the ONLY tool precise enough for single-bond trades; Real Estate contains ALL FOUR standard risk premiums (Term, Credit, Equity, Liquidity)."
+    },
+    {
+      id: "aa_liab_active_rb",
+      cat: "Asset Allocation & CME",
+      catClass: "cat-aa",
+      isConcept: true,
+      title: "7 Liability Drivers, 2 Passive/Active Dimensions & Active Risk Budgets",
+      prompt: "List the 7 liability characteristics driving LRA, the 2 passive/active AA dimensions, and the 2 levels of active risk budgeting.",
+      formula: "<ul class='concept-list'><li><strong>7 Liability Characteristics Affecting LRA:</strong> (1) <strong>Fixed vs. contingent</strong> cash flows; (2) <strong>Legal vs. quasi-liabilities</strong>; (3) <strong>Duration &amp; convexity</strong> of liability CFs; (4) <strong>Value of liabilities vs. sponsor size</strong>; (5) <strong>Macro drivers</strong> (inflation, economy, interest rates, risk premium); (6) <strong>Timing / longevity risk</strong>; (7) <strong>Regulations</strong> governing liability CF calculations.</li><li><strong>2 Dimensions of Passive vs. Active Choices:</strong> <em>Dimension 1 (SAA level):</em> managing the SAA itself (static SAA vs. <strong>TAA / Dynamic AA</strong>); <em>Dimension 2 (Implementation level):</em> using passive vs. active vehicles within each asset class.</li><li><strong>Active Risk Budgeting (2 Levels):</strong> Measures how much <strong>benchmark-relative risk</strong> to take: (1) <em>Overall AA level</em> = active risk vs. the <strong>SAA benchmark</strong>; (2) <em>Asset-class level</em> = active risk vs. the <strong>benchmark proxy</strong>.</li></ul>",
+      tip: "On essay questions, separate SAA-level active decisions (TAA/DAA) from asset-class implementation choices, and anchor active risk to the SAA benchmark vs. asset-class proxy."
     },
 
     /* ===================== COMMAND WORDS (10) ===================== */
@@ -1850,6 +2404,15 @@ body.theme-dim .btn-flip {
     masteredIds: {}
   };
 
+  var searchState = {
+    open: false,
+    query: "",
+    category: "ALL",
+    showAnswers: true,
+    revealedMap: {},
+    wasPlaying: false
+  };
+
   var activeDeck = [];
   var tickMs = 100;
   var elapsedMs = 0;
@@ -1857,6 +2420,30 @@ body.theme-dim .btn-flip {
   var resetConfirmArmed = false;
   var resetConfirmTimer = null;
 
+  /* Pre-index plain text of every card for fast full-text search */
+  var stripHelper = document.createElement("div");
+  function toPlainText(html) {
+    if (!html) return "";
+    stripHelper.innerHTML = html;
+    return (stripHelper.textContent || stripHelper.innerText || "").toLowerCase();
+  }
+
+  var SEARCH_INDEX = {};
+  (function buildSearchIndex() {
+    var i, c;
+    for (i = 0; i < CARDS.length; i++) {
+      c = CARDS[i];
+      SEARCH_INDEX[c.id] = (
+        c.cat + " " +
+        c.title + " " +
+        c.prompt + " " +
+        toPlainText(c.formula) + " " +
+        toPlainText(c.tip)
+      ).toLowerCase();
+    }
+  })();
+
+  /* DOM References */
   var filterBar = document.getElementById("filterBar");
   var cardCounter = document.getElementById("cardCounter");
   var cardEl = document.getElementById("cardEl");
@@ -1874,6 +2461,7 @@ body.theme-dim .btn-flip {
   var masteredText = document.getElementById("masteredText");
   var resetMasteredBtn = document.getElementById("resetMasteredBtn");
 
+  var searchBtn = document.getElementById("searchBtn");
   var reloadBtn = document.getElementById("reloadBtn");
   var wallBtn = document.getElementById("wallBtn");
   var themeBtn = document.getElementById("themeBtn");
@@ -1887,11 +2475,21 @@ body.theme-dim .btn-flip {
   var shuffleBtn = document.getElementById("shuffleBtn");
 
   var wallMeta = document.getElementById("wallMeta");
+  var wallSearchBtn = document.getElementById("wallSearchBtn");
   var wallPrevBtn = document.getElementById("wallPrevBtn");
   var wallPlayBtn = document.getElementById("wallPlayBtn");
   var wallNextBtn = document.getElementById("wallNextBtn");
   var wallModeToggleBtn = document.getElementById("wallModeToggleBtn");
   var exitWallBtn = document.getElementById("exitWallBtn");
+
+  var searchOverlay = document.getElementById("searchOverlay");
+  var searchInput = document.getElementById("searchInput");
+  var searchClearBtn = document.getElementById("searchClearBtn");
+  var searchCloseBtn = document.getElementById("searchCloseBtn");
+  var searchStatus = document.getElementById("searchStatus");
+  var searchAnsToggleBtn = document.getElementById("searchAnsToggleBtn");
+  var searchCatBar = document.getElementById("searchCatBar");
+  var searchResults = document.getElementById("searchResults");
 
   function loadPrefs() {
     try {
@@ -2231,9 +2829,7 @@ body.theme-dim .btn-flip {
     renderCard();
   }
 
-  function toggleStarCurrent() {
-    if (activeDeck.length === 0) return;
-    var id = activeDeck[state.index].id;
+  function toggleWeakById(id) {
     if (state.weakIds[id]) {
       delete state.weakIds[id];
     } else {
@@ -2246,9 +2842,7 @@ body.theme-dim .btn-flip {
     renderCard();
   }
 
-  function toggleKnowCurrent() {
-    if (activeDeck.length === 0) return;
-    var id = activeDeck[state.index].id;
+  function toggleMasteredById(id) {
     if (state.masteredIds[id]) {
       delete state.masteredIds[id];
     } else {
@@ -2260,10 +2854,20 @@ body.theme-dim .btn-flip {
     renderCard();
   }
 
+  function toggleStarCurrent() {
+    if (activeDeck.length === 0) return;
+    toggleWeakById(activeDeck[state.index].id);
+  }
+
+  function toggleKnowCurrent() {
+    if (activeDeck.length === 0) return;
+    toggleMasteredById(activeDeck[state.index].id);
+  }
+
   function startTicker() {
     if (timerId) window.clearInterval(timerId);
     timerId = window.setInterval(function() {
-      if (!state.playing || activeDeck.length === 0) return;
+      if (!state.playing || searchState.open || activeDeck.length === 0) return;
       elapsedMs += tickMs;
       var totalMs = state.speed * 1000;
       var pct = Math.min(100, (elapsedMs / totalMs) * 100);
@@ -2286,7 +2890,247 @@ body.theme-dim .btn-flip {
     renderCard();
   }
 
-  /* Event Listeners */
+  /* ===================== SEARCH & TOPIC REVISION ENGINE ===================== */
+  function parseSearchTerms(q) {
+    var trimmed = (q || "").replace(/^\s+|\s+$/g, "").toLowerCase();
+    if (!trimmed) return [];
+    var raw = trimmed.split(/\s+/);
+    var out = [];
+    var i;
+    for (i = 0; i < raw.length; i++) {
+      if (raw[i]) out.push(raw[i]);
+    }
+    return out;
+  }
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  /* Safe DOM text-node highlighter (never breaks HTML tags or entities) */
+  function highlightTermsInElement(rootEl, terms) {
+    if (!terms || terms.length === 0) return;
+    var escaped = [];
+    var i;
+    for (i = 0; i < terms.length; i++) {
+      if (terms[i].length > 0) escaped.push(escapeRegex(terms[i]));
+    }
+    if (escaped.length === 0) return;
+    var rx = new RegExp("(" + escaped.join("|") + ")", "gi");
+
+    function walk(node) {
+      if (node.nodeType === 3) {
+        var val = node.nodeValue;
+        if (!val || !rx.test(val)) return;
+        rx.lastIndex = 0;
+        var frag = document.createDocumentFragment();
+        var lastIdx = 0;
+        var match;
+        while ((match = rx.exec(val)) !== null) {
+          if (match.index > lastIdx) {
+            frag.appendChild(document.createTextNode(val.substring(lastIdx, match.index)));
+          }
+          var mark = document.createElement("mark");
+          mark.className = "hl";
+          mark.appendChild(document.createTextNode(match[0]));
+          frag.appendChild(mark);
+          lastIdx = match.index + match[0].length;
+          if (match[0].length === 0) break;
+        }
+        if (lastIdx < val.length) {
+          frag.appendChild(document.createTextNode(val.substring(lastIdx)));
+        }
+        if (node.parentNode) {
+          node.parentNode.replaceChild(frag, node);
+        }
+      } else if (node.nodeType === 1) {
+        var tag = node.tagName;
+        if (tag === "MARK" || tag === "BUTTON" || tag === "SCRIPT" || tag === "STYLE") return;
+        var children = [];
+        for (var j = 0; j < node.childNodes.length; j++) {
+          children.push(node.childNodes[j]);
+        }
+        for (var k = 0; k < children.length; k++) {
+          walk(children[k]);
+        }
+      }
+    }
+    walk(rootEl);
+  }
+
+  function getQueryMatchedCards(terms) {
+    var matched = [];
+    var i, j, c, hay, ok;
+    for (i = 0; i < CARDS.length; i++) {
+      c = CARDS[i];
+      if (terms.length === 0) {
+        matched.push(c);
+      } else {
+        hay = SEARCH_INDEX[c.id] || "";
+        ok = true;
+        for (j = 0; j < terms.length; j++) {
+          if (hay.indexOf(terms[j]) === -1) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) matched.push(c);
+      }
+    }
+    return matched;
+  }
+
+  function renderSearch() {
+    var terms = parseSearchTerms(searchState.query);
+    searchClearBtn.className = "search-clear-btn" + (searchState.query.length > 0 ? " visible" : "");
+
+    searchAnsToggleBtn.innerHTML = searchState.showAnswers ? "Answers: Shown" : "Answers: Hidden (Quiz)";
+    searchAnsToggleBtn.className = searchState.showAnswers ? "btn-toggle-on" : "";
+
+    var baseMatches = getQueryMatchedCards(terms);
+
+    /* Count matches per category for live pills */
+    var catCounts = { ALL: baseMatches.length, WEAK: 0, MASTERED: 0 };
+    var i, c;
+    for (i = 0; i < baseMatches.length; i++) {
+      c = baseMatches[i];
+      catCounts[c.cat] = (catCounts[c.cat] || 0) + 1;
+      if (state.weakIds[c.id]) catCounts.WEAK++;
+      if (state.masteredIds[c.id]) catCounts.MASTERED++;
+    }
+
+    if (searchState.category !== "ALL" && !(catCounts[searchState.category] > 0)) {
+      searchState.category = "ALL";
+    }
+
+    /* Render live search category pills */
+    var pillHtml = [];
+    for (i = 0; i < CATEGORIES.length; i++) {
+      var catObj = CATEGORIES[i];
+      var cnt = catCounts[catObj.key] || 0;
+      if (catObj.key !== "ALL" && cnt === 0) continue;
+      var cls = "filter-pill" + (catObj.cls ? " " + catObj.cls : "") + (searchState.category === catObj.key ? " active" : "");
+      pillHtml.push(
+        "<button type='button' class='" + cls + "' data-scat='" + catObj.key + "'>" +
+        catObj.label + " (" + cnt + ")</button>"
+      );
+    }
+    searchCatBar.innerHTML = pillHtml.join("");
+
+    /* Filter by selected search category */
+    var finalList = [];
+    for (i = 0; i < baseMatches.length; i++) {
+      c = baseMatches[i];
+      if (searchState.category === "ALL") {
+        finalList.push(c);
+      } else if (searchState.category === "WEAK") {
+        if (state.weakIds[c.id]) finalList.push(c);
+      } else if (searchState.category === "MASTERED") {
+        if (state.masteredIds[c.id]) finalList.push(c);
+      } else if (c.cat === searchState.category) {
+        finalList.push(c);
+      }
+    }
+
+    if (terms.length === 0 && searchState.category === "ALL") {
+      searchStatus.innerHTML = "Showing all " + finalList.length + " cards";
+    } else {
+      searchStatus.innerHTML = finalList.length + (finalList.length === 1 ? " matching card" : " matching cards") +
+        (terms.length > 0 ? " for &ldquo;" + searchState.query.replace(/</g, "&lt;") + "&rdquo;" : "");
+    }
+
+    if (finalList.length === 0) {
+      searchResults.innerHTML = "<div class='search-empty'>No cards match that search. Try a shorter keyword (e.g., <em>tax</em>, <em>peg</em>, <em>MCTR</em>, <em>Timber</em>).</div>";
+      return;
+    }
+
+    var cardsHtml = [];
+    for (i = 0; i < finalList.length; i++) {
+      c = finalList[i];
+      var isWeak = !!state.weakIds[c.id];
+      var isMastered = !!state.masteredIds[c.id];
+      var showThisAns = searchState.showAnswers || !!searchState.revealedMap[c.id];
+
+      var ansBlock = "";
+      if (showThisAns) {
+        ansBlock =
+          "<div class='formula-box" + (c.isConcept ? " concept-box" : "") + "'>" +
+            formatFormulaHtml(c.formula, !!c.isConcept) +
+          "</div>" +
+          "<div class='tip-box'><span class='tip-label'>Exam Tip:</span><span>" + c.tip + "</span></div>";
+      } else {
+        ansBlock = "<div class='search-reveal-bar' data-sreveal='" + c.id + "'>Tap to reveal answer &amp; exam tip</div>";
+      }
+
+      cardsHtml.push(
+        "<div class='search-card'>" +
+          "<div class='search-card-head'>" +
+            "<span class='cat-badge " + c.catClass + "'>" + c.cat + "</span>" +
+            "<div class='search-card-btns'>" +
+              "<button type='button' class='icon-btn" + (isMastered ? " mastered" : "") + "' data-sknow='" + c.id + "'>" + (isMastered ? "&#10003; Mastered" : "&#10003;") + "</button>" +
+              "<button type='button' class='icon-btn" + (isWeak ? " starred" : "") + "' data-sstar='" + c.id + "'>" + (isWeak ? "&#9733; Weak" : "&#9734;") + "</button>" +
+              "<button type='button' class='btn-primary-soft' data-sopen='" + c.id + "'>Open &#8594;</button>" +
+            "</div>" +
+          "</div>" +
+          "<div class='search-card-title'>" + c.title + "</div>" +
+          "<div class='search-card-prompt'>" + c.prompt + "</div>" +
+          ansBlock +
+        "</div>"
+      );
+    }
+
+    searchResults.innerHTML = cardsHtml.join("");
+    if (terms.length > 0) {
+      highlightTermsInElement(searchResults, terms);
+    }
+  }
+
+  function openSearch() {
+    if (searchState.open) return;
+    searchState.open = true;
+    searchState.wasPlaying = state.playing;
+    searchOverlay.className = "search-overlay open";
+    renderSearch();
+    window.setTimeout(function() {
+      try {
+        searchInput.focus();
+        searchInput.select();
+      } catch (e) {}
+    }, 40);
+  }
+
+  function closeSearch() {
+    if (!searchState.open) return;
+    searchState.open = false;
+    searchOverlay.className = "search-overlay";
+    try { searchInput.blur(); } catch (e) {}
+    renderCard();
+  }
+
+  function jumpToCardById(cardId) {
+    /* Make sure the card is in the active category */
+    if (state.masteredIds[cardId]) {
+      state.category = "MASTERED";
+    } else {
+      state.category = "ALL";
+    }
+    buildDeck();
+    var foundIdx = 0;
+    for (var i = 0; i < activeDeck.length; i++) {
+      if (activeDeck[i].id === cardId) {
+        foundIdx = i;
+        break;
+      }
+    }
+    state.index = foundIdx;
+    resetCardTimer();
+    state.revealed = true;
+    renderFilters();
+    closeSearch();
+    if (window.scrollTo) window.scrollTo(0, 0);
+  }
+
+  /* ===================== EVENT LISTENERS ===================== */
   filterBar.addEventListener("click", function(e) {
     var target = e.target || e.srcElement;
     if (!target || !target.getAttribute) return;
@@ -2300,9 +3144,88 @@ body.theme-dim .btn-flip {
     renderCard();
   }, false);
 
+  searchBtn.addEventListener("click", openSearch, false);
+
+  wallSearchBtn.addEventListener("click", function(e) {
+    if (e.stopPropagation) e.stopPropagation();
+    openSearch();
+  }, false);
+
+  searchCloseBtn.addEventListener("click", closeSearch, false);
+
+  searchOverlay.addEventListener("click", function(e) {
+    var target = e.target || e.srcElement;
+    if (target === searchOverlay) {
+      closeSearch();
+    }
+  }, false);
+
+  searchInput.addEventListener("input", function() {
+    searchState.query = searchInput.value || "";
+    searchState.revealedMap = {};
+    renderSearch();
+  }, false);
+
+  searchClearBtn.addEventListener("click", function() {
+    searchInput.value = "";
+    searchState.query = "";
+    searchState.category = "ALL";
+    searchState.revealedMap = {};
+    renderSearch();
+    try { searchInput.focus(); } catch (e) {}
+  }, false);
+
+  searchAnsToggleBtn.addEventListener("click", function() {
+    searchState.showAnswers = !searchState.showAnswers;
+    searchState.revealedMap = {};
+    renderSearch();
+  }, false);
+
+  searchCatBar.addEventListener("click", function(e) {
+    var target = e.target || e.srcElement;
+    if (!target || !target.getAttribute) return;
+    var scat = target.getAttribute("data-scat");
+    if (!scat) return;
+    searchState.category = scat;
+    renderSearch();
+    searchResults.scrollTop = 0;
+  }, false);
+
+  searchResults.addEventListener("click", function(e) {
+    var target = e.target || e.srcElement;
+    while (target && target !== searchResults) {
+      if (target.getAttribute) {
+        var openId = target.getAttribute("data-sopen");
+        if (openId) {
+          jumpToCardById(openId);
+          return;
+        }
+        var starId = target.getAttribute("data-sstar");
+        if (starId) {
+          toggleWeakById(starId);
+          renderSearch();
+          return;
+        }
+        var knowId = target.getAttribute("data-sknow");
+        if (knowId) {
+          toggleMasteredById(knowId);
+          renderSearch();
+          return;
+        }
+        var revId = target.getAttribute("data-sreveal");
+        if (revId) {
+          searchState.revealedMap[revId] = true;
+          renderSearch();
+          return;
+        }
+      }
+      target = target.parentNode;
+    }
+  }, false);
+
   reloadBtn.addEventListener("click", function() {
     var base = window.location.href.split("?")[0];
-    window.location.href = base + "?v=14&t=" + (new Date().getTime());
+    window.location.href = base + "?v=23&t=" + (new Date().getTime());
   }, false);
 
   wallBtn.addEventListener("click", function() {
@@ -2430,6 +3353,7 @@ body.theme-dim .btn-flip {
   var touchActive = false;
 
   cardEl.addEventListener("touchstart", function(e) {
+    if (searchState.open) return;
     if (!e.touches || e.touches.length !== 1) return;
     var t = e.target || e.srcElement;
     while (t && t !== cardEl) {
@@ -2455,6 +3379,34 @@ body.theme-dim .btn-flip {
   /* Keyboard Shortcuts */
   document.addEventListener("keydown", function(e) {
     var key = e.keyCode || e.which;
+    var target = e.target || e.srcElement;
+    var inInput = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA");
+
+    /* Cmd/Ctrl + K opens/closes search */
+    if ((e.metaKey || e.ctrlKey) && key === 75) {
+      e.preventDefault();
+      if (searchState.open) closeSearch();
+      else openSearch();
+      return;
+    }
+
+    if (searchState.open) {
+      if (key === 27) {
+        e.preventDefault();
+        closeSearch();
+      }
+      return;
+    }
+
+    if (inInput) return;
+
+    /* Slash (/) opens search */
+    if (key === 191 || e.key === "/") {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+
     if (key === 39) { goNext(); }
     else if (key === 37) { goPrev(); }
     else if (key === 32) { e.preventDefault(); toggleFlip(); }
